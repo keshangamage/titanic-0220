@@ -7,9 +7,11 @@ import { sources } from '../data/sources';
 import { EVIDENCE_MEANING, type Evidence } from '../data/types';
 import { seekTo } from '../map/time';
 import { formatClock } from '../simulation/clock';
+import { DURATION } from '../simulation/constants';
 import type { FloodStage } from '../simulation/types';
 import { useClock, usePrefs, useView, type Quality, type Sheet as SheetT } from '../state/store';
 import type { Note } from '../rooms/loader';
+import { AccountLinks, AccountList, AccountPanel } from './Accounts';
 import { SourceList, Tag } from './bits';
 import { CloseIcon, MapIcon, WalkIcon } from './icons';
 import { toggleMap } from './RescueMap';
@@ -37,6 +39,8 @@ const TITLES: Record<NonNullable<SheetT>['kind'], string> = {
   thing: 'What’s here',
   ship: 'Ships that night',
   ships: 'Ships that night',
+  accounts: 'In their own words',
+  account: 'In their own words',
 };
 
 export function Sheet() {
@@ -44,6 +48,8 @@ export function Sheet() {
   const close = () => useView.getState().openSheet(null);
   const ref = useRef<HTMLElement>(null);
   const kind = sheet?.kind;
+  /** One account after another is a new page each time. */
+  const page = sheet?.kind === 'account' ? sheet.id : kind;
   const lastFocus = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
@@ -52,12 +58,13 @@ export function Sheet() {
       const from = document.activeElement;
       if (!lastFocus.current && from instanceof HTMLElement && from.matches(':focus-visible')) lastFocus.current = from;
       ref.current?.focus({ preventScroll: true });
-      ref.current?.querySelector('.sheet__body')?.scrollTo(0, 0);
+      // The accounts open at the hour the clock shows, and see to that themselves.
+      if (kind !== 'accounts') ref.current?.querySelector('.sheet__body')?.scrollTo(0, 0);
     } else {
       lastFocus.current?.focus?.({ preventScroll: true });
       lastFocus.current = null;
     }
-  }, [kind]);
+  }, [kind, page]);
 
   if (!sheet) return null;
   return (
@@ -70,7 +77,10 @@ export function Sheet() {
         {sheet.kind === 'event' && <EventPanel />}
         {sheet.kind === 'compartment' && <CompartmentPanel id={sheet.id} />}
         {sheet.kind === 'sources' && <SourcesPanel />}
+        {(sheet.kind === 'events' || sheet.kind === 'accounts') && <Lists open={sheet.kind} />}
         {sheet.kind === 'events' && <EventList />}
+        {sheet.kind === 'accounts' && <AccountList />}
+        {sheet.kind === 'account' && <AccountPanel id={sheet.id} key={sheet.id} />}
         {sheet.kind === 'settings' && <SettingsPanel />}
         {sheet.kind === 'cameras' && <CameraPanel />}
         {sheet.kind === 'rescue' && <RescuePanel />}
@@ -80,6 +90,17 @@ export function Sheet() {
         {sheet.kind === 'thing' && <ThingPanel id={sheet.id} sources={(list) => <NoteSources items={list} />} />}
       </div>
     </aside>
+  );
+}
+
+/** The night in two lists: what happened, and what people said of it. */
+function Lists({ open }: { open: 'events' | 'accounts' }) {
+  const { openSheet } = useView.getState();
+  return (
+    <div className="lists" role="group" aria-label="Which list">
+      <button className="view" aria-pressed={open === 'events'} onClick={() => openSheet({ kind: 'events' })}>Events</button>
+      <button className="view" aria-pressed={open === 'accounts'} onClick={() => openSheet({ kind: 'accounts' })}>Accounts</button>
+    </div>
   );
 }
 
@@ -106,6 +127,7 @@ const MapButton = () => (
 /** Follows the clock, so the panel stays true while time moves behind it. */
 function EventPanel() {
   const e = useCurrentEvent();
+  const until = events[events.indexOf(e) + 1]?.t ?? Infinity;
   return (
     <article>
       <p className="when">{e.when} <Tag e={e.evidence} /></p>
@@ -113,6 +135,7 @@ function EventPanel() {
       <p>{e.body}</p>
       {e.caveat && <p className="caveat">{e.caveat}</p>}
       {WITH_SHIPS.includes(e.id) && <MapButton />}
+      <AccountLinks of={(a) => a.view !== 'map' && a.t >= e.t - 5 && a.t < until - 5} />
       {e.sources.length > 0 && <h4>Sources</h4>}
       <SourceList items={e.sources} />
     </article>
@@ -134,6 +157,7 @@ function CompartmentPanel({ id }: { id: string }) {
       <h4>How water got here</h4>
       <p>{c.water}</p>
       <p className="caveat">Water levels are an illustrative model. Witnesses described when and where water came in, but nobody measured it.</p>
+      <AccountLinks title="People who were here" of={(a) => a.view === 'hull' && Array.isArray(a.spot) && a.spot[0] >= c.x0 && a.spot[0] < c.x1} />
       <SourceList items={c.sources} />
     </article>
   );
@@ -196,6 +220,7 @@ function RescuePanel() {
           <SourceList items={r.sources} />
         </section>
       ))}
+      <AccountLinks of={(a) => a.t > DURATION} />
     </article>
   );
 }
@@ -219,6 +244,7 @@ function SettingsPanel() {
         <input type="range" min={0} max={1} step={0.05} value={p.volume} onChange={(e) => p.set({ volume: Number(e.target.value) })} />
       </label>
       <Toggle label="Captions" hint="Describe important sounds in text." on={p.captions} onChange={(captions) => p.set({ captions })} />
+      <Toggle label="Accounts" hint="Show what survivors said, at the time and place it happened." on={p.accounts} onChange={(accounts) => p.set({ accounts })} />
       <Toggle label="Visibility assist" hint="Brightens the night for dim screens. The real night was darker than this." on={p.visibilityAssist} onChange={(visibilityAssist) => p.set({ visibilityAssist })} />
       <Toggle label="Reduce motion" hint="Views change at once, and the camera and sea hold still." on={p.reducedMotion} onChange={(reducedMotion) => p.set({ reducedMotion })} />
       <Toggle label="Compartment names" hint="Name each space when the hull is open." on={p.labels} onChange={(labels) => p.set({ labels })} />
@@ -233,7 +259,7 @@ function SettingsPanel() {
       </label>
       <h3>Keyboard</h3>
       <dl className="keys">
-        {[['Space', 'Play or pause'], ['← →', 'Back or forward 10 seconds'], ['1 – 8', 'Choose a view'], ['W A S D', 'Walk, in a room. Shift to hurry'], ['Q E', 'Turn, in a room'], ['X', 'Inside the hull'], ['C', 'Rescue map'], ['P', 'Photo mode'], ['R', 'Reset the view'], ['L', 'Link to this moment'], ['M', 'Sound'], ['F', 'Full screen'], ['Esc', 'Close a panel']].map(([k, v]) => (
+        {[['Space', 'Play or pause'], ['← →', 'Back or forward 10 seconds'], ['1 – 8', 'Choose a view'], ['W A S D', 'Walk, in a room. Shift to hurry'], ['Q E', 'Turn, in a room'], ['X', 'Inside the hull'], ['C', 'Rescue map'], ['T', 'What people said'], ['P', 'Photo mode'], ['R', 'Reset the view'], ['L', 'Link to this moment'], ['M', 'Sound'], ['F', 'Full screen'], ['Esc', 'Close a panel']].map(([k, v]) => (
           <div key={k}><dt><kbd>{k}</kbd></dt><dd>{v}</dd></div>
         ))}
       </dl>

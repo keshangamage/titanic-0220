@@ -69,11 +69,15 @@ export type Sheet =
   | { kind: 'thing'; id: string }
   | { kind: 'ship'; id: string }
   | { kind: 'ships' }
+  | { kind: 'accounts' }
+  | { kind: 'account'; id: string }
   | null;
 
 /** What lies over the ordinary view: the empty frame of photo mode, or the rescue map. */
 export type Over = 'photo' | 'map' | null;
 
+/** Panels that make sense over the map as well as over the ship. */
+const ANYWHERE = ['settings', 'sources', 'accounts', 'account'];
 /** Panels that only mean something while the map is open. */
 const ofTheMap = (sheet: Sheet) => sheet?.kind === 'ship' || sheet?.kind === 'ships';
 
@@ -125,7 +129,7 @@ export const useView = create<ViewStore>()(
     setOver: (over) =>
       set((s) => {
         if (over === s.over) return s;
-        const sheet = over === 'photo' || ofTheMap(s.sheet) || (over === 'map' && s.sheet?.kind !== 'settings' && s.sheet?.kind !== 'sources') ? null : s.sheet;
+        const sheet = over === 'photo' || ofTheMap(s.sheet) || (over === 'map' && s.sheet && !ANYWHERE.includes(s.sheet.kind)) ? null : s.sheet;
         return { over, sheet, hoverCompartment: null, notice: over === 'photo' ? null : s.notice };
       }),
     // Nothing opens over a picture that is being framed.
@@ -144,6 +148,8 @@ interface Prefs {
   soundOn: boolean;
   volume: number;
   captions: boolean;
+  /** Words of survivors, shown as the clock reaches them. */
+  accounts: boolean;
   visibilityAssist: boolean;
   reducedMotion: boolean;
   quality: Quality;
@@ -176,6 +182,7 @@ const defaults: Prefs = {
   soundOn: false,
   volume: 0.8,
   captions: true,
+  accounts: true,
   visibilityAssist: false,
   reducedMotion: systemReducedMotion(),
   quality: 'auto',
@@ -190,10 +197,10 @@ export const usePrefs = create<PrefStore>()(
     set: (patch) => {
       set(patch);
       try {
-        const { volume, captions, visibilityAssist, reducedMotion, quality, labels } = get();
+        const { volume, captions, accounts, visibilityAssist, reducedMotion, quality, labels } = get();
         localStorage.setItem(
           KEY,
-          JSON.stringify({ volume, captions, visibilityAssist, reducedMotion, quality, labels }),
+          JSON.stringify({ volume, captions, accounts, visibilityAssist, reducedMotion, quality, labels }),
         );
       } catch {
         /* Private windows may refuse storage. The setting still applies now. */

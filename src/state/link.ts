@@ -1,6 +1,8 @@
 import { create } from 'zustand';
+import { lookFor } from '../accounts/go';
 import { availability, cutawayAvailability, VIEWS } from '../cameras/views';
 import { cameraShared } from '../cameras/shared';
+import { accountById } from '../data/accounts';
 import { nowOnScreen, seekTo, watchTime } from '../map/time';
 import { RESCUE_END } from '../map/ships';
 import { at, formatLate } from '../simulation/clock';
@@ -11,7 +13,8 @@ import { useClock, useView, type CameraId } from './store';
 /**
  * Links to a moment: ?at=2:16:20&view=staircase&look=… The time and the view can
  * be typed by hand. `look` holds where the visitor stood and which way they
- * faced, and is left out where that is simply how the view opens.
+ * faced, and is left out where that is simply how the view opens. `read` opens
+ * someone’s account beside it, and on its own it also says when and where.
  */
 
 export type LinkView = CameraId | 'hull' | 'map';
@@ -19,9 +22,11 @@ export interface Place {
   t: number;
   view: LinkView;
   look: number[] | null;
+  /** An account that is open. */
+  read?: string;
 }
 
-const NAMES = ['at', 'view', 'look'];
+const NAMES = ['at', 'view', 'look', 'read'];
 
 /** Ship time as in 2:16, 2:16:20, 23:50 or 11:50pm. Null outside 11:35 PM to 2:20 AM, or 4:15 AM on the map. */
 export function readTime(text: string, last: number = DURATION): number | null {
@@ -34,9 +39,9 @@ export function readTime(text: string, last: number = DURATION): number | null {
   return t <= last ? t : null;
 }
 
-export function writeLink({ t, view, look }: Place): string {
+export function writeLink({ t, view, look, read }: Place): string {
   const time = formatLate(t, true).replace(/(:00)? [AP]M$/, '');
-  return `?at=${time}&view=${view}${look ? `&look=${look.map((n) => Number(n.toFixed(2))).join(',')}` : ''}`;
+  return `?at=${time}&view=${view}${look ? `&look=${look.map((n) => Number(n.toFixed(2))).join(',')}` : ''}${read ? `&read=${read}` : ''}`;
 }
 
 /** What a link asks for, or null where it asks for nothing that can be understood. */
@@ -45,9 +50,10 @@ export function readLink(search: string): Place | null {
   const name = q.get('view')?.trim().toLowerCase();
   const t = readTime(q.get('at') ?? '', name === 'map' ? RESCUE_END : DURATION);
   const view: LinkView | undefined = name === 'hull' || name === 'map' ? name : VIEWS.find((v) => v.id === name)?.id;
-  if (t === null && !view) return null;
+  const account = accountById(q.get('read')?.trim().toLowerCase() ?? '');
+  if (t === null && !view) return account ? { t: account.t, view: account.view, look: lookFor(account), read: account.id } : null;
   const look = (q.get('look') ?? '').split(',').map((n) => (n.trim() ? Number(n) : NaN));
-  return { t: t ?? 0, view: view ?? 'cinematic', look: view && view !== 'map' && look.every(Number.isFinite) ? look : null };
+  return { t: t ?? 0, view: view ?? 'cinematic', look: view && view !== 'map' && look.every(Number.isFinite) ? look : null, ...(account && { read: account.id }) };
 }
 
 /** Set while the visitor is still at the moment a link brought them to. */
@@ -83,8 +89,9 @@ export function showInAddress(query: string): void {
 export function arrive(): void {
   const place = readLink(location.search);
   if (!place) return;
-  const { t, view, look } = place;
+  const { t, view, look, read } = place;
   const v = useView.getState();
+  if (read) v.openSheet({ kind: 'account', id: read });
   if (view === 'map') {
     v.setOver('map');
     seekTo(t);
@@ -107,9 +114,10 @@ export function arrive(): void {
 
 /** The moment and the view on screen now. */
 export function here(): Place {
-  const { camera, cutaway, over } = useView.getState();
-  if (over === 'map') return { t: Math.floor(nowOnScreen()), view: 'map', look: null };
-  return { t: Math.floor(useClock.getState().elapsed), view: cutaway ? 'hull' : camera, look: cameraShared.look() };
+  const { camera, cutaway, over, sheet } = useView.getState();
+  const read = sheet?.kind === 'account' ? { read: sheet.id } : {};
+  if (over === 'map') return { t: Math.floor(nowOnScreen()), view: 'map', look: null, ...read };
+  return { t: Math.floor(useClock.getState().elapsed), view: cutaway ? 'hull' : camera, look: cameraShared.look(), ...read };
 }
 
 export const nameOf = (view: LinkView): string => (view === 'map' ? 'Rescue map' : view === 'hull' ? 'Inside the hull' : VIEWS.find((v) => v.id === view)!.name);

@@ -1,6 +1,6 @@
 # Test report
 
-Fourth release, with photo mode and the rescue map, 28 December 2026. The frame times of the 3D views are from 27 December; what they draw has not changed since.
+Fifth release, with the survivors’ accounts, 28 December 2026. The table of frame times is from 27 December; the accounts were measured against it on the 28th.
 
 Tested on one computer: a Mac with an Apple M4 Pro and 24 GB of memory, macOS 27.2.1, Node 20.19.4. The browser was Chrome for Testing 161, run by Playwright 1.66.1 against the production build. Phone results come from Chromium imitating a phone's screen and touch, not from a real phone.
 
@@ -9,8 +9,8 @@ Tested on one computer: a Mac with an Apple M4 Pro and 24 GB of memory, macOS 27
 | Check | Result |
 | --- | --- |
 | Type check and production build | Pass. The build warns that one script is over 900 kB (345 kB compressed); that is the 3D engine |
-| Unit tests (`npm test`) | 171 of 171 pass |
-| Browser tests (`npm run test:e2e`) | 57 of 57 pass |
+| Unit tests (`npm test`) | 191 of 191 pass |
+| Browser tests (`npm run test:e2e`) | 67 of 67 pass |
 | Fresh copy, following the README | Installs, builds and passes the unit tests |
 
 ## Acceptance scenarios
@@ -85,6 +85,28 @@ A picture takes about half a second here. A weak graphics card may need longer; 
 | It works without 3D graphics | Browser test |
 | It fits 390 and 320 pixels, and a phone on its side | Browser test, and by eye |
 | 60 frames a second while playing, with sound on | Measured |
+
+## The accounts
+
+Sixty-two pieces of evidence from forty-one people, shown at the time and place they speak of.
+
+| What was checked | How |
+| --- | --- |
+| Every quotation, question and question number is in the transcript, word for word | `tools/check-quotes.mjs`: 158 quotations on 50 pages, all match. With one word and one number changed on purpose, it caught both |
+| Each one stands at a time when its view is open, and at a place still above the water | Unit test |
+| The time in words agrees with the clock | Unit test |
+| At every speed, a card stays long enough to be read, and two never overlap | Unit test |
+| Going back brings the same words back | Unit and browser tests |
+| Reading one never moves the clock or the visitor; choosing one from the list goes to its time and place | Browser tests, also by touch |
+| The mark is in the picture, clear of the open panel | All 62 opened one by one at 1280×720 and 390×844 |
+| The card covers no control at five window sizes, and is gone in photo mode | Browser tests |
+| One can be hidden, and Settings turns all of them off and remembers it | Browser test |
+| `?read=` opens one, and every account reads back from its link | Unit and browser tests |
+| Frame time with accounts on and off | The same within 0.1 ms, 6 to 10 ms at 1440×900 and 2×, High |
+
+The mark is missing where the visitor already stands at the spot (the crow’s nest, twice), where the speaker’s boat is out of the picture (Symons), and on the map. At a normal pace a few of those who spoke of the same seconds never get a card; all are in the list.
+
+The sentences around the quotations were written for this project and checked against the same transcripts by hand, not by script.
 
 ## Speed
 

@@ -24,6 +24,8 @@ export const RECONSTRUCTION_NOTES: Note[] = [
     body: 'Layouts are measured from plans of Titanic. No photograph of her staircase or the inside of her wheelhouse is known, and only one of her wireless room, so surfaces and fittings follow her sister ship Olympic, museum pieces and the wreck. Each thing you walk up to says what is known about it and what is not.' },
   { title: 'The rescue map', evidence: 'estimated',
     body: 'The ships’ positions come from their own messages and logs, and between those places each one is moved along at the course and speed she reported. No ship knew her place to better than a few miles. The coast is modern, and the ice is an outline drawn through several ships’ reports.' },
+  { title: 'What people said', evidence: 'documented',
+    body: 'Words in quotation marks are evidence given to the two inquiries of 1912, nearly all of it spoken under oath, and each was checked against the transcript. Dots show where words were left out, and each new paragraph is a separate answer. Few witnesses gave an exact minute, so most times are estimates. A mark shows the deck and the part of the ship, not the exact spot. In the lifeboat view you are in boat 7, whoever is speaking. People remembered that night differently, and some were wrong.' },
   { title: 'People', evidence: 'illustrative',
     body: 'More than 2,200 people were aboard. They are not drawn, out of respect and because we can’t know where each of them was.' },
   { title: 'Sound', evidence: 'illustrative',

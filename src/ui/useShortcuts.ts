@@ -3,6 +3,7 @@ import { cameraShared } from '../cameras/shared';
 import { VIEWS } from '../cameras/views';
 import { stepBy, togglePlay } from '../map/time';
 import { usePrefs, useView } from '../state/store';
+import { toggleAccounts } from './Accounts';
 import { togglePhoto } from './Photo';
 import { showOnMap, toggleMap } from './RescueMap';
 import { shareMoment } from './share';
@@ -46,6 +47,7 @@ export function useShortcuts() {
           case 'l': if (!e.repeat) void shareMoment(); return true;
           case 'p': if (!e.repeat && useView.getState().over !== 'map') togglePhoto(); return true;
           case 'c': if (!e.repeat) toggleMap(); return true;
+          case 't': if (!e.repeat) toggleAccounts(); return true;
           case 'r': if (useView.getState().over === 'map') showOnMap('near'); else cameraShared.reset(); return true;
           case 'w': case 'a': case 's': case 'd': case 'q': case 'e': return false;
           default: {

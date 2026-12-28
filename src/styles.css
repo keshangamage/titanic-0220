@@ -201,6 +201,7 @@ a:hover { text-decoration-color: currentColor; }
 .timeline__tick { position: absolute; top: var(--sea); width: 1px; background: rgb(241 234 219 / 0.38); }
 .timeline__tick.is-major { width: 2px; margin-left: -0.5px; background: rgb(241 234 219 / 0.85); }
 .timeline__name { position: absolute; bottom: 0; translate: -50%; font-size: 11.5px; line-height: 1; color: var(--mute); white-space: nowrap; }
+@media (max-width: 960px) { .timeline__name[data-id='midnight'] { display: none; } }
 .timeline__name[data-edge='start'] { translate: 0; margin-left: -1px; }
 .timeline__name[data-edge='end'] { translate: -100%; }
 .timeline__head { position: absolute; left: 0; top: var(--sea); width: 0; height: 0; pointer-events: none; }
@@ -367,8 +368,59 @@ input[role='switch']:checked::after { translate: 18px; }
   margin: 12px -22px 0; padding: 12px 22px 10px;
   background: linear-gradient(rgb(9 21 33 / 0), rgb(9 21 33) 12px);
 }
-.sheet--thing { background: rgb(9 21 33 / 0.97); }
+.sheet--thing, .sheet--account { background: rgb(9 21 33 / 0.97); }
 .steps .tb { justify-content: flex-start; white-space: normal; height: auto; min-height: var(--tap); padding: 8px 14px; line-height: 1.3; }
+
+/* ------------------------------------------------------------- accounts */
+/* What someone said, set as a quotation and kept apart from everything we say ourselves. */
+.said {
+  display: flex; align-items: flex-start; gap: 4px; max-width: min(620px, 100%); padding: 0 6px 0 0; border-radius: 4px;
+  background: rgb(7 17 28 / 0.74); box-shadow: 0 8px 30px rgb(0 0 0 / 0.28); animation: rise 0.6s ease;
+}
+/* In the free space beside the clock and over the view buttons, clear of the ship. */
+@media (min-width: 761px) and (min-height: 481px) {
+  .foot { align-items: end; }
+  .opening, .said { grid-area: 2 / 1; }
+  .said { margin: 0 0 -94px 236px; }
+  .foot:has(.opening) .said { margin-left: 372px; }
+}
+.app[data-room] .said { background: rgb(7 17 28 / 0.88); }
+.said .ib { margin-top: 7px; color: var(--mute); }
+.said__open { display: grid; gap: 7px; padding: 14px 6px 14px 26px; border-radius: 4px; }
+.said__line { font: 400 18px/1.42 var(--serif); text-indent: -0.42em; text-wrap: pretty; }
+.said__asked { font-size: 14px; color: var(--mute); }
+.said__who { font-size: 13px; line-height: 1.4; color: var(--mute); }
+.said__who strong { font-weight: 600; color: var(--brass); }
+@media (hover: hover) { .said__open:hover .said__who strong { color: var(--ivory); } }
+
+.pins { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.pin { position: absolute; left: 0; top: 0; }
+.pin button { position: absolute; left: -22px; bottom: -8px; display: flex; align-items: flex-start; height: 72px; padding: 0 4px 0 22px; pointer-events: auto; touch-action: none; }
+/* A lead line from the name down to the place. */
+.pin i { position: absolute; left: 21px; top: 24px; bottom: 8px; width: 1.5px; background: linear-gradient(var(--brass), rgb(201 169 111 / 0.55)); }
+.pin i::after { content: ''; position: absolute; left: -3.75px; bottom: -4.5px; width: 9px; height: 9px; border-radius: 50%; background: var(--brass); box-shadow: 0 0 0 4px rgb(201 169 111 / 0.28), 0 0 12px rgb(7 17 28 / 0.8); }
+.pin span { margin-left: -1px; padding: 3px 9px 4px; border-radius: 3px; background: rgb(7 17 28 / 0.8); font-size: 13px; font-weight: 600; line-height: 1.3; white-space: nowrap; color: var(--ivory); animation: fade 0.6s ease; }
+.pin[data-left] button { left: auto; right: -22px; padding: 0 22px 0 4px; }
+.pin[data-left] i { left: auto; right: 21px; }
+.pin[data-left] span { margin: 0 -1px 0 0; }
+
+.sheet .lists { display: flex; margin: -2px -10px 6px; }
+.quote { margin: 14px 0 18px; }
+.quote blockquote { display: grid; gap: 12px; }
+.quote blockquote p { padding-left: 0.42em; font: 400 19px/1.45 var(--serif); text-indent: -0.42em; text-wrap: pretty; }
+.quote blockquote .quote__asked { padding: 0; font: 400 14px/1.45 var(--sans); text-indent: 0; color: var(--mute); }
+.quote figcaption { display: grid; margin-top: 14px; color: var(--mute); }
+.quote figcaption strong { font-weight: 600; color: var(--brass); }
+.quote__go { margin: 0 0 16px; }
+.quote__all { margin: 16px 0 0 -11px; }
+.accts { margin: 2px -12px 0; }
+.accts button { display: grid; grid-template-columns: 62px 1fr; gap: 10px; width: 100%; padding: 9px 12px; border-radius: 4px; }
+.accts button:hover { background: rgb(241 234 219 / 0.07); }
+.accts__t { font-size: 13px; line-height: 1.65; font-variant-numeric: tabular-nums; color: var(--brass); }
+.accts strong { font-weight: 600; }
+.accts small { font-size: 13px; color: var(--mute); }
+.accts__b > span { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; font: 400 14.5px/1.45 var(--serif); color: rgb(241 234 219 / 0.8); }
+.accts li[aria-current] button { background: rgb(241 234 219 / 0.08); }
 
 /* ----------------------------------------------------------- photo mode */
 /* The scene takes the shape of the picture, so what is framed is what is saved. */
@@ -386,7 +438,7 @@ input[role='switch']:checked::after { translate: 18px; }
 }
 .app[data-over='photo'] .ui > *, .app[data-over='photo'] .ui::before { visibility: hidden; }
 /* The scene sets the visibility of each of these itself. */
-.app[data-over='photo'] :is(.marks, .cutlabels) { display: none; }
+.app[data-over='photo'] :is(.marks, .cutlabels, .pins) { display: none; }
 .app[data-over='photo'] .notice-slot { visibility: visible; position: relative; top: calc(var(--bar) - 40px); }
 .photo { position: absolute; inset: 0; pointer-events: none; }
 .photo__blink { background: var(--night); animation: blink 0.5s ease both; }
@@ -409,7 +461,7 @@ input[role='switch']:checked::after { translate: 18px; }
 .map { position: absolute; inset: 0; background: var(--night); animation: fade 0.6s ease; }
 .map canvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; }
 .map canvas:active { cursor: grabbing; }
-.app[data-over='map'] :is(.marks, .cutlabels, .room, .tagline, .opening, .ending, .top__photo, .top__eye) { display: none; }
+.app[data-over='map'] :is(.marks, .cutlabels, .pins, .room, .tagline, .opening, .ending, .top__photo, .top__eye) { display: none; }
 .app[data-over='map'] .top { background: none; }
 .app[data-over='map'] .dock { background: linear-gradient(to top, rgb(7 17 28 / 0.96) 0, rgb(7 17 28 / 0.86) 62%, transparent); }
 .mapline { max-width: 620px; text-align: center; text-wrap: balance; text-shadow: 0 1px 8px rgb(7 17 28 / 0.95), 0 0 3px rgb(7 17 28 / 0.9); }
@@ -499,6 +551,11 @@ input[role='switch']:checked::after { translate: 18px; }
     background: rgb(9 21 33 / 0.97); animation-name: lift;
   }
   .sheet__body { padding-bottom: calc(24px + env(safe-area-inset-bottom)); }
+  .app:has(.sheet) .said { display: none; }
+  .said__open { gap: 5px; padding: 11px 2px 11px 20px; }
+  .said__line { font-size: 16px; line-height: 1.38; }
+  .said__who { font-size: 12.5px; }
+  .said .ib { min-width: 44px; height: 44px; margin-top: 0; }
   .loading strong { font-size: 48px; }
 
   .views__map { display: inline-flex; flex: none !important; width: 46px; padding: 0; box-shadow: inset 0 0 0 1px var(--faint); background: rgb(7 17 28 / 0.45); }
@@ -543,6 +600,8 @@ input[role='switch']:checked::after { translate: 18px; }
   .clock__title { font-size: 15px; }
   .dock__row { flex-direction: row; align-items: flex-end; }
   .views { justify-content: flex-end; }
+  .said__line { font-size: 15px; line-height: 1.35; -webkit-line-clamp: 2; display: -webkit-box; -webkit-box-orient: vertical; overflow: hidden; }
+  .said__open { padding-block: 7px; gap: 3px; }
   .sheet { grid-area: 1 / 2 / 4 / 3; align-self: stretch; max-height: 100%; height: auto; width: 340px; border-radius: 0; margin: 0; z-index: 3; }
 }
 

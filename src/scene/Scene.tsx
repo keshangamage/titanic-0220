@@ -3,6 +3,7 @@ import * as THREE from 'three';
 import { Preload } from '@react-three/drei';
 import { useFrame } from '@react-three/fiber';
 import { CameraRig } from '../cameras/CameraRig';
+import { AccountPin } from './AccountPin';
 import { Boats } from './Boats';
 import { Cutaway } from './Cutaway';
 import { Director } from './Director';
@@ -89,6 +90,7 @@ export function Scene() {
     <>
       <Director />
       <CameraRig />
+      <AccountPin />
       <NightLight />
       <Outside />
       <Rooms />

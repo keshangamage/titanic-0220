@@ -109,6 +109,7 @@ export function CameraRig() {
       st.current.orbitTouched = true;
     };
     cameraShared.look = () => facing();
+    cameraShared.turnTo = (look) => turnTo(look);
     cameraShared.zoom = (f) => {
       st.current.lookGoal.zoom = f;
     };
@@ -380,6 +381,23 @@ export function CameraRig() {
       home = [0, 0, 1];
     }
     return now.every((n, i) => Math.abs(n - home[i]) < 0.15) ? null : now;
+  }
+
+  /** Goes to face something from within the same view: on foot in a room, and in one slow move elsewhere. */
+  function turnTo(n: number[]) {
+    const r = st.current;
+    const still = usePrefs.getState().reducedMotion;
+    if (r.mode === null) return;
+    if (onFoot(r.mode)) {
+      const [x, z, y, yaw, pitch] = n;
+      const to = walker.asset!.walk.nearest([x, y, z], walker.dry ?? undefined);
+      if (!to || !walkTo(to, { x, y, z, yaw, pitch }, still)) face(r.mode, n);
+      return;
+    }
+    copyPose(r.from, r.pose);
+    face(r.mode, n);
+    r.u = still ? 1 : 0;
+    r.dur = 1.9;
   }
 
   /** Takes up what a link describes, within the limits of the view. Anything else in it is ignored. */

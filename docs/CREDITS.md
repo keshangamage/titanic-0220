@@ -15,6 +15,7 @@ Research sources for historical claims are listed in the app under **Sources** a
 | `src/map/coast.json` | [Natural Earth](https://www.naturalearthdata.com/downloads/50m-physical-vectors/50m-land/) | Public domain | 1:50m land | Cut to the North Atlantic and simplified by `tools/coast.mjs` |
 | Iceberg, sea, smoke, rockets, sky | Made for this project | Original | Generated in the browser by `src/scene/` | None |
 | All sound | Made for this project | Original | Synthesised in the browser by `src/audio/` | None |
+| Quotations in `src/data/accounts.ts` | The witnesses named, to the inquiries of 1912 | Public record; transcripts by the [Titanic Inquiry Project](https://www.titanicinquiry.org/), credited here and beside each quotation | The page linked from each account | Shortened where dots show it |
 | Icons and favicon | Made for this project | Original | `src/ui/icons.tsx`, `public/favicon.svg` | None |
 
 ## Plans and diagrams measured for the model

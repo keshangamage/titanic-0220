@@ -23,6 +23,7 @@ export const FullscreenIcon = () => <I><path d="M4.5 9V4.5H9M15 4.5h4.5V9M19.5 1
 export const BookIcon = () => <I><path d="M12 6.5C10 5 7.2 4.6 4 5v13c3.2-.4 6 0 8 1.5 2-1.5 4.8-1.9 8-1.5V5c-3.2-.4-6 0-8 1.5z" /><path d="M12 6.5v13" /></I>;
 export const CloseIcon = () => <I><path d="M6 6l12 12M18 6L6 18" /></I>;
 export const ListIcon = () => <I><path d="M9 6.5h11M9 12h11M9 17.5h11" /><path d="M4.5 6.5h.01M4.5 12h.01M4.5 17.5h.01" strokeWidth="2.4" /></I>;
+export const QuoteIcon = () => <I><path d="M4.5 5.5h15v10.5h-8L7.5 19.5V16h-3z" /><path d="M8.5 9.3h7M8.5 12.2h4.5" /></I>;
 export const DoorIcon = () => <I><path d="M7 20.5V4h10v16.5M4.5 20.5h15" /><path d="M13.8 12.3h.01" strokeWidth="2.4" /></I>;
 export const WalkIcon = () => <I><circle cx="12.6" cy="4.6" r="1.6" /><path d="M12.4 8.6 10.6 14l3 2.4.8 4.6M10.6 14l-1.4 3.2L6.6 21M12.4 8.6 9 10.4l-1 3M12.4 8.6l2.4 3 3 1" /></I>;
 export const CameraIcon = () => <I><path d="M4 8.5h3.5L9 6h6l1.5 2.5H20v10H4z" /><circle cx="12" cy="13" r="3.2" /></I>;

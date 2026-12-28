@@ -1,8 +1,9 @@
 import { SPEEDS, type Speed } from '../simulation/constants';
 import { jump, restart, stepBy, togglePlay, useAtEnd, usePlaying } from '../map/time';
 import { useClock, useView } from '../state/store';
+import { toggleAccounts } from './Accounts';
 import { toggleMap } from './RescueMap';
-import { BackIcon, ForwardIcon, ListIcon, MapIcon, NextIcon, PauseIcon, PlayIcon, PrevIcon, RestartIcon, ZoomTimeIcon } from './icons';
+import { BackIcon, ForwardIcon, ListIcon, MapIcon, NextIcon, PauseIcon, QuoteIcon, PlayIcon, PrevIcon, RestartIcon, ZoomTimeIcon } from './icons';
 
 export function Transport({ zoomed, onZoom }: { zoomed: boolean; onZoom(): void }) {
   const playing = usePlaying();
@@ -50,6 +51,9 @@ export function Transport({ zoomed, onZoom }: { zoomed: boolean; onZoom(): void 
           <ZoomTimeIcon /><span>{zoomed ? 'Whole night' : 'Final minutes'}</span>
         </button>
       )}
+      <button className="tb only-wide" onClick={toggleAccounts} title="What people said happened, in their own words (T)">
+        <QuoteIcon /><span>Accounts</span>
+      </button>
       <button className="tb" onClick={() => openSheet({ kind: 'events' })} title="Every event, as text">
         <ListIcon /><span>Events</span>
       </button>

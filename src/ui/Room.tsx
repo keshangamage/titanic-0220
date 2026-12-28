@@ -8,6 +8,7 @@ import { useRooms } from '../rooms/store';
 import type { RoomId } from '../rooms/types';
 import { walker, walkTo } from '../rooms/walker';
 import { EVIDENCE_LABEL } from '../data/types';
+import { AccountLinks } from './Accounts';
 import { usePrefs, useView } from '../state/store';
 import { DoorIcon, ListIcon } from './icons';
 import { currentState, useElapsed } from './useNow';
@@ -164,6 +165,7 @@ export function RoomPanel({ sources }: { sources(list: Note['sources']): React.R
       {ROOM_INFO[shown].over === null && s.lights.main > 0 && !usePrefs.getState().visibilityAssist && (
         <p className="caveat">It was kept dark here so the officers could see ahead. Visibility assist, the eye at the top, turns the lamps on.</p>
       )}
+      <AccountLinks title="What people said happened here" of={(a) => a.view === shown} />
       {room && room.sources.length > 0 && <h4>Sources</h4>}
       {room && sources(room.sources)}
     </article>

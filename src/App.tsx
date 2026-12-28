@@ -6,6 +6,7 @@ import { useBoot } from './state/boot';
 import { useRooms } from './rooms/store';
 import { usePhoto } from './photo/store';
 import { usePrefs, useView } from './state/store';
+import { AccountCard, AccountPin } from './ui/Accounts';
 import { ClockPanel } from './ui/ClockPanel';
 import { Fallback, hasWebGL2, SceneBoundary } from './ui/Fallback';
 import { Ending, Notice, Opening } from './ui/Messages';
@@ -61,6 +62,7 @@ export function App() {
       {failure && <Fallback reason={failure} />}
       <CutLabels />
       <RoomMarkers />
+      <AccountPin />
       <RescueMap />
       <div className="ui">
         <TopBar />
@@ -73,6 +75,7 @@ export function App() {
           </div>
           <div className="foot">
             <Captions />
+            <AccountCard />
             <Opening />
           </div>
           <Ending />

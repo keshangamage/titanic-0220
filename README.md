@@ -1,6 +1,6 @@
 # 02:20 — Titanic’s Final Hours
 
-An interactive 3D reconstruction of RMS Titanic’s last hours, from 11:35 PM on 14 April 1912 to 2:20 AM on 15 April. Watch from outside, walk about the bridge, the wireless rooms and the grand staircase, move freely through time in both directions, and open the hull to follow the water. A map shows the ships that heard her calls, and Carpathia’s race to reach her.
+An interactive 3D reconstruction of RMS Titanic’s last hours, from 11:35 PM on 14 April 1912 to 2:20 AM on 15 April. Watch from outside, walk about the bridge, the wireless rooms and the grand staircase, move freely through time in both directions, and open the hull to follow the water. A map shows the ships that heard her calls, and Carpathia’s race to reach her. As the night goes on, survivors say what they saw, in the words they gave to the inquiries of 1912.
 
 It runs entirely in the browser. There is no server, account, tracking or outside request: every model, font and sound is local or generated on the spot.
 
@@ -37,6 +37,7 @@ In VS Code, open this folder and run **Terminal → Run Task → Start the app**
 | X | Open or close the hull |
 | C | Open or close the rescue map |
 | P | Photo mode |
+| T | What people said |
 | R | Reset the view, or the map |
 | L | Copy a link to this moment |
 | M | Sound on or off |
@@ -48,6 +49,8 @@ Drag to look around or orbit, scroll or pinch to zoom, and drag with two fingers
 **Walking.** In the bridge, the wireless rooms and the staircase, drag to look around and click or tap the floor to walk there. The small rings mark things to walk up to and read about, and **What’s here** lists them all. Doors lead from one room to the next. The rooms share the ship’s clock: the floor tilts with her, the lamps fail when hers did, and the sea comes in.
 
 **Rescue map.** Every ship whose place that night is known, on the same clock as everything else. Titanic calls, ships answer and turn, and Carpathia closes in. The main clock stops at 2:20 AM, but on the map time goes on to 4:15, when the first lifeboat reached Carpathia. Drag and zoom it like any map. Choose a ship to read what she did, or **List** to see them all in words. On a phone it is the map button beside **Inside the hull**.
+
+**Accounts.** Sixty-two short pieces of testimony from forty-one people, taken from the two official inquiries of 1912. Each appears when the clock reaches its moment, with a mark on the place where the speaker was. Choose one to read more, with a link to the transcript. **Accounts** lists them all, and choosing one there goes to its time and place. On a phone the list is under **Events**. Settings turns the cards off.
 
 **Photo mode.** The camera button (or P) clears everything away but the scene. Choose a shape, keep or drop the caption, and save a picture much sharper than the screen: 3840 × 2160 on a good computer, smaller on a phone or at lower detail. You can still look around, change view and play. The controls fade after four seconds and come back when you move.
 
@@ -64,6 +67,7 @@ You can also type one:
 | `at` | Ship time, from 11:35 to 2:20, or to 4:15 on the map | `?at=2:16` or `?at=2:16:20` |
 | `view` | `cinematic`, `orbit`, `bridge`, `crowsnest`, `lifeboat`, `underwater`, `wireless`, `staircase`, `hull` or `map` | `?at=2:16&view=staircase` |
 | `look` | Where you stood and which way you faced. Written by the button, and optional | |
+| `read` | One person’s account. On its own it also sets the time and the place | `?read=boxhall-berg` |
 
 If a view isn’t open at that time, such as a room already under water, the page says why and shows Cinematic. The moment leaves the address bar once time or the view moves on.
 
@@ -84,17 +88,20 @@ One clock holds a single number: seconds since 11:35 PM. `getSceneState(seconds)
 | Folder | Contents |
 | --- | --- |
 | `src/simulation/` | Clock, keyframes, the ship’s attitude and path, and `getSceneState` |
-| `src/data/` | Events, compartments, boats, rockets and wireless, each with evidence and sources |
+| `src/data/` | Events, compartments, boats, rockets, wireless and accounts, each with evidence and sources |
 | `src/scene/` | Ship, sea, sky, iceberg, boats, smoke, cutaway and post-processing |
 | `src/cameras/` | The views, the cutaway view and when each is available |
 | `src/rooms/` | Walking: where one can stand, routes, room light and materials, clocks, telegraphs and helm |
 | `src/map/` | The other ships: tracks, messages, coast, the chart, and its clock after 2:20 |
+| `src/accounts/` | Which account is on screen, and where to look from |
 | `src/photo/` | Taking, captioning and saving a picture |
 | `src/ui/` | Timeline, clock, panels, settings, captions and the text version |
 | `src/audio/` | Synthesised sound, cues and captions |
 | `tools/blender/` | Python that builds the ship and her interior in Blender |
-| `docs/research/` | Research notes behind the shape, timing, flooding, lighting and rescue |
+| `docs/research/` | Research notes behind the shape, timing, flooding, lighting, rescue and accounts |
 | `tests/` | Unit tests and browser tests |
+
+To add or change an **account**, edit `src/data/accounts.ts`, then run `node tools/check-quotes.mjs`. It compares every quotation with the transcript, word for word, and needs the internet.
 
 To change **when** something happens, edit `src/data/`, or `src/map/ships.ts` for the other ships. Trim, list, speed and lights are keyframes in `src/data/motion.ts`.
 
@@ -123,8 +130,8 @@ How a model plugs into the app is described in [docs/ASSET-CONTRACT.md](docs/ASS
 
 The **Sources** panel in the app explains this in full. In short:
 
-- **Documented:** the ship’s main dimensions and layout, the order of events, and what witnesses reported.
-- **Estimated:** boat and rocket times, trim and list between reported moments, where the other ships were, the iceberg’s shape, the breakup, and paint colours.
+- **Documented:** the ship’s main dimensions and layout, the order of events, and what witnesses reported. Quotations are word for word.
+- **Estimated:** boat and rocket times, the minute at which most people spoke or saw something, trim and list between reported moments, where the other ships were, the iceberg’s shape, the breakup, and paint colours.
 - **Illustrative:** water levels inside the hull, damage outlines, underwater visibility, camera paths and sound.
 
 ## Credits

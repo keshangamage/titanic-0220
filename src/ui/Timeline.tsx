@@ -175,7 +175,7 @@ export function Timeline({ zoomed }: { zoomed: boolean }) {
             const u = frac(e.t);
             if (u < -0.001 || u > 1.001) return null;
             return (
-              <span key={e.id} className="timeline__name" data-edge={u < 0.06 ? 'start' : u > 0.94 ? 'end' : undefined}
+              <span key={e.id} className="timeline__name" data-id={e.id} data-edge={u < 0.06 ? 'start' : u > 0.94 ? 'end' : undefined}
                 style={{ left: `${u * 100}%` }}>
                 {e.title}
               </span>

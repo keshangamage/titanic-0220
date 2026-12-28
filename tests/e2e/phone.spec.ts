@@ -177,3 +177,24 @@ test('the rescue map fits a phone, and a ship is chosen with a finger', async ({
   await expect(page.locator('.map')).toHaveCount(0);
   await expectClock(page, '2:20 AM');
 });
+
+test('what people said can be read and found by touch', async ({ page }) => {
+  await open(page, { quality: 'low', reducedMotion: true });
+  await seek(page, 5585);
+  const card = page.locator('.said');
+  await expect(card).toContainText('Eloise Smith');
+  const hide = (await card.getByRole('button', { name: 'Hide this account' }).boundingBox())!;
+  expect(Math.min(hide.width, hide.height)).toBeGreaterThanOrEqual(44);
+  await card.getByTitle('Read the whole account').tap();
+  const sheet = page.locator('.sheet');
+  await expect(sheet).toContainText('Eloise Smith');
+  await sheet.getByRole('button', { name: /^Next: / }).tap();
+  await expect(sheet).toContainText('Frederick Ray');
+  await page.getByRole('button', { name: 'Close panel' }).tap();
+  await page.getByRole('button', { name: 'Events' }).tap();
+  await sheet.getByRole('button', { name: 'Accounts' }).tap();
+  await sheet.getByRole('button', { name: /Charles Joughin.*under the water/ }).tap();
+  await expectClock(page, '2:19 AM');
+  const mark = (await page.locator('.pin button').boundingBox())!;
+  expect(mark.y).toBeLessThan((await sheet.boundingBox())!.y);
+});

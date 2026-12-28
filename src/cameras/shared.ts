@@ -13,6 +13,10 @@ export const cameraShared = {
   roomTap: null as ((x: number, y: number) => void) | null,
   /** The markers on things in a room, moved by the scene. */
   markers: null as HTMLElement | null,
+  /** The mark where a speaker stood, moved by the scene. */
+  pin: null as HTMLElement | null,
+  /** Turns or walks to face something without leaving the view. The same numbers as for a link. */
+  turnTo: (_: number[]) => {},
   /** Where the visitor stands and faces, as numbers for a link. Null where the view is as it opened. */
   look: (): number[] | null => null,
   /** What a link asked for, until its view is on screen. */

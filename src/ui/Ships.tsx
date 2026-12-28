@@ -3,6 +3,7 @@ import { spell } from '../map/geo';
 import { milesOff, OTHERS, saysAt, shipById, SHIPS, spotAt } from '../map/ships';
 import { formatLate } from '../simulation/clock';
 import { useView } from '../state/store';
+import { AccountLinks } from './Accounts';
 import { SourceList, Tag } from './bits';
 import { howFar } from './RescueMap';
 import { ListIcon } from './icons';
@@ -30,6 +31,7 @@ export function ShipPanel({ id }: { id: string }) {
       </dl>
       {s.body.map((b) => <p key={b}>{b}</p>)}
       {s.caveat && <p className="caveat">{s.caveat}</p>}
+      <AccountLinks of={(a) => a.ship === s.id} />
       <h4>Sources</h4>
       <SourceList items={s.sources} />
       <button className="tb tb--line shipback" onClick={() => useView.getState().openSheet({ kind: 'ships' })}><ListIcon />All the ships</button>
