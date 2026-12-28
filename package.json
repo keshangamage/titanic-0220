@@ -1,0 +1,46 @@
+{
+  "name": "titanic-0220",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "02:20 — Titanic's Final Hours. An interactive historical reconstruction in the browser.",
+  "engines": {
+    "node": "^20.19.0 || >=22.12.0"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "assets": "bash tools/build-assets.sh",
+    "test:e2e": "playwright test"
+  },
+  "dependencies": {
+    "@fontsource-variable/libre-franklin": "^5.3.1",
+    "@fontsource/libre-caslon-display": "^5.3.1",
+    "@fontsource/libre-caslon-text": "^5.3.1",
+    "@react-three/drei": "^10.7.9",
+    "@react-three/fiber": "^9.8.2",
+    "@react-three/postprocessing": "^3.2.2",
+    "postprocessing": "^6.39.6",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "three": "^0.187.0",
+    "three-mesh-bvh": "^0.8.3",
+    "zustand": "^5.1.1"
+  },
+  "devDependencies": {
+    "@gltf-transform/cli": "^4.5.1",
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^20.19.43",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@types/three": "^0.187.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "vitest": "^4.1.12"
+  }
+}

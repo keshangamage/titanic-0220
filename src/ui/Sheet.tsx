@@ -1,0 +1,283 @@
+import { useEffect, useRef, type ReactNode } from 'react';
+import { availability, cutawayAvailability, VIEWS, WALKS } from '../cameras/views';
+import { COMPARTMENTS } from '../data/compartments';
+import { events } from '../data/events';
+import { RECONSTRUCTION_NOTES, RESCUE } from '../data/panels';
+import { sources, sourceById } from '../data/sources';
+import { EVIDENCE_LABEL, EVIDENCE_MEANING, type Evidence, type EventRecord } from '../data/types';
+import { formatClock } from '../simulation/clock';
+import type { FloodStage } from '../simulation/types';
+import { useClock, usePrefs, useView, type Quality, type Sheet as SheetT } from '../state/store';
+import type { Note } from '../rooms/loader';
+import { CloseIcon, WalkIcon } from './icons';
+import { RoomPanel, ThingPanel } from './Room';
+import { currentState, useCurrentEvent, useElapsed } from './useNow';
+import { chooseCamera } from './ViewPicker';
+
+export const STAGE_TEXT: Record<FloodStage, string> = {
+  dry: 'Dry',
+  entering: 'Water entering',
+  flooding: 'Flooding',
+  flooded: 'Mostly flooded',
+};
+
+const TITLES: Record<NonNullable<SheetT>['kind'], string> = {
+  event: 'This moment',
+  compartment: 'Inside the hull',
+  sources: 'Sources & reconstruction',
+  events: 'The night in order',
+  settings: 'Settings',
+  cameras: 'Choose a view',
+  rescue: 'The rescue',
+  room: 'What’s here',
+  thing: 'What’s here',
+};
+
+export function Sheet() {
+  const sheet = useView((s) => s.sheet);
+  const close = () => useView.getState().openSheet(null);
+  const ref = useRef<HTMLElement>(null);
+  const kind = sheet?.kind;
+  const lastFocus = useRef<HTMLElement | null>(null);
+
+  useEffect(() => {
+    if (kind) {
+      // Only someone using the keyboard needs their place kept.
+      const from = document.activeElement;
+      if (!lastFocus.current && from instanceof HTMLElement && from.matches(':focus-visible')) lastFocus.current = from;
+      ref.current?.focus({ preventScroll: true });
+      ref.current?.querySelector('.sheet__body')?.scrollTo(0, 0);
+    } else {
+      lastFocus.current?.focus?.({ preventScroll: true });
+      lastFocus.current = null;
+    }
+  }, [kind]);
+
+  if (!sheet) return null;
+  return (
+    <aside className={`sheet sheet--${sheet.kind}`} ref={ref} tabIndex={-1} role="dialog" aria-label={TITLES[sheet.kind]}>
+      <div className="sheet__head">
+        <h2>{TITLES[sheet.kind]}</h2>
+        <button className="ib" onClick={close} aria-label="Close panel" title="Close (Esc)"><CloseIcon /></button>
+      </div>
+      <div className="sheet__body">
+        {sheet.kind === 'event' && <EventPanel />}
+        {sheet.kind === 'compartment' && <CompartmentPanel id={sheet.id} />}
+        {sheet.kind === 'sources' && <SourcesPanel />}
+        {sheet.kind === 'events' && <EventList />}
+        {sheet.kind === 'settings' && <SettingsPanel />}
+        {sheet.kind === 'cameras' && <CameraPanel />}
+        {sheet.kind === 'rescue' && <RescuePanel />}
+        {sheet.kind === 'room' && <RoomPanel sources={(list) => <NoteSources items={list} />} />}
+        {sheet.kind === 'thing' && <ThingPanel id={sheet.id} sources={(list) => <NoteSources items={list} />} />}
+      </div>
+    </aside>
+  );
+}
+
+const Tag = ({ e }: { e: Evidence }) => (
+  <span className={`ev ev--${e}`} title={EVIDENCE_MEANING[e]}>{EVIDENCE_LABEL[e]}</span>
+);
+
+function SourceList({ items }: { items: EventRecord['sources'] }) {
+  if (!items.length) return null;
+  return (
+    <ul className="srcs">
+      {items.map(({ id, supports }) => {
+        const s = sourceById(id);
+        return (
+          <li key={id + supports}>
+            <a href={s.url} target="_blank" rel="noreferrer">{s.title}</a>
+            <span>{s.institution}</span>
+            <p>{supports}</p>
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
+
+function NoteSources({ items }: { items: Note['sources'] }) {
+  return (
+    <ul className="srcs">
+      {items.map((s) => (
+        <li key={s.url + s.supports}>
+          <a href={s.url} target="_blank" rel="noreferrer">{s.title}</a>
+          <span>{s.institution}</span>
+          <p>{s.supports}</p>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+/** Follows the clock, so the panel stays true while time moves behind it. */
+function EventPanel() {
+  const e = useCurrentEvent();
+  return (
+    <article>
+      <p className="when">{e.when} <Tag e={e.evidence} /></p>
+      <h3>{e.title}</h3>
+      <p>{e.body}</p>
+      {e.caveat && <p className="caveat">{e.caveat}</p>}
+      {e.sources.length > 0 && <h4>Sources</h4>}
+      <SourceList items={e.sources} />
+    </article>
+  );
+}
+
+function CompartmentPanel({ id }: { id: string }) {
+  useElapsed(5);
+  const c = COMPARTMENTS.find((x) => x.id === id);
+  if (!c) return null;
+  const state = currentState().compartments.find((x) => x.id === id);
+  const stage = state?.stage ?? 'dry';
+  return (
+    <article>
+      <p className="when">{formatClock(currentState().t)} <Tag e="illustrative" /></p>
+      <h3>{c.name}</h3>
+      <p className={`stage stage--${stage}`}>{STAGE_TEXT[stage]}{c.struck ? ' · opened by the collision' : ''}</p>
+      <p>{c.purpose}</p>
+      <h4>How water got here</h4>
+      <p>{c.water}</p>
+      <p className="caveat">Water levels are an illustrative model. Witnesses described when and where water came in, but nobody measured it.</p>
+      <SourceList items={c.sources} />
+    </article>
+  );
+}
+
+export function EventList() {
+  const now = useCurrentEvent();
+  return (
+    <ol className="events">
+      {events.map((e) => (
+        <li key={e.id} aria-current={e.id === now.id ? 'true' : undefined}>
+          <button onClick={() => useClock.getState().seek(e.t)}>
+            <span className="events__t">{formatClock(e.t)}</span>
+            <span className="events__b"><strong>{e.title}</strong><span>{e.body}</span></span>
+          </button>
+        </li>
+      ))}
+    </ol>
+  );
+}
+
+function SourcesPanel() {
+  return (
+    <article>
+      <p>
+        This is an original reconstruction, built from inquiry records and later research. The night was dark and
+        frightening, and the people who described it did not always agree. Everything here belongs to one of three kinds.
+      </p>
+      <dl className="kinds">
+        {(['documented', 'estimated', 'illustrative'] as Evidence[]).map((k) => (
+          <div key={k}><dt><Tag e={k} /></dt><dd>{EVIDENCE_MEANING[k]}</dd></div>
+        ))}
+      </dl>
+      {RECONSTRUCTION_NOTES.map((n) => (
+        <section key={n.title}><h3>{n.title} <Tag e={n.evidence} /></h3><p>{n.body}</p></section>
+      ))}
+      <h3>References</h3>
+      <ul className="srcs">
+        {sources.map((s) => (
+          <li key={s.id}>
+            <a href={s.url} target="_blank" rel="noreferrer">{s.title}</a>
+            <span>{s.institution}</span>
+            <p>{s.supports}</p>
+          </li>
+        ))}
+      </ul>
+    </article>
+  );
+}
+
+function RescuePanel() {
+  return (
+    <article>
+      {RESCUE.map((r) => (
+        <section key={r.title}>
+          <h3>{r.title}</h3>
+          <p>{r.body}</p>
+          <SourceList items={r.sources} />
+        </section>
+      ))}
+    </article>
+  );
+}
+
+function Toggle({ label, hint, on, onChange }: { label: string; hint: ReactNode; on: boolean; onChange(v: boolean): void }) {
+  return (
+    <label className="opt">
+      <span><strong>{label}</strong><span>{hint}</span></span>
+      <input type="checkbox" role="switch" checked={on} onChange={(e) => onChange(e.target.checked)} />
+    </label>
+  );
+}
+
+function SettingsPanel() {
+  const p = usePrefs();
+  return (
+    <div className="opts">
+      <Toggle label="Sound" hint="Synthesised sea, machinery and signals. No voices or music." on={p.soundOn} onChange={(soundOn) => p.set({ soundOn })} />
+      <label className="opt">
+        <span><strong>Volume</strong></span>
+        <input type="range" min={0} max={1} step={0.05} value={p.volume} onChange={(e) => p.set({ volume: Number(e.target.value) })} />
+      </label>
+      <Toggle label="Captions" hint="Describe important sounds in text." on={p.captions} onChange={(captions) => p.set({ captions })} />
+      <Toggle label="Visibility assist" hint="Brightens the night for dim screens. The real night was darker than this." on={p.visibilityAssist} onChange={(visibilityAssist) => p.set({ visibilityAssist })} />
+      <Toggle label="Reduce motion" hint="Views change at once, and the camera and sea hold still." on={p.reducedMotion} onChange={(reducedMotion) => p.set({ reducedMotion })} />
+      <Toggle label="Compartment names" hint="Name each space when the hull is open." on={p.labels} onChange={(labels) => p.set({ labels })} />
+      <label className="opt">
+        <span><strong>Detail</strong><span>Automatic lowers detail if the picture stutters{p.quality === 'auto' ? `. Now ${p.resolvedQuality}.` : '.'}</span></span>
+        <select value={p.quality} onChange={(e) => p.set({ quality: e.target.value as Quality })}>
+          <option value="auto">Automatic</option>
+          <option value="high">High</option>
+          <option value="medium">Medium</option>
+          <option value="low">Low</option>
+        </select>
+      </label>
+      <h3>Keyboard</h3>
+      <dl className="keys">
+        {[['Space', 'Play or pause'], ['← →', 'Back or forward 10 seconds'], ['1 – 8', 'Choose a view'], ['W A S D', 'Walk, in a room. Shift to hurry'], ['Q E', 'Turn, in a room'], ['X', 'Inside the hull'], ['R', 'Reset the view'], ['L', 'Link to this moment'], ['M', 'Sound'], ['F', 'Full screen'], ['Esc', 'Close a panel']].map(([k, v]) => (
+          <div key={k}><dt><kbd>{k}</kbd></dt><dd>{v}</dd></div>
+        ))}
+      </dl>
+    </div>
+  );
+}
+
+function CameraPanel() {
+  const camera = useView((s) => s.camera);
+  const cutaway = useView((s) => s.cutaway);
+  useElapsed(10);
+  const s = currentState();
+  const go = (t: number) => useClock.getState().seek(t);
+  const cut = cutawayAvailability(s);
+  const list = [...VIEWS].sort((a, b) => Number(WALKS.includes(a.id)) - Number(WALKS.includes(b.id)));
+  return (
+    <ul className="cams">
+      {list.map((v) => {
+        const a = availability(v.id, s);
+        return (
+          <li key={v.id} data-off={!a.ok || undefined}>
+            <button disabled={!a.ok} aria-pressed={!cutaway && camera === v.id} onClick={() => chooseCamera(v.id)}>
+              <strong>{v.name}{WALKS.includes(v.id) && <WalkIcon />}</strong><span>{a.ok ? v.hint : a.reason}</span>
+            </button>
+            {!a.ok && a.jump && (
+              <button className="tb tb--line" onClick={() => { go(a.jump!.t); useView.getState().setCamera(v.id); useView.getState().openSheet(null); }}>
+                {a.jump.label} ({formatClock(a.jump.t)})
+              </button>
+            )}
+          </li>
+        );
+      })}
+      {!cut.ok && cut.jump && (
+        <li data-off><button disabled><strong>Inside the hull</strong><span>{cut.reason}</span></button>
+          <button className="tb tb--line" onClick={() => { go(cut.jump!.t); useView.getState().setCutaway(true); useView.getState().openSheet(null); }}>
+            {cut.jump.label} ({formatClock(cut.jump.t)})
+          </button>
+        </li>
+      )}
+    </ul>
+  );
+}

@@ -1,0 +1,96 @@
+# Test report
+
+Third release, with links to a moment and a preview picture, 28 December 2026. Speed was last measured on 27 December; nothing drawn has changed since.
+
+Tested on one computer: a Mac with an Apple M4 Pro and 24 GB of memory, macOS 27.2.1, Node 20.19.4. The browser was Chrome for Testing 161, run by Playwright 1.66.1 against the production build. Phone results come from Chromium imitating a phone's screen and touch, not from a real phone.
+
+## Results
+
+| Check | Result |
+| --- | --- |
+| Type check and production build | Pass. The build warns that one script is over 900 kB (345 kB compressed); that is the 3D engine |
+| Unit tests (`npm test`) | 155 of 155 pass |
+| Browser tests (`npm run test:e2e`) | 43 of 43 pass |
+| Fresh copy, following the README | Installs, builds and passes the unit tests |
+
+## Acceptance scenarios
+
+| Scenario from the brief | How it was checked |
+| --- | --- |
+| The opening shows a four-funnel liner, a readable clock and an obvious first action | Browser test, and by eye |
+| 30 seconds at 10× reaches the collision; midnight changes the date; the last frame is 2:20 AM | Browser tests, the first in real time |
+| Paused at 12:45 AM, time holds through every view and the open hull | Browser test |
+| 1:30 AM back to 11:35 PM leaves the ship intact, dry and quiet | Browser and unit tests |
+| Seeking, playing and rewinding to a moment give the same ship, flooding, lights and boats | Unit test comparing the full state |
+| Water stays level and inside its compartment while the ship is tilted | Unit test of levels, and by eye |
+| Unavailable views explain why | Browser tests, before the first boat and after the breakup |
+| At the end the ship is under, playback stops, and replay restores the opening | Browser and unit tests |
+| Sound, speed, full screen, keyboard, reduced motion, touch and resizing | Browser tests at 1280×720, 390×844 and sizes between |
+| No console errors or missing files | Every browser test fails on either. One steps through the whole night in every view from outside and the open hull |
+
+## The rooms
+
+The bridge, the Marconi rooms and the forward grand staircase, at eye level and on the same clock.
+
+| What was checked | How |
+| --- | --- |
+| Walking with keys, by dragging and clicking, and with a finger | Browser tests, with a mouse and imitating a phone |
+| Every marked object can be walked up to, faced and read about; every door leads on and back | Unit test of all routes; browser test of all objects in each room |
+| The clock takes no notice of walking, and walking none of the clock | Browser test |
+| Water enters each room at the time the flooding model gives, and the room closes with an explanation | Browser and unit tests, and by eye |
+| A visitor on a flooding floor is moved to a dry one, and the rooms are there again on rewind | Browser tests |
+| Clocks show ship's, New York and Greenwich time; telegraphs show the orders of the night | Unit tests, and by eye |
+| Every note has sources, and quoted words are in them | Unit test; each quotation compared with the inquiry transcripts by hand or script |
+| Names of things stay on a phone's screen and off one another | Browser test |
+| A room that fails to load leaves the rest working and can be tried again | Browser test |
+| Footsteps, wading, telegraph and spark sound in the right rooms only | Unit tests of the mix; nobody has listened |
+
+## Links and the preview picture
+
+| What was checked | How |
+| --- | --- |
+| Every second of the night, and every view, reads back from a link as it was written | Unit test |
+| A copied link opens the same time, room, spot and direction | Browser test: walk, copy, open |
+| A link opens paused, offers to play from there or start at 11:35 PM, and leaves the address bar once time moves | Browser test |
+| A view under water by then says so; a link that makes no sense opens the front page | Browser tests |
+| Copying refused by the browser; a phone’s share sheet, opened and closed | Browser tests with stand-ins for the clipboard and the sheet |
+| The preview picture is 1200×630 and 127 KB, and its tags carry the full address when `SITE_URL` is given | Unit test, trial build, and by eye, also cut square and small |
+| Nothing runs together at 320×640 | Browser test, and by eye |
+
+Not checked: how the picture looks on any real message or social site. That needs the site to be online.
+
+## Speed
+
+Time to draw one frame while playing, with the display's frame limit switched off. A 60 Hz screen allows 16.7 ms. Each cell is the middle value, then the value 95% of frames beat.
+
+| Window | Detail | Opening | Rockets, wide | Lifeboat | Open hull | Breakup |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1440×900 at 2× | High | 8.4 / 8.9 ms | 7.6 / 8.7 | 8.4 / 8.8 | 6.2 / 7.2 | 8.5 / 8.9 |
+| 390×844, drawn at 1.5× | Medium | 2.5 / 3.0 ms | 2.5 / 3.0 | 2.5 / 2.9 | 1.7 / 2.9 | 2.5 / 3.2 |
+| 1280×720 at 1× | Low | 2.5 / 3.0 ms | 2.4 / 2.9 | 2.5 / 3.0 | 2.0 / 3.2 | 2.6 / 3.0 |
+
+Inside the rooms, turning on the spot at every marked object:
+
+| Window | Detail | Bridge | Marconi rooms | Staircase |
+| --- | --- | --- | --- | --- |
+| 1280×720 at 1× | High | 2.7 / 3.6 ms | 1.7 / 2.8 | 2.2 / 2.8 |
+| 1280×720 at 2× | Medium | 3.8 / 4.6 ms | 2.5 / 3.1 | 2.5 / 3.0 |
+| 390×844 at 2× | Low | 1.4 / 2.9 ms | 2.1 / 2.8 | 1.9 / 2.7 |
+
+A room opens in 0.6 to 1.1 seconds from this computer's own disk. Over a network its download comes on top: 4.9 MB for the bridge, 6.0 for the Marconi rooms and 7.1 for the staircase, or 3.2, 3.6 and 5.1 MB on a phone. Each is fetched when the room is first entered.
+
+The site is 7.5 MB without the rooms. The rooms add 20 MB, in two sizes, of which a visitor downloads only what the rooms they enter need.
+
+Only this machine was measured. Detail adjusts itself if frames are slow, and can be set by hand in Settings.
+
+## Not verified
+
+- **Sound by ear.** Automated checks confirm that the right sounds start, stop, mix and stay within level, in the rooms too. No person has listened to it.
+- **Safari and Firefox.**
+- **Real phones and tablets**, and any computer other than the one above.
+- **Screen readers.** The tests find controls by their accessible names and roles, but no screen reader was run.
+
+## Known limits
+
+- The browser console shows one deprecation warning, about `THREE.Clock`. It comes from React Three Fiber and has no effect.
+- `npm audit` lists four moderate advisories, all in the tool that compresses the 3D models. It is used only when rebuilding them and is not part of the site.

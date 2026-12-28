@@ -1,0 +1,184 @@
+import { create } from 'zustand';
+import { subscribeWithSelector } from 'zustand/middleware';
+import * as clock from '../simulation/clock';
+import type { Speed } from '../simulation/constants';
+
+/* ------------------------------------------------------------------ */
+/* Historical time. Kept apart from every viewing preference below.    */
+/* ------------------------------------------------------------------ */
+
+interface ClockStore extends clock.ClockState {
+  /** Goes up on every jump in time, so sound can drop what it was doing. */
+  seekEpoch: number;
+  tick(realSeconds: number): void;
+  play(): void;
+  pause(): void;
+  toggle(): void;
+  seek(t: number): void;
+  step(delta: number): void;
+  setSpeed(speed: Speed): void;
+  restart(): void;
+  beginScrub(): void;
+  scrubTo(t: number): void;
+  endScrub(): void;
+}
+
+export const useClock = create<ClockStore>()(
+  subscribeWithSelector((set) => {
+    /** Applies a transition that moves the clock other than by playing. */
+    const jump = (fn: (s: clock.ClockState) => clock.ClockState) =>
+      set((s) => {
+        const n = fn(s);
+        return n.elapsed === s.elapsed ? n : { ...n, seekEpoch: s.seekEpoch + 1 };
+      });
+    return {
+    ...clock.initialClock,
+    seekEpoch: 0,
+    tick: (dt) => set((s) => clock.tick(s, dt)),
+    play: () => jump(clock.play),
+    pause: () => set(clock.pause),
+    toggle: () => jump(clock.togglePlay),
+    seek: (t) => jump((s) => clock.seek(s, t)),
+    step: (d) => jump((s) => clock.step(s, d)),
+    setSpeed: (v) => set((s) => clock.setSpeed(s, v)),
+    restart: () => jump(clock.restart),
+    beginScrub: () => set(clock.beginScrub),
+    scrubTo: (t) => jump((s) => clock.scrubTo(s, t)),
+    endScrub: () => set(clock.endScrub),
+    };
+  }),
+);
+
+/* ------------------------------------------------------------------ */
+/* How the visitor is looking.                                         */
+/* ------------------------------------------------------------------ */
+
+export type CameraId = 'cinematic' | 'orbit' | 'bridge' | 'crowsnest' | 'lifeboat' | 'underwater' | 'wireless' | 'staircase';
+export type Quality = 'auto' | 'high' | 'medium' | 'low';
+export type ResolvedQuality = Exclude<Quality, 'auto'>;
+
+export type Sheet =
+  | { kind: 'event'; id: string }
+  | { kind: 'compartment'; id: string }
+  | { kind: 'sources' }
+  | { kind: 'events' }
+  | { kind: 'settings' }
+  | { kind: 'cameras' }
+  | { kind: 'rescue' }
+  | { kind: 'room' }
+  | { kind: 'thing'; id: string }
+  | null;
+
+interface ViewStore {
+  camera: CameraId;
+  /** The view to return to when the cutaway closes. */
+  cameraBeforeCutaway: CameraId;
+  cutaway: boolean;
+  sheet: Sheet;
+  notice: { id: number; text: string } | null;
+  hoverCompartment: string | null;
+  setCamera(id: CameraId): void;
+  setCutaway(open: boolean): void;
+  openSheet(sheet: Sheet): void;
+  notify(text: string): void;
+  clearNotice(): void;
+  setHoverCompartment(id: string | null): void;
+}
+
+let noticeId = 0;
+
+export const useView = create<ViewStore>()(
+  subscribeWithSelector((set) => ({
+    camera: 'orbit',
+    cameraBeforeCutaway: 'orbit',
+    cutaway: false,
+    sheet: null,
+    notice: null,
+    hoverCompartment: null,
+    setCamera: (camera) => set({ camera, cutaway: false, hoverCompartment: null }),
+    setCutaway: (open) =>
+      set((s) =>
+        open === s.cutaway
+          ? s
+          : open
+            ? { cutaway: true, cameraBeforeCutaway: s.camera }
+            : {
+                cutaway: false,
+                camera: s.cameraBeforeCutaway,
+                hoverCompartment: null,
+                sheet: s.sheet?.kind === 'compartment' ? null : s.sheet,
+              },
+      ),
+    openSheet: (sheet) => set({ sheet }),
+    notify: (text) => set({ notice: { id: ++noticeId, text } }),
+    clearNotice: () => set({ notice: null }),
+    setHoverCompartment: (hoverCompartment) => set({ hoverCompartment }),
+  })),
+);
+
+/* ------------------------------------------------------------------ */
+/* Preferences, remembered on this device where storage is available.  */
+/* ------------------------------------------------------------------ */
+
+interface Prefs {
+  soundOn: boolean;
+  volume: number;
+  captions: boolean;
+  visibilityAssist: boolean;
+  reducedMotion: boolean;
+  quality: Quality;
+  labels: boolean;
+}
+
+interface PrefStore extends Prefs {
+  resolvedQuality: ResolvedQuality;
+  set(patch: Partial<Prefs>): void;
+  setResolvedQuality(q: ResolvedQuality): void;
+}
+
+const KEY = 'titanic-0220:prefs';
+
+function loadPrefs(): Partial<Prefs> {
+  try {
+    const raw = JSON.parse(localStorage.getItem(KEY) ?? '{}') as Partial<Prefs>;
+    // Sound always starts off: it needs a deliberate gesture on every visit.
+    delete raw.soundOn;
+    return raw;
+  } catch {
+    return {};
+  }
+}
+
+const systemReducedMotion = () =>
+  typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+const defaults: Prefs = {
+  soundOn: false,
+  volume: 0.8,
+  captions: true,
+  visibilityAssist: false,
+  reducedMotion: systemReducedMotion(),
+  quality: 'auto',
+  labels: true,
+};
+
+export const usePrefs = create<PrefStore>()(
+  subscribeWithSelector((set, get) => ({
+    ...defaults,
+    ...loadPrefs(),
+    resolvedQuality: 'high',
+    set: (patch) => {
+      set(patch);
+      try {
+        const { volume, captions, visibilityAssist, reducedMotion, quality, labels } = get();
+        localStorage.setItem(
+          KEY,
+          JSON.stringify({ volume, captions, visibilityAssist, reducedMotion, quality, labels }),
+        );
+      } catch {
+        /* Private windows may refuse storage. The setting still applies now. */
+      }
+    },
+    setResolvedQuality: (resolvedQuality) => set({ resolvedQuality }),
+  })),
+);

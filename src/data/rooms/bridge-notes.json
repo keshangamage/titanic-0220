@@ -1,0 +1,269 @@
+[
+  {
+    "id": "room",
+    "title": "The navigating bridge",
+    "body": "You are at the front of the boat deck, about 19 metres above the sea. The covered bridge holds the telegraphs and a wheel; the wheelhouse stands behind it; open wings run out to a cab on each side. At sea it was kept dark, so that nothing spoiled the officers’ view ahead. First Officer Murdoch had charge from ten o’clock that night.",
+    "evidence": "estimated",
+    "caveat": "The layout is measured from drawings of Titanic. Surfaces and fittings follow photographs of her sister ship Olympic, because no photograph of the inside of Titanic’s wheelhouse is known to us.",
+    "sources": [
+      {
+        "title": "Plan of Titanic's wheelhouse and bridge",
+        "institution": "rms-titanic.fr",
+        "url": "https://rms-titanic.fr/otb/armement/pontemb/_t_pont_emb_timonerie_plan_2.jpg",
+        "supports": "Layout and positions."
+      },
+      {
+        "title": "The Instruments and Equipment of Titanic's Navigating Bridge, B. Read",
+        "institution": "rms-titanic.fr",
+        "url": "https://rms-titanic.fr/otb/glossaire/titanic_instruments_&_equipment_navigating_bridge.pdf",
+        "supports": "Fittings and their purpose."
+      },
+      {
+        "title": "R. Hichens, British inquiry, day 3",
+        "institution": "Titanic Inquiry Project",
+        "url": "https://www.titanicinquiry.org/BOTInq/BOTInq03Hichens01.php",
+        "supports": "Who was on watch."
+      }
+    ]
+  },
+  {
+    "id": "telegraphs",
+    "title": "Five telegraphs",
+    "body": "Pull a handle and a bell rings below, where a pointer shows the same order. The two outer telegraphs were linked and spoke to the main engines. Beside the port one stand the docking telegraph and an emergency engine telegraph. After the iceberg was seen, Murdoch rang the engine room. Boxhall reached the bridge as the ship struck and read “Full speed astern” on both.",
+    "evidence": "documented",
+    "caveat": "Witnesses in the engine room remembered “Stop”, then slow astern and slow or half ahead. The times of these orders are estimates. The lettering follows drawings of the original dials.",
+    "sources": [
+      {
+        "title": "J. Boxhall, British inquiry, day 13",
+        "institution": "Titanic Inquiry Project",
+        "url": "https://www.titanicinquiry.org/BOTInq/BOTInq13Boxhall01.php",
+        "supports": "What the telegraphs showed, 15350."
+      },
+      {
+        "title": "T. Dillon, British inquiry, day 5",
+        "institution": "Titanic Inquiry Project",
+        "url": "https://www.titanicinquiry.org/BOTInq/BOTInq05Dillon01.php",
+        "supports": "What the engines did, 3716–3729."
+      },
+      {
+        "title": "Telegraph dial faces, B. Read",
+        "institution": "Titanic CAD Plans",
+        "url": "https://titanic-cad-plans.website/wp-content/uploads/2023/06/Telegraphs-Article-2.pdf",
+        "supports": "Number, maker and lettering."
+      },
+      {
+        "title": "Titanic's Engine-Order Telegraphs, E. Sauder and P. Stephenson",
+        "institution": "Marconigraph (archived)",
+        "url": "https://web.archive.org/web/20100617011533/http://marconigraph.com:80/titanic/telegraphs/mgy_eotelegraphs1.html",
+        "supports": "Number, purpose and lettering."
+      }
+    ]
+  },
+  {
+    "id": "forewheel",
+    "title": "The wheel on the open bridge",
+    "body": "This wheel was for harbour and pilotage, when an officer had to see and steer at once. A shaft under the ceiling joins it to the steering gear in the wheelhouse behind. At sea nobody stood here. The brass hood in front covers a Kelvin compass; the two iron balls correct for the pull of the ship’s own steel.",
+    "evidence": "documented",
+    "caveat": "The sizes of the wheel and stand are measured from drawings. Whether the lamp in this compass burned that night is not known.",
+    "sources": [
+      {
+        "title": "The Instruments and Equipment of Titanic's Navigating Bridge, B. Read",
+        "institution": "rms-titanic.fr",
+        "url": "https://rms-titanic.fr/otb/glossaire/titanic_instruments_&_equipment_navigating_bridge.pdf",
+        "supports": "The two wheels, the shaft and the compass."
+      },
+      {
+        "title": "Plan of Titanic's wheelhouse and bridge",
+        "institution": "rms-titanic.fr",
+        "url": "https://rms-titanic.fr/otb/armement/pontemb/_t_pont_emb_timonerie_plan_2.jpg",
+        "supports": "Positions."
+      }
+    ]
+  },
+  {
+    "id": "doors",
+    "title": "The watertight door switch",
+    "body": "Turning this lever let the watertight doors at the bottom of the ship fall shut. A push button beside it rang a warning bell first. Quartermaster Olliver saw Murdoch “about the lever” just after the collision. When Captain Smith gave the order, Hichens heard the answer: they were already closed.",
+    "evidence": "estimated",
+    "caveat": "That a lever stood at the front of the bridge is documented. Its exact place and shape are our reading of drawings; no clear photograph is known to us.",
+    "sources": [
+      {
+        "title": "A. Olliver, Senate inquiry, day 7",
+        "institution": "Titanic Inquiry Project",
+        "url": "https://www.titanicinquiry.org/USInq/AmInq07Olliver01.php",
+        "supports": "Murdoch at the lever."
+      },
+      {
+        "title": "R. Hichens, British inquiry, day 3",
+        "institution": "Titanic Inquiry Project",
+        "url": "https://www.titanicinquiry.org/BOTInq/BOTInq03Hichens01.php",
+        "supports": "“The fore-part of the bridge”, 1030–1031."
+      },
+      {
+        "title": "J. Boxhall, British inquiry, day 13",
+        "institution": "Titanic Inquiry Project",
+        "url": "https://www.titanicinquiry.org/BOTInq/BOTInq13Boxhall01.php",
+        "supports": "Murdoch closing the doors, 15352."
+      },
+      {
+        "title": "The Instruments and Equipment of Titanic's Navigating Bridge, B. Read",
+        "institution": "rms-titanic.fr",
+        "url": "https://rms-titanic.fr/otb/glossaire/titanic_instruments_&_equipment_navigating_bridge.pdf",
+        "supports": "Type and place."
+      }
+    ]
+  },
+  {
+    "id": "steering",
+    "title": "The wheel in use that night",
+    "body": "Robert Hichens took this wheel at ten o’clock. With the blinds down, he said, “I could not see anything but my compass.” At “Hard-a-starboard” he spun the wheel over to port: in 1912 the order named the tiller, not the bow. The ship had swung about two points, 22 degrees, when she struck. He stayed at the wheel until 12:23.",
+    "evidence": "documented",
+    "caveat": "He said the words about the compass in answer to question 1032. The number of turns from midships to hard over is not recorded; we show a likely figure. The quartermaster’s wheel is modelled on Olympic’s.",
+    "sources": [
+      {
+        "title": "R. Hichens, British inquiry, day 3",
+        "institution": "Titanic Inquiry Project",
+        "url": "https://www.titanicinquiry.org/BOTInq/BOTInq03Hichens01.php",
+        "supports": "The order, the swing and the time he was relieved, 948–1018."
+      },
+      {
+        "title": "Olympic's wheelhouse, photograph",
+        "institution": "rms-titanic.fr",
+        "url": "https://rms-titanic.fr/otb/armement/pontemb/o_pont_emb_timonerie_01.jpg",
+        "supports": "The shape of wheel and stand."
+      }
+    ]
+  },
+  {
+    "id": "course",
+    "title": "Compass and course board",
+    "body": "Two small lights were the only ones in the wheelhouse: one in the compass, one on the board that shows the course to steer. That night it read N. 71 W. The compass was 23 degrees away from the true direction, which was S. 86 W., because of the Earth’s field and the ship’s steel. Hichens kept within a degree of it.",
+    "evidence": "documented",
+    "caveat": "The course and the lights are from testimony. The look of the board is a guess; the compass follows the Kelvin pattern named in the sources.",
+    "sources": [
+      {
+        "title": "R. Hichens, British inquiry, day 3",
+        "institution": "Titanic Inquiry Project",
+        "url": "https://www.titanicinquiry.org/BOTInq/BOTInq03Hichens01.php",
+        "supports": "Course board, lights and steering, 939–943 and 1004–1005."
+      },
+      {
+        "title": "J. Boxhall, British inquiry, day 13",
+        "institution": "Titanic Inquiry Project",
+        "url": "https://www.titanicinquiry.org/BOTInq/BOTInq13Boxhall01.php",
+        "supports": "True course S. 86 W."
+      }
+    ]
+  },
+  {
+    "id": "list",
+    "title": "The commutator",
+    "body": "This small dial with a hanging pointer shows how far the ship leans. Hichens called it the commutator, “a little instrument like a clock”. Captain Smith came into the wheelhouse to read it soon after the collision. The ship was already five degrees down to starboard. It was among the first measured signs of how badly she was hurt.",
+    "evidence": "documented",
+    "caveat": "That it stood in front of the compass is documented; its size and face are ours.",
+    "sources": [
+      {
+        "title": "R. Hichens, Senate inquiry, day 5",
+        "institution": "Titanic Inquiry Project",
+        "url": "https://www.titanicinquiry.org/USInq/AmInq05Hichens01.php",
+        "supports": "The captain reading it, and the list."
+      },
+      {
+        "title": "R. Hichens, British inquiry, day 3",
+        "institution": "Titanic Inquiry Project",
+        "url": "https://www.titanicinquiry.org/BOTInq/BOTInq03Hichens01.php",
+        "supports": "The same, 1043."
+      }
+    ]
+  },
+  {
+    "id": "telephones",
+    "title": "Four telephones",
+    "body": "Each loud-speaking telephone reached one place: the forecastle, the crow’s nest, the engine room and the bridge at the stern. After three bells from the crow’s nest one of these rang. Sixth Officer Moody answered, said “Thank you” and repeated the words to Murdoch: “Iceberg right ahead.”",
+    "evidence": "documented",
+    "caveat": "The words are from the inquiry. The instruments are modelled on a 1911 photograph of Olympic’s wheelhouse. We do not know which of the four was the crow’s nest line.",
+    "sources": [
+      {
+        "title": "R. Hichens, British inquiry, day 3",
+        "institution": "Titanic Inquiry Project",
+        "url": "https://www.titanicinquiry.org/BOTInq/BOTInq03Hichens01.php",
+        "supports": "The call and the answer, 978–985."
+      },
+      {
+        "title": "The Electrician, 4 August 1911, page 661",
+        "institution": "GG Archives",
+        "url": "https://www.ggarchives.com/OceanTravel/Titanic/25-ImageLibrary/TheElectrician.html",
+        "supports": "Photograph of the telephones on Olympic."
+      }
+    ]
+  },
+  {
+    "id": "blinds",
+    "title": "A bridge kept dark",
+    "body": "The wheelhouse blinds were “always closed just after sunset”. Any light here would have dazzled the men looking out. Earlier that evening Murdoch had a lit hatch on the forecastle shut: “I want everything dark before the bridge.” The lamps on the ceiling stayed off. Turn on Visibility assist to see the bridge with its own lamps lit.",
+    "evidence": "documented",
+    "caveat": "The blinds and the darkness are from testimony. The colour and cloth of the blinds are guesses.",
+    "sources": [
+      {
+        "title": "R. Hichens, British inquiry, day 3",
+        "institution": "Titanic Inquiry Project",
+        "url": "https://www.titanicinquiry.org/BOTInq/BOTInq03Hichens01.php",
+        "supports": "Blinds and lights, 1002–1005."
+      },
+      {
+        "title": "S. Hemming, British inquiry, day 15",
+        "institution": "Titanic Inquiry Project",
+        "url": "https://www.titanicinquiry.org/BOTInq/BOTInq15Hemming01.php",
+        "supports": "Murdoch’s order about the hatch, 17707 and 17772."
+      }
+    ]
+  },
+  {
+    "id": "morse",
+    "title": "Port wing and Morse lamp",
+    "body": "From this cab an officer could look straight down the ship’s side. The lamp on the post above it flashed Morse code. After midnight Boxhall and Quartermaster Rowe signalled from here to a ship whose lights they saw a few miles away. Captain Smith looked too. None of them saw a clear answer.",
+    "evidence": "documented",
+    "caveat": "Rowe placed the lamp “at the port side of the ship”. That it stood above the cab follows photographs; its shape is simplified.",
+    "sources": [
+      {
+        "title": "J. Boxhall, British inquiry, day 13",
+        "institution": "Titanic Inquiry Project",
+        "url": "https://www.titanicinquiry.org/BOTInq/BOTInq13Boxhall01.php",
+        "supports": "Morse lamp and the other ship, 15404–15413."
+      },
+      {
+        "title": "G. Rowe, Senate inquiry, day 7",
+        "institution": "Titanic Inquiry Project",
+        "url": "https://www.titanicinquiry.org/USInq/AmInq07Rowe01.php",
+        "supports": "The lamp at the port side."
+      }
+    ]
+  },
+  {
+    "id": "rockets",
+    "title": "Starboard wing and the rockets",
+    "body": "Just behind this wing, by emergency boat 1, a socket in the rail held the distress rockets. Boxhall fired them one at a time with a lanyard, clearing people away before each shot. They climbed with “a luminous tail” and burst into white stars. Between shots he carried the lanyard back inside.",
+    "evidence": "documented",
+    "caveat": "The number and the exact times are not known. We show twelve, about six minutes apart, from 12:47 to 1:52.",
+    "sources": [
+      {
+        "title": "J. Boxhall, British inquiry, day 13",
+        "institution": "Titanic Inquiry Project",
+        "url": "https://www.titanicinquiry.org/BOTInq/BOTInq13Boxhall01.php",
+        "supports": "The socket and the rockets, 15395–15400 and 15434."
+      },
+      {
+        "title": "J. Boxhall, British inquiry, day 13 (continued)",
+        "institution": "Titanic Inquiry Project",
+        "url": "https://www.titanicinquiry.org/BOTInq/BOTInq13Boxhall02.php",
+        "supports": "The lanyard, 15593."
+      },
+      {
+        "title": "G. Rowe, Senate inquiry, day 7",
+        "institution": "Titanic Inquiry Project",
+        "url": "https://www.titanicinquiry.org/USInq/AmInq07Rowe01.php",
+        "supports": "Rowe helping until about 1:25."
+      }
+    ]
+  }
+]

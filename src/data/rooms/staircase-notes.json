@@ -1,0 +1,263 @@
+[
+ {
+  "id": "room",
+  "title": "The forward staircase",
+  "body": "This was the main way through first class, between the first and second funnels. The builders’ journal gives it a height of over 60 feet and a width of 16. Each flight climbs forward to a landing, then turns to both sides along the wall. No photograph of Titanic’s own staircase is known. The famous pictures show her sister ship, Olympic.",
+  "evidence": "documented",
+  "caveat": "The design is documented for both ships. Shapes and sizes here were measured on photographs of Olympic and on Titanic’s deck plans, so details of Titanic’s own woodwork are an estimate. Of C deck only the part near the stairs is shown.",
+  "sources": [
+   {
+    "title": "The Shipbuilder, 1911 special number: passenger accommodation",
+    "institution": "Encyclopedia Titanica (transcription)",
+    "url": "https://www.encyclopedia-titanica.org/passenger-accommodation.html",
+    "supports": "Place, size, style and materials of the staircase."
+   },
+   {
+    "title": "Titanic deck plans: boat, A, B and C decks",
+    "institution": "British Titanic Society",
+    "url": "https://britishtitanicsociety.com/titanic-deck-plans/",
+    "supports": "Plan of the halls on each deck."
+   },
+   {
+    "title": "Grand Staircase aboard the RMS Olympic (William H. Rau, 1911)",
+    "institution": "Wikimedia Commons",
+    "url": "https://commons.wikimedia.org/wiki/File:Grand_Staircase_aboard_the_RMS_Olympic_(William_H._Rau_1911).jpg",
+    "supports": "The flight, the balustrades and the clock landing on Olympic."
+   }
+  ]
+ },
+ {
+  "id": "clock",
+  "title": "Honour and Glory crowning Time",
+  "body": "Two winged women stand beside the clock. One writes on a tablet with her foot on a globe, the other holds a palm. The clock was driven by electric pulses from master clocks near the bridge and moved once a minute. A carver who worked on the ship remembered that the clock had not arrived in time, and that a mirror filled the space when she left Belfast.",
+  "evidence": "estimated",
+  "caveat": "The panel follows the one from Olympic that survives in Southampton. Whether Titanic’s clock was fitted before she sailed is unknown: the carver’s memory was published long afterwards. We show the clock.",
+  "sources": [
+   {
+    "title": "RMS Olympic, Honour and Glory Crowning Time",
+    "institution": "Wikimedia Commons",
+    "url": "https://commons.wikimedia.org/wiki/File:RMS_Olympic_Honour_and_Glory_Crowning_Time.JPG",
+    "supports": "Olympic’s panel as it survives."
+   },
+   {
+    "title": "What Does It Mean? (Alan St. George)",
+    "institution": "titanicclock.com",
+    "url": "https://www.titanicclock.com/single-post/2018/01/03/what-does-it-mean",
+    "supports": "The meaning of the figures, and the carver Charles Wilson’s memory of the mirror."
+   },
+   {
+    "title": "Grand Staircase of the Titanic (cites Beveridge 2009, Lynch and Marschall 2003, Halpern)",
+    "institution": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Grand_Staircase_of_the_Titanic",
+    "supports": "The electric clock system."
+   }
+  ]
+ },
+ {
+  "id": "cherub",
+  "title": "The bronze cherub",
+  "body": "A winged boy lifts a torch at the foot of the A deck flight. On this forward staircase he raised his left arm, on the after one his right. The model was a child by the sculptor Pierre Granier in the gardens of Versailles. The bronze base of this cherub has been found on the seabed. The figure itself has not.",
+  "evidence": "estimated",
+  "caveat": "Modelled from photographs of Olympic’s cherub. The smaller cherub brought up in 1987 came from the after staircase.",
+  "sources": [
+   {
+    "title": "The Titanic Cherub",
+    "institution": "titanicclock.com",
+    "url": "https://www.titanicclock.com/the-titanic-cherub",
+    "supports": "Which arm was raised, the model at Versailles, and what has been recovered."
+   },
+   {
+    "title": "Grand Staircase aboard the RMS Olympic (William H. Rau, 1911)",
+    "institution": "Wikimedia Commons",
+    "url": "https://commons.wikimedia.org/wiki/File:Grand_Staircase_aboard_the_RMS_Olympic_(William_H._Rau_1911).jpg",
+    "supports": "Olympic’s cherub, pedestal and torch."
+   }
+  ]
+ },
+ {
+  "id": "balustrade",
+  "title": "Iron and gilt bronze",
+  "body": "The builders’ journal calls this wrought iron scroll work, “somewhat after the French style of Louis XIV”, with touches of bronze in the form of flowers and foliage. The oak round it follows an English fashion of the same age. Each long panel has a medallion under a bow, two garlands, paired scrolls and a key pattern along the foot.",
+  "evidence": "documented",
+  "caveat": "The pattern is taken from photographs of Olympic. How bright the bronze was is an estimate, because the photographs are black and white.",
+  "sources": [
+   {
+    "title": "The Shipbuilder, 1911 special number: passenger accommodation",
+    "institution": "Encyclopedia Titanica (transcription)",
+    "url": "https://www.encyclopedia-titanica.org/passenger-accommodation.html",
+    "supports": "The style and materials of the balustrade."
+   },
+   {
+    "title": "Olympic's 1st Class Grand Staircase, Boat Deck Level",
+    "institution": "Wikimedia Commons",
+    "url": "https://commons.wikimedia.org/wiki/File:Olympic%27s_1st_Class_Grand_Staircase_Boat_Deck_Level.jpg",
+    "supports": "The pattern of the panels, seen close on Olympic."
+   }
+  ]
+ },
+ {
+  "id": "dome",
+  "title": "The dome",
+  "body": "White glass in an iron frame, over an oval of plaster and carved oak. By day it lit the staircase through skylights in the housing above. How it looked at night is still argued over. One specialist describes an enormous lamp in the crown, shining on the glass from below. Others believe that small lamps behind the glass kept the dome from looking black. No photograph settles it.",
+  "evidence": "documented",
+  "caveat": "The ironwork and cornice follow photographs of Olympic. The lamp in the crown and the weak lights round the foot of the glass are an estimate; specialists disagree about both.",
+  "sources": [
+   {
+    "title": "Olympic 1st Class Aft Staircase, A Deck Level",
+    "institution": "Wikimedia Commons",
+    "url": "https://commons.wikimedia.org/wiki/File:Olympic_1st_Class_Aft_Staircase_ADeck_Level.jpg",
+    "supports": "The pattern of ribs, ovals and leaves in Olympic’s dome."
+   },
+   {
+    "title": "Inside the protective covering above the grand staircase domes (Bill Sauder and others)",
+    "institution": "Encyclopedia Titanica forum",
+    "url": "https://www.encyclopedia-titanica.org/community/threads/inside-the-protective-covering-above-the-grand-staircase-domes.17782/",
+    "supports": "The disagreement about the lamp and the lights behind the glass."
+   },
+   {
+    "title": "Titanic deck plans: boat, A, B and C decks",
+    "institution": "British Titanic Society",
+    "url": "https://britishtitanicsociety.com/titanic-deck-plans/",
+    "supports": "The dome’s size, 19 by 26 feet."
+   }
+  ]
+ },
+ {
+  "id": "piano",
+  "title": "The band on the boat deck",
+  "body": "An upright piano is drawn in this corner of the boat deck hall. Edward Brown, a steward, said the band played “right on the forward companion on the very top”, and that he did not remember hearing them stop. That means this gallery, or the deck just outside its doors. Nobody who survived could say where they were at the very end.",
+  "evidence": "estimated",
+  "caveat": "The piano’s place comes from the deck plan and its form from a photograph of Olympic. Its maker is not known, so it carries no name.",
+  "sources": [
+   {
+    "title": "Edward Brown, steward, day 9, Q. 10589–10593",
+    "institution": "Titanic Inquiry Project",
+    "url": "https://www.titanicinquiry.org/BOTInq/BOTInq09Brown01.php",
+    "supports": "Where the band played, and that he did not remember it stopping."
+   },
+   {
+    "title": "Titanic deck plans: boat, A, B and C decks",
+    "institution": "British Titanic Society",
+    "url": "https://britishtitanicsociety.com/titanic-deck-plans/",
+    "supports": "The piano in the forward port corner."
+   },
+   {
+    "title": "Olympic staircase piano",
+    "institution": "Wikimedia Commons",
+    "url": "https://commons.wikimedia.org/wiki/File:Olympic_StaircasePiano.jpg",
+    "supports": "The piano in Olympic’s hall."
+   }
+  ]
+ },
+ {
+  "id": "lifts",
+  "title": "The way to the lifts",
+  "body": "Three lifts stood side by side behind the clock wall. They were entered from their forward side, so nobody saw them from the stairs. These doors lead to their lobby. The cages were of dark mahogany and ran between A deck and E deck. On the boat deck the passages beside the lift machinery led forward to the officers’ rooms and the wireless rooms.",
+  "evidence": "documented",
+  "caveat": "The doors stay shut here, and the lobby is not modelled. The form of the doors is an estimate.",
+  "sources": [
+   {
+    "title": "The Shipbuilder, 1911 special number: passenger accommodation",
+    "institution": "Encyclopedia Titanica (transcription)",
+    "url": "https://www.encyclopedia-titanica.org/passenger-accommodation.html",
+    "supports": "Number, position, size and finish of the lifts."
+   },
+   {
+    "title": "Titanic deck plans: boat, A, B and C decks",
+    "institution": "British Titanic Society",
+    "url": "https://britishtitanicsociety.com/titanic-deck-plans/",
+    "supports": "The lobby forward of the stairs and the passages beside it."
+   }
+  ]
+ },
+ {
+  "id": "painting",
+  "title": "A painting in place of the clock",
+  "body": "Only the A deck landing had a carved clock. The landings below had oil paintings in the same place. On Olympic most of them were Italian landscapes. No record is known of what hung in Titanic, so this landscape was made for this reconstruction. It copies no real painting.",
+  "evidence": "illustrative",
+  "caveat": "That there were pictures on the lower landings is documented for Olympic. The subject shown is ours.",
+  "sources": [
+   {
+    "title": "Paintings",
+    "institution": "Encyclopedia Titanica forum",
+    "url": "https://www.encyclopedia-titanica.org/community/threads/paintings.4987/",
+    "supports": "Paintings on the lower landings of Olympic’s staircase."
+   }
+  ]
+ },
+ {
+  "id": "chart",
+  "title": "The chart of the crossing",
+  "body": "A framed chart of the North Atlantic is said to have hung in the A deck hall. Passengers liked to follow the voyage. Hugh Woolner told the American inquiry that the day’s run was posted “in the companionway”. The red line on our drawing is a rough track from Southampton to New York by way of Cherbourg and Queenstown, the route of this voyage.",
+  "evidence": "estimated",
+  "caveat": "Which wall the chart hung on is unknown, and this drawing is a rough outline made for the reconstruction, not a copy.",
+  "sources": [
+   {
+    "title": "Grand Staircase of the Titanic (cites Beveridge 2009, Lynch and Marschall 2003, Halpern)",
+    "institution": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Grand_Staircase_of_the_Titanic",
+    "supports": "A framed chart in the A deck hall, citing Beveridge."
+   },
+   {
+    "title": "Hugh Woolner, passenger, US day 10",
+    "institution": "Titanic Inquiry Project",
+    "url": "https://www.titanicinquiry.org/USInq/AmInq10Woolner03.php",
+    "supports": "The day’s run posted in the companionway."
+   }
+  ]
+ },
+ {
+  "id": "linoleum",
+  "title": "The floor",
+  "body": "The pale floor is linoleum, thick and coloured right through, with dark stars and a dark line that follows the foot of the stairs. The treads are linoleum too, each edge held by a screwed brass strip. It is often called a costly novelty. In fact a trade catalogue of 1895 lists it among the cheaper floor coverings.",
+  "evidence": "documented",
+  "caveat": "The pattern follows photographs of Olympic and a printed colour plate. The exact colours are an estimate.",
+  "sources": [
+   {
+    "title": "Linoleum (Bill Sauder)",
+    "institution": "Encyclopedia Titanica forum",
+    "url": "https://www.encyclopedia-titanica.org/community/threads/linoleum.4990/",
+    "supports": "The kind of linoleum, and the catalogue of 1895."
+   },
+   {
+    "title": "Olympic First Class Staircase",
+    "institution": "Wikimedia Commons",
+    "url": "https://commons.wikimedia.org/wiki/File:Olympic_First_Class_Staircase.jpg",
+    "supports": "The stars, the line and the brass edges on Olympic."
+   },
+   {
+    "title": "Olympic & Titanic Grand Staircase, colour plate",
+    "institution": "Wikimedia Commons",
+    "url": "https://commons.wikimedia.org/wiki/File:Olympic_%26_Titanic_Grand_Staircase.jpg",
+    "supports": "The floor in colour."
+   }
+  ]
+ },
+ {
+  "id": "deck_doors",
+  "title": "The doors to the boats",
+  "body": "Both after corners of this hall had a small entry with doors to the open deck and the lifeboats. While the boats were being filled, the steward Albert Pearcey passed men from the forward quarters through a door on E deck and “right up the saloon companion leading to the top deck”. After two o’clock Archibald Gracie, on the starboard side, saw a mass of people come up from the decks below.",
+  "evidence": "documented",
+  "caveat": "The entries are on the deck plan. That Pearcey’s men and the crowd used this staircase is likely, but neither man names it. The form of the doors is an estimate.",
+  "sources": [
+   {
+    "title": "Titanic deck plans: boat, A, B and C decks",
+    "institution": "British Titanic Society",
+    "url": "https://britishtitanicsociety.com/titanic-deck-plans/",
+    "supports": "The entries in the after corners of the hall."
+   },
+   {
+    "title": "Albert Pearcey, pantry steward, day 9, Q. 10356–10377",
+    "institution": "Titanic Inquiry Project",
+    "url": "https://www.titanicinquiry.org/BOTInq/BOTInq09Pearcey01.php",
+    "supports": "Men from the forward quarters sent up to the top deck."
+   },
+   {
+    "title": "The Truth About the Titanic (Archibald Gracie, 1913), with the accounts of Mrs Warren and Miss Shutes",
+    "institution": "Project Gutenberg",
+    "url": "https://www.gutenberg.org/cache/epub/67584/pg67584-images.html",
+    "supports": "The crowd that came up from the decks below."
+   }
+  ]
+ }
+]

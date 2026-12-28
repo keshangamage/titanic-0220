@@ -1,0 +1,8 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    { "label": "Start the app", "type": "npm", "script": "dev", "isBackground": true, "problemMatcher": [] },
+    { "label": "Run the tests", "type": "npm", "script": "test", "problemMatcher": [] },
+    { "label": "Build the site", "type": "npm", "script": "build", "problemMatcher": ["$tsc"] }
+  ]
+}

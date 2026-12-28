@@ -1,0 +1,127 @@
+[
+  {
+    "id": "room",
+    "title": "The Marconi rooms",
+    "body": "Three small rooms on the boat deck, without a window: this one for the operators, a silent room for the transmitter, and a bedroom. Jack Phillips and Harold Bride were employed by the Marconi Company, and most of their work was passengers’ telegrams. From about a quarter past twelve that night they called for help, until minutes before the end.",
+    "evidence": "estimated",
+    "caveat": "The plan and one photograph fix the rooms and the desk. Sizes are measured from them. Doors are wider than on the plan and stand open so that you can walk through; colours, floors and bedding are our choice.",
+    "sources": [
+      { "title": "The wireless installation of R.M.S. Titanic, D. A. Kerr", "institution": "Internet Archive", "url": "https://web.archive.org/web/20220412002902/http://dougkerr.net/Pumpkin/articles/Titanic_wireless.pdf", "supports": "Plan of the rooms and Father Browne’s photograph of April 1912." },
+      { "title": "The Marconi Wireless Installation in R.M.S. Titanic, P. Stephenson", "institution": "Internet Archive", "url": "https://web.archive.org/web/20110820154119/http://marconigraph.com/titanic/wireless/mgy_wireless.html", "supports": "The three rooms and how they differed from Olympic’s." },
+      { "title": "H. Bride, British inquiry, day 14", "institution": "Titanic Inquiry Project", "url": "https://www.titanicinquiry.org/BOTInq/BOTInq14Bride02.php", "supports": "The operators’ watches and the calls for help." }
+    ]
+  },
+  {
+    "id": "key",
+    "title": "The key",
+    "body": "Pressing this lever closed the circuit to the transmitter behind the wall. A short press made a dot, a long one a dash. At 12:27 AM the first call reached another ship’s log: CQD, a general call followed by D for distress. The newer SOS is first logged half an hour later. Phillips used both.",
+    "evidence": "documented",
+    "caveat": "The shape follows Marconi keys of the period in Oxford. Times are converted from New York time in other ships’ logs. The British inquiry put the first call at about 12:15.",
+    "sources": [
+      { "title": "Wireless log of the Mount Temple", "institution": "Titanic Inquiry Project", "url": "https://www.titanicinquiry.org/USInq/AmInq10PVMT01.php", "supports": "The first logged CQD and the first logged SOS." },
+      { "title": "Marconi collection", "institution": "History of Science Museum, Oxford", "url": "https://www.mhs.ox.ac.uk/marconi/collection/", "supports": "Form and size of the key." },
+      { "title": "Means taken to procure assistance", "institution": "British Wreck Commissioner’s report", "url": "https://www.titanicinquiry.org/BOTInq/BOTReport/botRepAssist.php", "supports": "The earlier time for the first call." }
+    ]
+  },
+  {
+    "id": "detector",
+    "title": "The magnetic detector",
+    "body": "This is the ear of the station. Clockwork turns two discs, which draw an endless band of iron wire past two magnets and through a small coil. Each incoming signal upset the magnetism of the wire and made a click in the headphones. It had to be wound by hand, and it worked without any battery.",
+    "evidence": "documented",
+    "caveat": "It hangs where the photograph shows one. Its details come from a surviving example, and the speed of the discs is calculated from the stated speed of the wire.",
+    "sources": [
+      { "title": "Marconi magnetic wireless detector", "institution": "Science Museum Group", "url": "https://collection.sciencemuseumgroup.org.uk/objects/co34836/marconi-magnetic-wireless-detector", "supports": "How it works and the speed of the band." },
+      { "title": "Marconi collection", "institution": "History of Science Museum, Oxford", "url": "https://www.mhs.ox.ac.uk/marconi/collection/", "supports": "Case and size." },
+      { "title": "H. Bride, US Senate inquiry, day 2", "institution": "Titanic Inquiry Project", "url": "https://www.titanicinquiry.org/USInq/AmInq02Bride01.php", "supports": "That the ship had one." }
+    ]
+  },
+  {
+    "id": "clocks",
+    "title": "Two clocks",
+    "body": "Why two? Bride told the American inquiry that “one was keeping New York time and the other was keeping ship’s time”. Ships and stations in these waters logged their messages by New York. That is why the messages of this night can be put in order today, although Titanic’s own log went down with her.",
+    "evidence": "documented",
+    "caveat": "The photograph shows two clocks but not which was which: here the left one keeps ship’s time. We set them 2 hours 2 minutes apart. Bride remembered about two hours.",
+    "sources": [
+      { "title": "H. Bride, US Senate inquiry, day 10", "institution": "Titanic Inquiry Project", "url": "https://www.titanicinquiry.org/USInq/AmInq10Bride02.php", "supports": "The two clocks and the quoted words." },
+      { "title": "The wireless installation of R.M.S. Titanic, D. A. Kerr", "institution": "Internet Archive", "url": "https://web.archive.org/web/20220412002902/http://dougkerr.net/Pumpkin/articles/Titanic_wireless.pdf", "supports": "Where they hung." }
+    ]
+  },
+  {
+    "id": "coil",
+    "title": "The emergency coil",
+    "body": "If the ship’s electric current failed, this induction coil could make a spark from batteries instead. It reached about 80 miles and would run for at least six hours. Bride said that it stood ready with the candles. It was never used: the machines of the main set were still turning when the two men left the room.",
+    "evidence": "documented",
+    "caveat": "The coil is in the photograph, at this end of the table. Its terminals and wiring follow other coils of the same size.",
+    "sources": [
+      { "title": "H. Bride, report to the Marconi Company, 27 April 1912", "institution": "Titanic Inquiry Project", "url": "https://www.titanicinquiry.org/USInq/AmInq14Bride01.php", "supports": "Candles and emergency set ready and not used." },
+      { "title": "Electrical installation", "institution": "British Wreck Commissioner’s report", "url": "https://www.titanicinquiry.org/BOTInq/BOTReport/botRepElec.php", "supports": "Range and hours on batteries." }
+    ]
+  },
+  {
+    "id": "tubes",
+    "title": "The message tubes",
+    "body": "Passengers handed in their telegrams at the enquiry office, three decks below. The slips travelled up here in small carriers, blown through brass tubes by compressed air, and dropped into the basket. On Sunday evening there was a pile of them. The set had failed the night before, and it took the two men about six hours to mend it.",
+    "evidence": "documented",
+    "caveat": "The photograph shows the flared end and the basket. How many tubes there were, and where they ran, is estimated.",
+    "sources": [
+      { "title": "The Marconi Wireless Installation in R.M.S. Titanic, P. Stephenson", "institution": "Internet Archive", "url": "https://web.archive.org/web/20110820154119/http://marconigraph.com/titanic/wireless/mgy_wireless.html", "supports": "The tubes and what they were for." },
+      { "title": "H. Bride, report to the Marconi Company, 27 April 1912", "institution": "Titanic Inquiry Project", "url": "https://www.titanicinquiry.org/USInq/AmInq14Bride01.php", "supports": "The breakdown and the repair." }
+    ]
+  },
+  {
+    "id": "forms",
+    "title": "Message forms",
+    "body": "Every telegram was written on a printed form and entered in a log. Late that evening Phillips was working through a stack of them with the land station at Cape Race. When the Californian broke in to say that she had stopped among ice, he answered “Keep out.” Her operator listened a little longer, then went to bed.",
+    "evidence": "documented",
+    "caveat": "The forms here are blank, and the writing in the log is only scribble: the real papers were lost. The heading is taken from a form used in Carpathia.",
+    "sources": [
+      { "title": "C. Evans of the Californian, British inquiry, day 8", "institution": "Titanic Inquiry Project", "url": "https://www.titanicinquiry.org/BOTInq/BOTInq08Evans01.php", "supports": "The exchange and the quoted words." },
+      { "title": "H. Bride, British inquiry, day 14", "institution": "Titanic Inquiry Project", "url": "https://www.titanicinquiry.org/BOTInq/BOTInq14Bride02.php", "supports": "How messages and accounts were handled." }
+    ]
+  },
+  {
+    "id": "transmitter",
+    "title": "The spark",
+    "body": "An electric motor drives a generator, and on the end of the same shaft a studded disc spins inside a teak box. Each time a stud passes the fixed contacts, a spark jumps, and the aerial between the masts sends out a pulse. Bride said the machine was still running when he left, about ten minutes before the ship sank.",
+    "evidence": "documented",
+    "caveat": "It lies where the wreck survey found it. The door to this room was normally shut to keep the noise in; the open door, the open box and the flash you can see are our choice.",
+    "sources": [
+      { "title": "The Marconi Wireless Installation in R.M.S. Titanic, P. Stephenson", "institution": "Internet Archive", "url": "https://web.archive.org/web/20110820154119/http://marconigraph.com/titanic/wireless/mgy_wireless.html", "supports": "Place and type of the machine." },
+      { "title": "Handbook of Technical Instruction for Wireless Telegraphists, J. C. Hawkhead, 1913", "institution": "Internet Archive", "url": "https://archive.org/details/handbookoftechni00hawk", "supports": "How the disc discharger is made." },
+      { "title": "H. Bride, US Senate inquiry, day 2", "institution": "Titanic Inquiry Project", "url": "https://www.titanicinquiry.org/USInq/AmInq02Bride01.php", "supports": "That it was still running." }
+    ]
+  },
+  {
+    "id": "switchboard",
+    "title": "The switchboard",
+    "body": "Two panels control the set: one for the ship’s direct current that drives the motor, one for the alternating current it makes. The round regulators on each side trim speed and voltage. When a camera entered the wreck in 2001, this board was still on its wall, with the handles as they had last been set.",
+    "evidence": "documented",
+    "caveat": "Place and general form come from the wreck. The meters’ readings and the exact position of the handles are not copied from it.",
+    "sources": [
+      { "title": "The Marconi Wireless Installation in R.M.S. Titanic, P. Stephenson", "institution": "Internet Archive", "url": "https://web.archive.org/web/20110820154119/http://marconigraph.com/titanic/wireless/mgy_wireless.html", "supports": "The board and regulators seen in the wreck." },
+      { "title": "Titanic addendum, with reconstructions by P. Stephenson", "institution": "telegraphy.eu", "url": "https://telegraphy.eu/pagina/artikels/UPDATE%20TITANIC%20Addendum%20WEB.pdf", "supports": "Arrangement of the silent room." }
+    ]
+  },
+  {
+    "id": "condensers",
+    "title": "Tuning the spark",
+    "body": "The zinc tanks hold glass plates in oil. They store the high voltage and let it go in each spark. The copper spiral and the coils on the wall then tune the pulse to the wavelength that ships used, normally 600 metres. Everything here could give a deadly shock, which is one more reason for a room of its own.",
+    "evidence": "estimated",
+    "caveat": "These parts were found in the wreck, some fallen from the wall. Their exact places are estimated from a published reconstruction, their shapes from the handbook of 1913.",
+    "sources": [
+      { "title": "Handbook of Technical Instruction for Wireless Telegraphists, J. C. Hawkhead, 1913", "institution": "Internet Archive", "url": "https://archive.org/details/handbookoftechni00hawk", "supports": "The parts of a 5-kilowatt ship’s set." },
+      { "title": "Titanic addendum, with reconstructions by P. Stephenson", "institution": "telegraphy.eu", "url": "https://telegraphy.eu/pagina/artikels/UPDATE%20TITANIC%20Addendum%20WEB.pdf", "supports": "Arrangement of the silent room." }
+    ]
+  },
+  {
+    "id": "berths",
+    "title": "The operators’ berths",
+    "body": "The two men took turns on duty. Bride lay here from about nine o’clock and could hear Phillips at the key next door. He slept through the collision, woke near midnight and got up early to relieve his tired colleague. Bride lived to tell the story. Phillips died that night.",
+    "evidence": "estimated",
+    "caveat": "The plan shows two berths, a sofa and a wardrobe in these places. Bedding, curtains and small objects are our choice, and we do not know which berth was Bride’s.",
+    "sources": [
+      { "title": "H. Bride, report to the Marconi Company, 27 April 1912", "institution": "Titanic Inquiry Project", "url": "https://www.titanicinquiry.org/USInq/AmInq14Bride01.php", "supports": "Going to bed, waking and taking over." },
+      { "title": "The wireless installation of R.M.S. Titanic, D. A. Kerr", "institution": "Internet Archive", "url": "https://web.archive.org/web/20220412002902/http://dougkerr.net/Pumpkin/articles/Titanic_wireless.pdf", "supports": "Plan of the bedroom." }
+    ]
+  }
+]
