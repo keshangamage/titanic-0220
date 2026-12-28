@@ -333,6 +333,46 @@ describe('inside the rooms', () => {
   });
 });
 
+describe('down at the wreck', () => {
+  const below = (t: number, playing = true) => {
+    const l = new Listener(t, 10, { camera: 'wireless', distance: 0 }).run(3);
+    l.frame.playing = playing;
+    // The clock of 1912 waits while the visitor is there.
+    const { state } = l.frame;
+    const wait = (s: number) => { for (let i = 0; i < s * 60; i++) { l.frame.state = state; l.frame.speed = 0; l.step(); } return l; };
+    return { l, wait };
+  };
+
+  it('plays only the deep water, and nothing of that night', () => {
+    for (const t of [60, 5000, 7200, DURATION]) {
+      const { l, wait } = below(t);
+      l.set({ passage: 1, step: 'dry' });
+      l.fired.length = l.captions.length = 0;
+      wait(20);
+      expect(sounding(l.levels).sort(), `${t}`).toEqual(['pressure', 'wash']);
+      expect(l.gate, `${t}`).toBe(0);
+      expect(l.fired, `${t}`).toEqual([]);
+      expect(l.captions, `${t}`).toEqual([]);
+    }
+  });
+
+  it('sounds the same whether or not the night was paused', () => {
+    const [a, b] = [below(5000, true), below(5000, false)].map(({ l, wait }) => { l.set({ passage: 1 }); return wait(2).levels; });
+    expect(a).toEqual(b);
+  });
+
+  it('falls silent half way there, and brings the night back afterwards', () => {
+    const { l } = below(5000);
+    const loud = sounding(l.levels);
+    l.set({ passage: 0.5 });
+    expect(sounding(l.levels)).toEqual([]);
+    l.set({ passage: 1 });
+    l.set({ passage: 0 }).run(1);
+    expect(sounding(l.levels)).toEqual(loud);
+    expect(l.gate).toBe(1);
+  });
+});
+
 describe('samples', () => {
   it('key Morse in standard proportions', () => {
     // One unbroken signal, so shorter than three separate letters (27).

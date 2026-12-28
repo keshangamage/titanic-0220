@@ -1,6 +1,6 @@
 # 02:20 — Titanic’s Final Hours
 
-An interactive 3D reconstruction of RMS Titanic’s last hours, from 11:35 PM on 14 April 1912 to 2:20 AM on 15 April. Watch from outside, walk about the bridge, the wireless rooms and the grand staircase, move freely through time in both directions, and open the hull to follow the water. A map shows the ships that heard her calls, and Carpathia’s race to reach her. As the night goes on, survivors say what they saw, in the words they gave to the inquiries of 1912.
+An interactive 3D reconstruction of RMS Titanic’s last hours, from 11:35 PM on 14 April 1912 to 2:20 AM on 15 April. Watch from outside, walk about the bridge, the wireless rooms and the grand staircase, move freely through time in both directions, and open the hull to follow the water. In each room you can switch between 1912 and the wreck as divers have reported it. A map shows the ships that heard her calls, and Carpathia’s race to reach her. As the night goes on, survivors say what they saw, in the words they gave to the inquiries of 1912.
 
 It runs entirely in the browser. There is no server, account, tracking or outside request: every model, font and sound is local or generated on the spot.
 
@@ -34,6 +34,8 @@ In VS Code, open this folder and run **Terminal → Run Task → Start the app**
 | ← → | Back or forward 10 seconds (1 with Shift) |
 | 1 – 8 | Cinematic, Orbit, Bridge, Crow’s nest, Lifeboat, Underwater, Wireless room, Grand staircase |
 | W A S D, ↑ ↓ | Walk, in a room. Q and E turn, Shift hurries |
+| N | In a room: 1912, or the wreck today |
+| O | At the wreck: lay the outline of 1912 over it |
 | X | Open or close the hull |
 | C | Open or close the rescue map |
 | P | Photo mode |
@@ -42,11 +44,13 @@ In VS Code, open this folder and run **Terminal → Run Task → Start the app**
 | L | Copy a link to this moment |
 | M | Sound on or off |
 | F | Full screen |
-| Esc | Close a panel, photo mode, the map or the hull |
+| Esc | Close a panel, photo mode, the map or the hull, or leave the wreck |
 
 Drag to look around or orbit, scroll or pinch to zoom, and drag with two fingers or Shift to slide along the ship. With the hull open, choose a compartment to read what it was for and how water reached it.
 
 **Walking.** In the bridge, the wireless rooms and the staircase, drag to look around and click or tap the floor to walk there. The small rings mark things to walk up to and read about, and **What’s here** lists them all. Doors lead from one room to the next. The rooms share the ship’s clock: the floor tilts with her, the lamps fail when hers did, and the sea comes in.
+
+**The wreck today.** In any of the three rooms, choose **Today** at the top and the same room is shown as it lies 3,800 metres down. The clock of 1912 waits. Drag to look around, and click, tap or use W A S D to drift. Each thing says what became of it: still there, fallen, brought up, gone or not known, with the year of the last report. What is gone is drawn in lines where it stood, and **1912 outline** draws the whole room that way. The strip of years shows who has looked, and since when nobody has. The picture is our own drawing from those reports, and the page says so.
 
 **Rescue map.** Every ship whose place that night is known, on the same clock as everything else. Titanic calls, ships answer and turn, and Carpathia closes in. The main clock stops at 2:20 AM, but on the map time goes on to 4:15, when the first lifeboat reached Carpathia. Drag and zoom it like any map. Choose a ship to read what she did, or **List** to see them all in words. On a phone it is the map button beside **Inside the hull**.
 
@@ -64,7 +68,7 @@ You can also type one:
 
 | Part | Holds | Example |
 | --- | --- | --- |
-| `at` | Ship time, from 11:35 to 2:20, or to 4:15 on the map | `?at=2:16` or `?at=2:16:20` |
+| `at` | Ship time, from 11:35 to 2:20, or to 4:15 on the map. Or `today`, for a room in the wreck | `?at=2:16`, `?at=2:16:20` or `?at=today&view=bridge` |
 | `view` | `cinematic`, `orbit`, `bridge`, `crowsnest`, `lifeboat`, `underwater`, `wireless`, `staircase`, `hull` or `map` | `?at=2:16&view=staircase` |
 | `look` | Where you stood and which way you faced. Written by the button, and optional | |
 | `read` | One person’s account. On its own it also sets the time and the place | `?read=boxhall-berg` |
@@ -92,13 +96,14 @@ One clock holds a single number: seconds since 11:35 PM. `getSceneState(seconds)
 | `src/scene/` | Ship, sea, sky, iceberg, boats, smoke, cutaway and post-processing |
 | `src/cameras/` | The views, the cutaway view and when each is available |
 | `src/rooms/` | Walking: where one can stand, routes, room light and materials, clocks, telegraphs and helm |
+| `src/wreck/` | The rooms in the wreck: drifting, the light of the lamps, and the way between 1912 and today |
 | `src/map/` | The other ships: tracks, messages, coast, the chart, and its clock after 2:20 |
 | `src/accounts/` | Which account is on screen, and where to look from |
 | `src/photo/` | Taking, captioning and saving a picture |
 | `src/ui/` | Timeline, clock, panels, settings, captions and the text version |
 | `src/audio/` | Synthesised sound, cues and captions |
 | `tools/blender/` | Python that builds the ship and her interior in Blender |
-| `docs/research/` | Research notes behind the shape, timing, flooding, lighting, rescue and accounts |
+| `docs/research/` | Research notes behind the shape, timing, flooding, lighting, rescue, accounts and the wreck |
 | `tests/` | Unit tests and browser tests |
 
 To add or change an **account**, edit `src/data/accounts.ts`, then run `node tools/check-quotes.mjs`. It compares every quotation with the transcript, word for word, and needs the internet.
@@ -122,6 +127,7 @@ You only need this if you change the Python in `tools/blender`. It needs [Blende
 ```bash
 npm run assets                             # everything
 tools/build-assets.sh room staircase       # one room: bridge, wireless or staircase
+tools/build-assets.sh wreck staircase      # the same room in the wreck
 ```
 
 How a model plugs into the app is described in [docs/ASSET-CONTRACT.md](docs/ASSET-CONTRACT.md) and, for the rooms, [docs/ROOMS-CONTRACT.md](docs/ROOMS-CONTRACT.md).
@@ -132,7 +138,7 @@ The **Sources** panel in the app explains this in full. In short:
 
 - **Documented:** the ship’s main dimensions and layout, the order of events, and what witnesses reported. Quotations are word for word.
 - **Estimated:** boat and rocket times, the minute at which most people spoke or saw something, trim and list between reported moments, where the other ships were, the iceberg’s shape, the breakup, and paint colours.
-- **Illustrative:** water levels inside the hull, damage outlines, underwater visibility, camera paths and sound.
+- **Illustrative:** water levels inside the hull, damage outlines, underwater visibility, the look of the wreck, camera paths and sound.
 
 ## Credits
 

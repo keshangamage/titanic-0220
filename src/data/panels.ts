@@ -22,6 +22,8 @@ export const RECONSTRUCTION_NOTES: Note[] = [
     body: 'The real night was much darker than this. Which cabin windows were lit is not known. Underwater, almost nothing would have been visible.' },
   { title: 'The rooms you can walk in', evidence: 'estimated',
     body: 'Layouts are measured from plans of Titanic. No photograph of her staircase or the inside of her wheelhouse is known, and only one of her wireless room, so surfaces and fittings follow her sister ship Olympic, museum pieces and the wreck. Each thing you walk up to says what is known about it and what is not.' },
+  { title: 'The wreck today', evidence: 'illustrative',
+    body: 'Our drawing, made from what divers and robots reported between 1985 and 2021. Nobody publishes a survey of these rooms every year, so how they look right now isn’t known. Each thing says what became of it and when it was last reported, or that we found no report. The shape of each hole, the rust, the silt, the lamps and the place of each fallen piece are ours. A visitor there would see far less.' },
   { title: 'The rescue map', evidence: 'estimated',
     body: 'The ships’ positions come from their own messages and logs, and between those places each one is moved along at the course and speed she reported. No ship knew her place to better than a few miles. The coast is modern, and the ice is an outline drawn through several ships’ reports.' },
   { title: 'What people said', evidence: 'documented',
@@ -49,5 +51,5 @@ export const RESCUE: Section[] = [
     sources: [{ id: 'imo', supports: 'The signing of the convention.' }, { id: 'tna-solas', supports: 'What it required.' }, { id: 'whoi', supports: 'The Ice Patrol.' }] },
   { title: 'The wreck',
     body: 'A French and American expedition found the wreck on 1 September 1985, more than 12,400 feet down. It lies in two main parts. It is a memorial as well as an archaeological site, and is protected by law and international agreement.',
-    sources: [{ id: 'whoi-1985', supports: 'The discovery.' }, { id: 'noaa-titanic', supports: 'The protection of the wreck.' }] },
+    sources: [{ id: 'whoi-1985', supports: 'The discovery.' }, { id: 'noaa-titanic', supports: 'The protection of the wreck.' }, { id: 'wreck-1986', supports: 'The first dives to it.' }] },
 ];

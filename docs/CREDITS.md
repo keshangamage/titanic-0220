@@ -9,6 +9,7 @@ Research sources for historical claims are listed in the app under **Sources** a
 | `public/assets/ship.glb`, `ship-light.webp` | Made for this project | Original | `tools/blender/build_ship.py`, `bake_light.py` | None |
 | `public/assets/interior.glb` | Made for this project | Original | `tools/blender/build_interior.py` | None |
 | `public/assets/rooms/bridge*`, `wireless*`, `staircase*` | Made for this project | Original | `tools/blender/rooms/`. Dials, message forms, paintings and carving are drawn or sculpted by those scripts. | None |
+| `public/assets/rooms/*-wreck.glb`, `*-wreck.bin` | Made for this project | Original | `tools/blender/rooms/wreck*.py`, from written reports of dives and one published photograph used for the shape of the steering column. No photograph is included. | None |
 | `public/assets/hull.bin` | Made for this project | Original | `tools/blender/hull_lines.py`, from measurements of a published 1911 body plan. The drawing is not included. | Measured, faired and resampled |
 | `public/assets/stars.bin` | D. Hoffleit and W. H. Warren Jr., *The Bright Star Catalogue*, 5th revised edition | No explicit licence found on the distributed copy; factual data, credited here | <http://tdc-www.harvard.edu/catalogs/bsc5.html> | Positions turned to April 1912; reduced to direction, brightness and colour |
 | `src/data/sky.json` | Computed for this project | Original | NASA/JPL ephemeris DE421, read with Skyfield (MIT) | Planet positions for the night |
@@ -45,6 +46,16 @@ For the rooms one can walk in, the full lists are in `docs/research/room-bridge.
 | [Marconi collection](https://www.mhs.ox.ac.uk/marconi/collection/) | History of Science Museum, Oxford | Sizes and shapes of the apparatus |
 | [Titanic Deck Plans](https://britishtitanicsociety.com/titanic-deck-plans/) | British Titanic Society | Layout of the staircase halls |
 | [Grand Staircase aboard the RMS Olympic, 1911](https://commons.wikimedia.org/wiki/File:Grand_Staircase_aboard_the_RMS_Olympic_(William_H._Rau_1911).jpg) | William H. Rau; public domain | Woodwork, ironwork and the clock panel |
+
+For the rooms in the wreck, the full list is in `docs/research/wreck.md`. The main ones:
+
+| Reference | Author | Used for |
+| --- | --- | --- |
+| [A Titanic Tale](https://www.whoi.edu/oceanus/feature/a-titanic-tale/) | Will Sellers; Woods Hole Oceanographic Institution | The staircase and the bridge in 1986 |
+| [Ghostwalking in Titanic](https://www.nationalgeographic.com/magazine/article/titanic-shipwreck-underwater-exploration-james-cameron) | James Cameron; National Geographic | The halls round the staircase |
+| [Titanic: The First Dive of the New…](https://davidconcannon1.substack.com/p/titanic-the-first-dive-of-the-new) | David Concannon | The bridge in 2000 |
+| [Steering motor on the bridge](https://archive.oceanexplorer.noaa.gov/explorations/04titanic/media/steering_motor_bridge.html) | Emory Kristof, National Geographic; shown by NOAA | Shape of the steering column. The photograph is not included |
+| [Quicklook analysis of the Silent Room](http://marconigraph.com/titanic/cameron/ps01.html) and [letters of 2020](https://telegraphy.eu/pagina/artikels/UPDATE%20TITANIC%20Addendum%20WEB.pdf) | Parks Stephenson | The wireless set |
 
 ## Fonts
 

@@ -1,0 +1,352 @@
+{
+ "room": {
+  "id": "room",
+  "title": "An open shaft",
+  "body": "The stairs have gone, and so has the dome above them. An open shaft falls from the boat deck to a heap of wreckage on D deck. The rooms round it are in better order: pillars, panelling and lamps were still there when robots went in.",
+  "evidence": "illustrative",
+  "fate": "gone",
+  "caveat": "The outline of each hole, the rust, the silt and the place of each fallen piece are our own drawing. So are the lamps, and the sound.",
+  "sources": [
+   {
+    "title": "Grand Staircase of the Titanic",
+    "institution": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Grand_Staircase_of_the_Titanic",
+    "supports": "The shaft, and what survives round it."
+   },
+   {
+    "title": "A Titanic Tale, on the dives of 1986",
+    "institution": "Woods Hole Oceanographic Institution",
+    "url": "https://www.whoi.edu/oceanus/feature/a-titanic-tale/",
+    "supports": "The hole where the dome was, 1986."
+   },
+   {
+    "title": "Ghostwalking in Titanic, by James Cameron",
+    "institution": "National Geographic, 2012",
+    "url": "https://www.nationalgeographic.com/magazine/article/titanic-shipwreck-underwater-exploration-james-cameron",
+    "supports": "What a robot saw on the way down, 1995."
+   }
+  ]
+ },
+ "honest": "Our drawing, from reports of dives between 1985 and 2005. How it looks this year isn’t known.",
+ "things": [
+  {
+   "id": "stairs",
+   "title": "The stairs",
+   "body": "Nothing is left of the staircase itself. Nobody knows for certain why. It may have broken loose and floated out as she sank, as the copy built for a film did. It may have been smashed by the rush of water, or by the blow when she struck the sea bed. One of the pilots of 1986 put it down to worms that eat wood.",
+   "evidence": "estimated",
+   "fate": "gone",
+   "seen": "1985",
+   "sources": [
+    {
+     "title": "Grand Staircase of the Titanic",
+     "institution": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Grand_Staircase_of_the_Titanic",
+     "supports": "The empty shaft, and three of the reasons given."
+    },
+    {
+     "title": "A Titanic Tale, on the dives of 1986",
+     "institution": "Woods Hole Oceanographic Institution",
+     "url": "https://www.whoi.edu/oceanus/feature/a-titanic-tale/",
+     "supports": "Wood-boring worms as the reason."
+    }
+   ],
+   "stood": [
+    [
+     31.3,
+     25.0,
+     0.0,
+     5.2
+    ]
+   ]
+  },
+  {
+   "id": "dome",
+   "title": "The dome",
+   "body": "The glass dome had long gone by 1986. It left a hole about 40 feet, or 12 metres, across in the top of the wreck. The deckhouse round it has collapsed. Robots have gone in this way ever since.",
+   "evidence": "documented",
+   "fate": "gone",
+   "seen": "1986",
+   "of": [
+    "dome"
+   ],
+   "sources": [
+    {
+     "title": "A Titanic Tale, on the dives of 1986",
+     "institution": "Woods Hole Oceanographic Institution",
+     "url": "https://www.whoi.edu/oceanus/feature/a-titanic-tale/",
+     "supports": "The hole, and its size, 1986."
+    },
+    {
+     "title": "Grand Staircase of the Titanic",
+     "institution": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Grand_Staircase_of_the_Titanic",
+     "supports": "The collapse of the house round it."
+    }
+   ],
+   "stood": [
+    [
+     31.08,
+     31.4,
+     0.0,
+     5.6
+    ]
+   ]
+  },
+  {
+   "id": "lamp",
+   "title": "A lamp on its wire",
+   "body": "In 1986 a small robot photographed a crystal lamp that still hung by its wire, with coral growing from it. Lamps like it have been seen in the halls of the two upper decks.",
+   "evidence": "estimated",
+   "fate": "there",
+   "caveat": "The caption says it hung in a first-class room, not which one. That it is this hall is our reading.",
+   "seen": "1986",
+   "sources": [
+    {
+     "title": "A Titanic Tale, on the dives of 1986",
+     "institution": "Woods Hole Oceanographic Institution",
+     "url": "https://www.whoi.edu/oceanus/feature/a-titanic-tale/",
+     "supports": "The picture of 1986, and its caption."
+    },
+    {
+     "title": "Grand Staircase of the Titanic",
+     "institution": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Grand_Staircase_of_the_Titanic",
+     "supports": "Lamps in the forward halls."
+    }
+   ]
+  },
+  {
+   "id": "pillars",
+   "title": "Oak pillars",
+   "body": "The pillars of the halls still stand, and the oak beams of the ceilings can still be made out.",
+   "evidence": "documented",
+   "fate": "there",
+   "caveat": "The account we read gives no year. Which pillars have fallen is our guess.",
+   "sources": [
+    {
+     "title": "Grand Staircase of the Titanic",
+     "institution": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Grand_Staircase_of_the_Titanic",
+     "supports": "Pillars, beams and lamp fittings that survive."
+    }
+   ]
+  },
+  {
+   "id": "panelling",
+   "title": "Carved woodwork",
+   "body": "In 1995 a robot went down the shaft as far as D deck and found a great deal of carved woodwork still on the walls.",
+   "evidence": "documented",
+   "fate": "there",
+   "seen": "1995",
+   "sources": [
+    {
+     "title": "Ghostwalking in Titanic, by James Cameron",
+     "institution": "National Geographic, 2012",
+     "url": "https://www.nationalgeographic.com/magazine/article/titanic-shipwreck-underwater-exploration-james-cameron",
+     "supports": "The woodwork seen on the way down."
+    }
+   ]
+  },
+  {
+   "id": "clock",
+   "title": "The clock, and much else",
+   "body": "We found no report of the carved clock. Nor did we find any of the painting, the chart of the crossing, the piano, the patterned floor or the doors to the boats. The hole in the wall where the clock stood is our drawing, not a finding.",
+   "evidence": "documented",
+   "fate": "unknown",
+   "of": [
+    "clock",
+    "painting",
+    "chart",
+    "piano",
+    "linoleum",
+    "deck_doors"
+   ],
+   "sources": [
+    {
+     "title": "Grand Staircase of the Titanic",
+     "institution": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Grand_Staircase_of_the_Titanic",
+     "supports": "A long account that does not mention the clock on the wreck."
+    }
+   ],
+   "stood": [
+    [
+     34.98,
+     29.2,
+     0.0,
+     1.5
+    ]
+   ]
+  },
+  {
+   "id": "cherub",
+   "title": "The foot of the cherub",
+   "body": "The base of the bronze cherub from the foot of these stairs has been brought up. The cherub shown in exhibitions is another one. It came from the after staircase, and was raised in 1987.",
+   "evidence": "documented",
+   "fate": "raised",
+   "of": [
+    "cherub"
+   ],
+   "sources": [
+    {
+     "title": "Grand Staircase of the Titanic",
+     "institution": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Grand_Staircase_of_the_Titanic",
+     "supports": "The base of the cherub from A deck."
+    },
+    {
+     "title": "Artifacts",
+     "institution": "RMS Titanic, Inc.",
+     "url": "https://rmstitanicinc.com/titanic-artifacts/",
+     "supports": "The cherub in the collection."
+    }
+   ],
+   "stood": [
+    [
+     30.44,
+     27.22,
+     0.0,
+     0.84
+    ]
+   ]
+  },
+  {
+   "id": "balustrade",
+   "title": "The iron balustrade",
+   "body": "In 1986 the painter Ken Marschall counted at least nine pieces of the balustrade far away, among the things strewn between the two halves of the ship.",
+   "evidence": "documented",
+   "fate": "fallen",
+   "caveat": "No photograph of these pieces is known, so we have only the count to go by.",
+   "seen": "1986",
+   "of": [
+    "balustrade"
+   ],
+   "sources": [
+    {
+     "title": "Grand Staircase of the Titanic",
+     "institution": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Grand_Staircase_of_the_Titanic",
+     "supports": "Marschall’s count."
+    }
+   ],
+   "stood": [
+    [
+     30.04,
+     28.8,
+     3.05,
+     1.7
+    ],
+    [
+     30.04,
+     25.9,
+     3.6,
+     1.7
+    ]
+   ]
+  },
+  {
+   "id": "lifts",
+   "title": "The lift gates",
+   "body": "Iron gates of fine scrollwork still closed the openings of the lifts.",
+   "evidence": "documented",
+   "fate": "there",
+   "caveat": "The account doesn’t say which lifts these were. We have drawn them here.",
+   "seen": "1995",
+   "of": [
+    "lifts"
+   ],
+   "sources": [
+    {
+     "title": "Ghostwalking in Titanic, by James Cameron",
+     "institution": "National Geographic, 2012",
+     "url": "https://www.nationalgeographic.com/magazine/article/titanic-shipwreck-underwater-exploration-james-cameron",
+     "supports": "The gates across the lift shafts."
+    }
+   ]
+  },
+  {
+   "id": "heap",
+   "title": "The bottom of the shaft",
+   "body": "The way down ends on D deck, in a pile of wreckage and twisted metal framework.",
+   "evidence": "documented",
+   "fate": "there",
+   "caveat": "No list of what is in the heap has been published. The pieces are ours.",
+   "sources": [
+    {
+     "title": "Grand Staircase of the Titanic",
+     "institution": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Grand_Staircase_of_the_Titanic",
+     "supports": "What lies at the bottom."
+    }
+   ]
+  }
+ ],
+ "visits": [
+  {
+   "year": 1985,
+   "text": "The ship is found on 1 September. Pictures from above show an open hole where the staircase was.",
+   "sources": [
+    {
+     "title": "Grand Staircase of the Titanic",
+     "institution": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Grand_Staircase_of_the_Titanic",
+     "supports": "What was seen first."
+    }
+   ]
+  },
+  {
+   "year": 1986,
+   "text": "The submarine Alvin goes down to her. A small robot, Jason Junior, is steered into the shaft and photographs a hanging lamp.",
+   "sources": [
+    {
+     "title": "A Titanic Tale, on the dives of 1986",
+     "institution": "Woods Hole Oceanographic Institution",
+     "url": "https://www.whoi.edu/oceanus/feature/a-titanic-tale/",
+     "supports": "The dives, by one of the pilots."
+    }
+   ]
+  },
+  {
+   "year": 1995,
+   "text": "A robot goes down the shaft as far as D deck, for James Cameron. It finds carved woodwork and the lift gates.",
+   "sources": [
+    {
+     "title": "Ghostwalking in Titanic, by James Cameron",
+     "institution": "National Geographic, 2012",
+     "url": "https://www.nationalgeographic.com/magazine/article/titanic-shipwreck-underwater-exploration-james-cameron",
+     "supports": "His own account."
+    }
+   ]
+  },
+  {
+   "year": 2001,
+   "text": "Cameron comes back with robots, and they go further in.",
+   "sources": [
+    {
+     "title": "Ghostwalking in Titanic, by James Cameron",
+     "institution": "National Geographic, 2012",
+     "url": "https://www.nationalgeographic.com/magazine/article/titanic-shipwreck-underwater-exploration-james-cameron",
+     "supports": "His own account."
+    },
+    {
+     "title": "Wreck of the Titanic",
+     "institution": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Wreck_of_the_Titanic",
+     "supports": "The list of dives."
+    }
+   ]
+  },
+  {
+   "year": 2005,
+   "text": "His last dives to the ship. We found no later report from inside the staircase.",
+   "sources": [
+    {
+     "title": "Wreck of the Titanic",
+     "institution": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Wreck_of_the_Titanic",
+     "supports": "The list of dives."
+    }
+   ]
+  }
+ ]
+}

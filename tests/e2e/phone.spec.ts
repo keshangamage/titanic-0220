@@ -1,4 +1,4 @@
-import { expect, expectClock, test, clock, open, seek, view } from './helpers';
+import { expect, expectClock, test, clock, open, seek, settledIn, view } from './helpers';
 
 test('fits a phone, with targets big enough to touch', async ({ page }) => {
   await open(page);
@@ -197,4 +197,31 @@ test('what people said can be read and found by touch', async ({ page }) => {
   await expectClock(page, '2:19 AM');
   const mark = (await page.locator('.pin button').boundingBox())!;
   expect(mark.y).toBeLessThan((await sheet.boundingBox())!.y);
+});
+
+test('the wreck fits a phone: the switch, the years, the outline and the panels', async ({ page }) => {
+  await open(page, { quality: 'low', reducedMotion: true }, '/?at=today&view=bridge');
+  await settledIn(page, 'bridge', true);
+  const wrong = await page.evaluate(() => {
+    const seen = [...document.querySelectorAll<HTMLElement>('.top button, .room button, .views--wreck button, .transport--wreck button')]
+      .map((e) => ({ name: e.getAttribute('aria-label') ?? e.textContent ?? '', r: e.getBoundingClientRect(), e })).filter(({ r }) => r.width > 0);
+    const out = seen.filter(({ r }) => r.left < 0 || r.right > innerWidth + 0.5 || r.height < 44).map(({ name, r }) => `${name} ${Math.round(r.width)}×${Math.round(r.height)}`);
+    const words = [...document.querySelectorAll<HTMLElement>('.years span, .clock__event span')].filter((e) => e.children.length === 0 && e.getClientRects().length).map((e) => ({ name: e.textContent ?? '', r: e.getBoundingClientRect() }));
+    words.forEach((a, i) => words.slice(i + 1).forEach((b) => {
+      if (Math.min(a.r.right, b.r.right) - Math.max(a.r.left, b.r.left) > 0 && Math.min(a.r.bottom, b.r.bottom) - Math.max(a.r.top, b.r.top) > 1) out.push(`${a.name} meets ${b.name}`);
+    }));
+    return out;
+  });
+  expect(wrong).toEqual([]);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  await page.getByRole('button', { name: '1912 outline' }).tap();
+  await expect(page.getByRole('button', { name: '1912 outline' })).toHaveAttribute('aria-pressed', 'true');
+  await page.getByRole('button', { name: 'What’s here' }).tap();
+  await page.locator('.sheet').getByRole('button', { name: /^The telegraphs/ }).tap();
+  await expect(page.locator('.sheet h3')).toHaveText('The telegraphs');
+  expect((await page.locator('.sheet').boundingBox())!.y).toBeGreaterThan(200);
+  await page.getByRole('button', { name: 'Close panel' }).tap();
+  await page.locator('.era').getByRole('button', { name: '1912' }).tap();
+  await settledIn(page, 'bridge', false);
+  await expectClock(page, '11:35 PM');
 });

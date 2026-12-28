@@ -129,3 +129,37 @@ One entry per thing, plus one called `room` for the place as a whole. `body`: 40
 visitor is looking at and what happened here that night. `evidence`: `documented`, `estimated` or `illustrative`, as in the
 rest of the project. `caveat`: what we had to guess (Olympic photographs, positions, colours). Quote only words that a named
 source prints, and cite it.
+
+## The wreck
+
+Each room exists a second time, as it lies on the sea bed. `tools/blender/rooms/wreck.py` builds it in the same frame as the
+room of 1912 (ship frame, metres), so that one can be laid over the other. `wreck_<id>.py` holds the room, `wreck_kit.py` the
+plates, rust, silt and corroded copies of 1912 parts, and `wreck_outline.py` the lines.
+
+`src/data/rooms/<id>-wreck.json`, written by the build:
+
+```jsonc
+{
+  "id": "bridge",
+  "start": { "x": 67.75, "z": 1, "y": 30.55, "yaw": 155, "pitch": -9 },   // here y is the height of the EYE
+  "roam": [[x0, x1], [y0, y1], [z0, z1]],                                  // the water one can move about in
+  "above": { "at": [x, y, z], "to": [x, y, z], "angle": 33 },              // the lamp that hovers overhead
+  "things": [ { "id": "wheel", "at": [x, y, z], "r": 0.5, "stand": { ... } } ]
+}
+```
+
+`public/assets/rooms/<id>-wreck.glb` is one mesh with one material. `COLOR_0` holds, in order: how much open water a point sees,
+light thrown back from below, what it is made of (kind × 16 + 8, in the order of `KINDS`), and how near it is to a hanging tip.
+
+`public/assets/rooms/<id>-wreck.bin` starts with the length of a JSON header (uint32), then the header, then
+1. the distance from each point of a 0.2 m grid to the nearest solid, in centimetres (uint8, x slowest). It keeps the visitor out
+   of the wreck, finds routes, and tells what a tap has hit;
+2. the outline of the room in 1912: line segments, two ends of four uint16 each (place between `from` and `to`, and weight).
+
+`src/data/rooms/<id>-wreck-notes.json` is written by hand. It has `room`, `honest` (the one line that is always on the screen),
+`things` and `visits`. Beside what a note of 1912 has, each thing has a `fate` (`there`, `fallen`, `raised`, `gone`, `unknown`),
+`seen` (year of the last report, left out where there is none), `of` (the things of 1912 it is about) and `stood` (where they stood,
+middle and reach, if they are no longer there; at most five). Every thing of 1912 must be in some note's `of`. Write only what
+`docs/research/wreck.md` supports, and say so where nothing was found.
+
+Every `stand` needs 0.32 m of clear water around it; the build names those that are nearer. Keep a room under 400,000 triangles.

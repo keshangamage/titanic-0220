@@ -3,6 +3,7 @@ import { ROOM_IDS } from './info';
 import type { RoomAsset } from './loader';
 import { useRooms } from './store';
 import type { RoomId, Stand } from './types';
+import type { WreckAsset } from '../wreck/loader';
 
 /**
  * The visitor on foot. Plain mutable state in the ship frame, moved once a
@@ -22,6 +23,11 @@ interface Memory {
 
 export const walker = {
   asset: null as RoomAsset | null,
+  /** Set while the visitor drifts through the same room in the wreck. */
+  wreck: null as WreckAsset | null,
+  /** Their eye there, and how it moves. */
+  eye: [0, 0, 0] as Vec3,
+  drift: [0, 0, 0] as [number, number, number],
   pos: [0, 0, 0] as Vec3,
   /** Where the eyes point, radians, and where they are being turned to. */
   yaw: 0,
@@ -45,7 +51,7 @@ export const walker = {
 
 const memory = new Map<RoomId, Memory>();
 
-const near = (a: number, goal: number): number => {
+export const near = (a: number, goal: number): number => {
   // The short way round.
   const d = ((goal - a + Math.PI) % (2 * Math.PI) + 2 * Math.PI) % (2 * Math.PI) - Math.PI;
   return a + d;
@@ -84,6 +90,7 @@ export function leaveRoom() {
   const { asset } = walker;
   if (asset) memory.set(asset.id, { pos: walker.pos, yaw: walker.yawTo, pitch: walker.pitchTo });
   walker.asset = null;
+  walker.wreck = null;
   walker.path = null;
   walker.end = null;
 }

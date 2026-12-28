@@ -80,6 +80,12 @@ export const sources: Source[] = [
   { id: "ai-rostron", title: "Testimony of Arthur Rostron, master of Carpathia", institution: "United States Senate Inquiry, 1912", url: "https://www.titanicinquiry.org/USInq/AmInq01Rostron01.php", supports: "Carpathia’s run to the lifeboats." },
   { id: "ai-moore", title: "Testimony of James Moore, master of Mount Temple", institution: "United States Senate Inquiry, 1912", url: "https://www.titanicinquiry.org/USInq/AmInq09Moore02.php", supports: "Mount Temple’s track, and the ice that stopped her." },
   { id: "halpern-carpathia", title: "12:35 A.M. Apparent Time Carpathia", institution: "Samuel Halpern, Great Lakes Titanic Society, 2010", url: "https://www.glts.org/articles/halpern/1235_ats_carpathia.html", supports: "Where Carpathia turned, and how her clock compared with Titanic’s." },
+  { id: "wreck-1986", title: "A Titanic Tale, on the dives of 1986", institution: "Woods Hole Oceanographic Institution", url: "https://www.whoi.edu/oceanus/feature/a-titanic-tale/", supports: "The staircase and the bridge as they were first seen in the wreck." },
+  { id: "wreck-cameron", title: "Ghostwalking in Titanic, by James Cameron", institution: "National Geographic, 2012", url: "https://www.nationalgeographic.com/magazine/article/titanic-shipwreck-underwater-exploration-james-cameron", supports: "The rooms round the staircase, as robots found them." },
+  { id: "wreck-concannon", title: "Titanic: The First Dive of the New…, by David Concannon", institution: "The author’s own account of 2000", url: "https://davidconcannon1.substack.com/p/titanic-the-first-dive-of-the-new", supports: "What was left of the bridge in 2000." },
+  { id: "wreck-column", title: "Steering motor on the bridge, 2004", institution: "NOAA Ocean Explorer", url: "https://archive.oceanexplorer.noaa.gov/explorations/04titanic/media/steering_motor_bridge.html", supports: "The bronze column that still stands on the bridge." },
+  { id: "wreck-silent", title: "Quicklook analysis of the Silent Room, by Parks Stephenson", institution: "marconigraph.com, 2001", url: "http://marconigraph.com/titanic/cameron/ps01.html", supports: "The wireless transmitter in the wreck, piece by piece." },
+  { id: "wreck-letters", title: "Letters of Parks Stephenson on the wireless set, 2020", institution: "telegraphy.eu", url: "https://telegraphy.eu/pagina/artikels/UPDATE%20TITANIC%20Addendum%20WEB.pdf", supports: "How the wireless rooms were destroyed, and what is left of them." },
 ];
 
 const byId = new Map(sources.map((s) => [s.id, s]));

@@ -15,6 +15,8 @@ export const live = {
   apparentSpeed: 0,
   /** In a room with no view out, so nothing outside is drawn. */
   enclosed: false,
+  /** The wreck is on screen, at the bottom of the sea, and nothing of that night is. */
+  today: false,
   /** Behind the rescue map, so nothing at all is drawn. Time and sound go on. */
   covered: false,
 };

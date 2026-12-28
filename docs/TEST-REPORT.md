@@ -1,6 +1,6 @@
 # Test report
 
-Fifth release, with the survivors’ accounts, 28 December 2026. The table of frame times is from 27 December; the accounts were measured against it on the 28th.
+Sixth release, with the wreck as it lies today, 28 December 2026. The first two tables of frame times are from 27 December; the accounts and the wreck were measured on the 28th.
 
 Tested on one computer: a Mac with an Apple M4 Pro and 24 GB of memory, macOS 27.2.1, Node 20.19.4. The browser was Chrome for Testing 161, run by Playwright 1.66.1 against the production build. Phone results come from Chromium imitating a phone's screen and touch, not from a real phone.
 
@@ -9,8 +9,8 @@ Tested on one computer: a Mac with an Apple M4 Pro and 24 GB of memory, macOS 27
 | Check | Result |
 | --- | --- |
 | Type check and production build | Pass. The build warns that one script is over 900 kB (345 kB compressed); that is the 3D engine |
-| Unit tests (`npm test`) | 191 of 191 pass |
-| Browser tests (`npm run test:e2e`) | 67 of 67 pass |
+| Unit tests (`npm test`) | 234 of 234 pass |
+| Browser tests (`npm run test:e2e`) | 80 of 80 pass |
 | Fresh copy, following the README | Installs, builds and passes the unit tests |
 
 ## Acceptance scenarios
@@ -108,6 +108,26 @@ The mark is missing where the visitor already stands at the spot (the crow’s n
 
 The sentences around the quotations were written for this project and checked against the same transcripts by hand, not by script.
 
+## The wreck today
+
+The three rooms again, as they lie on the sea bed.
+
+| What was checked | How |
+| --- | --- |
+| Going from 1912 to today and back, also turned round half way; the clock, speed and pause are as they were | Browser and unit tests, and by eye, frame by frame |
+| Space and the arrow keys do nothing to the clock of 1912 while one is at the wreck | Browser test |
+| Everything there was to see in 1912 has a note on what became of it, every note has sources, and none quotes anyone | Unit test |
+| The line on the screen names the first and last year of the reports and says that this year isn’t known | Unit test |
+| What is drawn in lines is only what is no longer in its place, and there are lines at that place | Unit test, and by eye |
+| All 30 things can be reached: a clear way to each, and one faces it on arrival | Unit test of the routes; browser test; each glide measured at normal speed, ending within 11 cm in 2 to 6.5 seconds |
+| Nobody gets into anything solid, whichever way they push | Unit test of 24 directions a room; browser test |
+| Rooms under water by then can be seen today; going back explains why the room is closed | Browser test |
+| Links, photo mode, keyboard, reduced motion, and a phone with targets of at least 44 px | Browser tests |
+| A wreck that fails to load leaves the room of 1912 on the screen, says so, and can be tried again | Browser test |
+| Only deep water is heard there, and nothing of the night | Unit test of the mix; nobody has listened |
+
+Not checked: the drawing against the wreck itself. It follows written reports and one photograph, and no diver has seen it.
+
 ## Speed
 
 Time to draw one frame while playing, with the display's frame limit switched off. A 60 Hz screen allows 16.7 ms. Each cell is the middle value, then the value 95% of frames beat.
@@ -126,15 +146,23 @@ Inside the rooms, turning on the spot at every marked object:
 | 1280×720 at 2× | Medium | 3.8 / 4.6 ms | 2.5 / 3.1 | 2.5 / 3.0 |
 | 390×844 at 2× | Low | 1.4 / 2.9 ms | 2.1 / 2.8 | 1.9 / 2.7 |
 
-A room opens in 0.6 to 1.1 seconds from this computer's own disk. Over a network its download comes on top: 4.9 MB for the bridge, 6.0 for the Marconi rooms and 7.1 for the staircase, or 3.2, 3.6 and 5.1 MB on a phone. Each is fetched when the room is first entered.
+In the wreck, in the same way:
 
-The site is 7.5 MB without the rooms. The rooms add 20 MB, in two sizes, of which a visitor downloads only what the rooms they enter need.
+| Window | Detail | Bridge | Marconi rooms | Staircase |
+| --- | --- | --- | --- | --- |
+| 1280×720 at 1× | High | 2.5 / 3.5 ms | 2.5 / 3.7 | 2.6 / 3.7 |
+| 1280×720 at 2× | Medium | 3.5 / 3.9 ms | 3.5 / 3.8 | 3.5 / 3.8 |
+| 390×844 at 2× | Low | 0.7 / 2.6 ms | 0.6 / 2.6 | 0.7 / 2.6 |
+
+A room opens in 0.6 to 1.1 seconds from this computer's own disk, and a wreck opened from outside, together with its room, in 0.9 to 1.6. The wreck adds 1.8 MB for the bridge, 1.4 for the Marconi rooms and 4.0 for the staircase, fetched when **Today** is chosen or pointed at. Over a network its download comes on top: 4.9 MB for the bridge, 6.0 for the Marconi rooms and 7.1 for the staircase, or 3.2, 3.6 and 5.1 MB on a phone. Each is fetched when the room is first entered.
+
+The site is 7.5 MB without the rooms. The rooms add 20 MB, in two sizes, and the wreck 7 MB, of which a visitor downloads only what the rooms they enter need.
 
 Only this machine was measured. Detail adjusts itself if frames are slow, and can be set by hand in Settings.
 
 ## Not verified
 
-- **Sound by ear.** Automated checks confirm that the right sounds start, stop, mix and stay within level, in the rooms too. No person has listened to it.
+- **Sound by ear.** Automated checks confirm that the right sounds start, stop, mix and stay within level, in the rooms and the wreck too. No person has listened to it.
 - **Safari and Firefox.**
 - **Real phones and tablets**, and any computer other than the one above.
 - **Screen readers.** The tests find controls by their accessible names and roles, but no screen reader was run.

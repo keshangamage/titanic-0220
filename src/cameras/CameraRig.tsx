@@ -2,7 +2,7 @@ import { useFrame, useThree } from '@react-three/fiber';
 import { useEffect, useMemo, useRef } from 'react';
 import * as THREE from 'three';
 import { COMPARTMENTS } from '../data/compartments';
-import { toWorld } from '../simulation/attitude';
+import { toShip, toWorld } from '../simulation/attitude';
 import { clamp, lerp, smoothstep } from '../simulation/keyframes';
 import { getSceneState } from '../simulation/sceneState';
 import type { SceneState, SectionPose, Vec3 } from '../simulation/types';
@@ -14,6 +14,9 @@ import { loadRoom, roomAsset } from '../rooms/loader';
 import { useRooms } from '../rooms/store';
 import type { RoomId } from '../rooms/types';
 import { enterRoom, forgetRooms, leaveRoom, placeWalker, updateWalker, walker, walkTo } from '../rooms/walker';
+import { enterWreck, glideTo, placeDiver, updateDiver } from '../wreck/diver';
+import { loadWreck, wreckAsset } from '../wreck/loader';
+import { fadeAt, HALF, passage, poseAt, step } from '../wreck/passage';
 import { useClock, usePrefs, useView, type CameraId } from '../state/store';
 import { shotAt } from './cinematic';
 import { attachInput, createInput } from './input';
@@ -81,6 +84,8 @@ export function CameraRig() {
     dark: 0,
     /** Seconds since the visitor was last moved out of the water. */
     rescued: 0,
+    /** What is left to make up of the step between where one stood and where one floats. World metres. */
+    slip: new THREE.Vector3(),
   });
 
   useEffect(() => attachInput(gl.domElement, input), [gl, input]);
@@ -93,7 +98,10 @@ export function CameraRig() {
       s.lookGoal = { yaw: 0, pitch: 0, zoom: 1 };
       s.cutGoal = cutHome(aspect);
       s.sub = { az: 0, dist: 1, el: 0 };
-      if (walker.asset) {
+      if (walker.wreck) {
+        enterWreck(walker.wreck, null);
+        useRooms.setState({ thing: null });
+      } else if (walker.asset) {
         forgetRooms();
         enterRoom(walker.asset, true);
         useRooms.setState({ thing: null });
@@ -136,7 +144,7 @@ export function CameraRig() {
   useEffect(() => {
     const check = () => {
       const t = useClock.getState().elapsed;
-      if (useView.getState().over === 'map') return;
+      if (useView.getState().over === 'map' || useView.getState().today) return;
       // This runs before the next frame, so the drawn state may still be the old one.
       const s = live.state?.t === t ? live.state : getSceneState(t);
       const v = useView.getState();
@@ -157,7 +165,7 @@ export function CameraRig() {
         v.notify(`${a.reason} Moved from ${from} to Cinematic.`);
       }
     };
-    const off = [useClock.subscribe((c) => c.elapsed, check), useView.subscribe((v) => v.over, check)];
+    const off = [useClock.subscribe((c) => c.elapsed, check), useView.subscribe((v) => v.over, check), useView.subscribe((v) => v.today, check)];
     return () => off.forEach((f) => f());
   }, []);
 
@@ -193,7 +201,10 @@ export function CameraRig() {
     }
 
     readInput(mode);
-    if (room) walk(room, s, dt, reducedMotion);
+    if (room) throughTime(room, view.today, s, dt, reducedMotion);
+    U.uFade.value *= room ? fadeAt(passage.s) : 1;
+    if (live.today) updateDiver(dt, reducedMotion);
+    else if (room) walk(room, s, dt, reducedMotion);
     r.look.yaw = lerp(r.look.yaw, r.lookGoal.yaw, k);
     r.look.pitch = lerp(r.look.pitch, r.lookGoal.pitch, k);
     r.look.zoom = lerp(r.look.zoom, r.lookGoal.zoom, k);
@@ -249,7 +260,7 @@ export function CameraRig() {
     tmp.set(clamp(cam.position.x, -130, 130), 5, 0).applyMatrix4(cam.matrixWorldInverse);
     cameraShared.pan = clamp(tmp.x / (Math.abs(tmp.z) + 40), -1, 1);
     if (input.tap) {
-      (room ? cameraShared.roomTap : cameraShared.tap)?.(input.tap.x, input.tap.y);
+      (live.today ? cameraShared.wreckTap : room ? cameraShared.roomTap : cameraShared.tap)?.(input.tap.x, input.tap.y);
       input.tap = null;
     }
   }, -5);
@@ -262,7 +273,8 @@ export function CameraRig() {
     const r = st.current;
     let mode = want;
     let to = 0;
-    if (r.mode === null && isRoom(want) && useRooms.getState().status[want] !== 'ready') {
+    const waiting = isRoom(want) && useView.getState().today && wreckStands(want) === 'loading';
+    if (r.mode === null && isRoom(want) && (useRooms.getState().status[want] !== 'ready' || waiting)) {
       // A link led straight to a room. Show the ship from outside until it has loaded.
       return 'cinematic';
     }
@@ -276,7 +288,7 @@ export function CameraRig() {
         useView.getState().notify('This room didn’t load. Check your connection and try again.');
         return r.mode;
       }
-      const ready = status === 'ready' || lost;
+      const ready = (status === 'ready' && !waiting) || lost;
       to = ready ? 1 : 0;
       mode = ready && (still || r.dark >= 1) ? want : r.mode;
       if (mode === want) to = 0;
@@ -291,12 +303,71 @@ export function CameraRig() {
     return isRoom(mode) && useRooms.getState().status[mode] === 'ready' && roomAsset(mode) ? mode : null;
   }
 
+  /** Whether the wreck of a room can be drawn. Asking for it starts the download. */
+  function wreckStands(room: RoomId): 'ready' | 'loading' | 'failed' {
+    const status = useRooms.getState().wreck[room];
+    if (status === 'idle') void loadWreck(room).catch(() => {});
+    return status === 'ready' && wreckAsset(room) ? 'ready' : status === 'failed' ? 'failed' : 'loading';
+  }
+
+  /**
+   * Between a room of 1912 and the same room in the wreck. The visitor stays
+   * where they are; in the dark half way the one is exchanged for the other.
+   */
+  function throughTime(room: RoomId, want: boolean, s: SceneState, dt: number, still: boolean) {
+    const r = st.current;
+    r.slip.multiplyScalar(still ? 0 : Math.exp(-dt * 3.2));
+    let to = want;
+    if (want && !live.today) {
+      const wreck = wreckStands(room);
+      if (wreck === 'failed') {
+        useView.getState().setToday(false);
+        useView.getState().notify('The wreck didn’t load. Check your connection and try again.');
+      }
+      to = wreck === 'ready';
+    }
+    const now = step(to ? 1 : 0, dt, still) > HALF;
+    if (now === live.today) return;
+    const { start } = walker.asset!.data;
+    // Whoever has not moved yet is shown the best of what is left. Anyone else stays where they were.
+    const unmoved = Math.hypot(walker.pos[0] - start.x, walker.pos[2] - start.z) < 0.3 && Math.abs(walker.yaw - start.yaw * DEG) < 0.12;
+    const pose = poseAt(passage.s, s.bow);
+    const eye = toShip(pose, r.pose.pos.toArray());
+    if (now) {
+      live.today = true;
+      enterWreck(wreckAsset(room)!, eye);
+      slipFrom(pose, eye, walker.eye);
+      const { start: best } = walker.wreck!.data;
+      if (unmoved) glideTo([best.x, best.y, best.z], best, still);
+    } else {
+      live.today = false;
+      walker.wreck = null;
+      const h = walker.asset!.data.eye;
+      const to = walker.asset!.walk.nearest([eye[0], eye[1] - h, eye[2]], walker.dry ?? undefined) ?? walker.pos;
+      placeWalker(to, walker.yawTo / DEG, walker.pitchTo / DEG);
+      slipFrom(pose, eye, [walker.pos[0], walker.pos[1] + h, walker.pos[2]]);
+    }
+    live.enclosed = live.today || ROOM_INFO[room].enclosed;
+    useRooms.setState({ today: live.today, thing: null });
+  }
+
+  /** Remembers how far the eye has just been moved, so that the picture can make up for it. */
+  function slipFrom(pose: SectionPose, was: Vec3, now: Vec3) {
+    const [a, b] = [toWorld(pose, was), toWorld(pose, now)];
+    st.current.slip.set(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
+  }
+
   function changeRoom(room: RoomId | null) {
     leaveRoom();
     walker.dry = room ? dryIn(room) : null;
     if (room) enterRoom(roomAsset(room)!);
-    live.enclosed = room !== null && ROOM_INFO[room].enclosed;
-    useRooms.setState({ shown: room, thing: null });
+    const wreck = room && useView.getState().today ? wreckAsset(room) : undefined;
+    live.today = Boolean(wreck) && wreckStands(room!) === 'ready';
+    passage.s = live.today ? 1 : 0;
+    st.current.slip.set(0, 0, 0);
+    if (live.today) enterWreck(wreck!, null);
+    live.enclosed = room !== null && (live.today || ROOM_INFO[room].enclosed);
+    useRooms.setState({ shown: room, today: live.today, thing: null });
     st.current.look.zoom = st.current.lookGoal.zoom = 1;
   }
 
@@ -360,7 +431,13 @@ export function CameraRig() {
     const room = onFoot(mode);
     let now: number[];
     let home: number[];
-    if (room) {
+    if (room && live.today !== useView.getState().today) return null;
+    if (room && walker.wreck) {
+      const { eye, yawTo, pitchTo, wreck } = walker;
+      const { start } = wreck.data;
+      now = [eye[0], eye[2], eye[1], turn(yawTo), pitchTo / DEG, r.lookGoal.zoom];
+      home = [start.x, start.z, start.y, turn(start.yaw * DEG), start.pitch, 1];
+    } else if (room) {
       const { pos, yawTo, pitchTo, asset } = walker;
       const { start } = asset!.data;
       now = [pos[0], pos[2], pos[1], turn(yawTo), pitchTo / DEG, r.lookGoal.zoom];
@@ -390,6 +467,10 @@ export function CameraRig() {
     if (r.mode === null) return;
     if (onFoot(r.mode)) {
       const [x, z, y, yaw, pitch] = n;
+      if (walker.wreck) {
+        if (!glideTo([x, y, z], { x, y, z, yaw, pitch }, still)) face(r.mode, n);
+        return;
+      }
       const to = walker.asset!.walk.nearest([x, y, z], walker.dry ?? undefined);
       if (!to || !walkTo(to, { x, y, z, yaw, pitch }, still)) face(r.mode, n);
       return;
@@ -405,6 +486,11 @@ export function CameraRig() {
     const r = st.current;
     if (onFoot(mode)) {
       if (n.length !== 6) return;
+      if (walker.wreck) {
+        placeDiver([n[0], n[2], n[1]], n[3], clamp(n[4], -71, 74));
+        r.look.zoom = r.lookGoal.zoom = clamp(n[5], 0.35, 1.2);
+        return;
+      }
       const to = walker.asset!.walk.nearest([n[0], n[2], n[1]], walker.dry ?? undefined);
       if (!to) return;
       placeWalker(to, n[3], clamp(n[4], -71, 74));
@@ -477,7 +563,7 @@ export function CameraRig() {
     const r = st.current;
     const wall = still ? 0 : live.wall;
     const room = onFoot(mode);
-    if (room) return stand(out, s, room, still);
+    if (room) return live.today ? float(out, s, still) : stand(out, s, room, still);
     switch (mode) {
       case 'orbit': {
         const o = r.orbit;
@@ -583,16 +669,27 @@ export function CameraRig() {
   function stand(out: Pose, s: SceneState, room: RoomId, still: boolean) {
     const { pos, yaw, pitch, stride, asset } = walker;
     const { lean } = ROOM_INFO[room];
-    const foot = toWorld(s.bow, pos);
+    const pose = poseAt(passage.s, s.bow);
+    const foot = toWorld(pose, pos);
     // Up, leaning with the deck by as much as this room asks.
-    const up = tmp.set(0, 1, 0).applyQuaternion(sectionQuat(s.bow, qa));
+    const up = tmp.set(0, 1, 0).applyQuaternion(sectionQuat(pose, qa));
     up.lerp(tgt.set(0, 1, 0), 1 - lean).normalize();
     const bob = still ? 0 : Math.sin(stride * 4.3) * 0.012;
     const h = asset!.data.eye + bob;
-    out.pos.set(foot[0] + up.x * h, foot[1] + up.y * h, foot[2] + up.z * h);
-    eul.set(s.bow.roll * lean, s.bow.yaw, s.bow.pitch * lean, 'YXZ');
+    out.pos.set(foot[0] + up.x * h, foot[1] + up.y * h, foot[2] + up.z * h).add(st.current.slip);
+    eul.set(pose.roll * lean, pose.yaw, pose.pitch * lean, 'YXZ');
     out.quat.setFromEuler(eul);
     out.quat.multiply(qa.setFromEuler(eul.set(pitch, -Math.PI / 2 + yaw, 0, 'YXZ')));
+    out.fov = fovFor(74, aspect, 74) * st.current.look.zoom;
+  }
+
+  /** Hanging in the water inside the wreck. The visitor is level; it is the wreck that leans. */
+  function float(out: Pose, s: SceneState, still: boolean) {
+    const { eye, yaw, pitch } = walker;
+    const t = still ? 0 : live.wall;
+    const at = toWorld(poseAt(passage.s, s.bow), eye);
+    out.pos.set(at[0], at[1] + Math.sin(t * 0.52) * 0.018, at[2] + Math.sin(t * 0.37) * 0.012).add(st.current.slip);
+    out.quat.setFromEuler(eul.set(pitch + Math.sin(t * 0.43) * 0.004, -Math.PI / 2 + yaw + Math.sin(t * 0.29) * 0.007, Math.sin(t * 0.34) * 0.006, 'YXZ'));
     out.fov = fovFor(74, aspect, 74) * st.current.look.zoom;
   }
 

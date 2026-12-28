@@ -1,0 +1,441 @@
+{
+ "room": {
+  "id": "room",
+  "title": "One column, and a rail of wood",
+  "body": "The wheelhouse has gone: walls, ceiling and nearly everything in it. A bronze column that held the wheel still stands on the open deck, and a low rail of teak shows where the walls were. The mast has fallen across the port side.",
+  "evidence": "illustrative",
+  "fate": "gone",
+  "caveat": "The outline of each hole, the rust, the silt and the place of each fallen piece are our own drawing. So are the lamps, and the sound.",
+  "sources": [
+   {
+    "title": "Titanic: The First Dive of the New…, by David Concannon",
+    "institution": "The author’s own account of 2000",
+    "url": "https://davidconcannon1.substack.com/p/titanic-the-first-dive-of-the-new",
+    "supports": "The bridge in 2000."
+   },
+   {
+    "title": "A Titanic Tale, on the dives of 1986",
+    "institution": "Woods Hole Oceanographic Institution",
+    "url": "https://www.whoi.edu/oceanus/feature/a-titanic-tale/",
+    "supports": "The bridge in 1986."
+   },
+   {
+    "title": "Steering motor on the bridge, 2004",
+    "institution": "NOAA Ocean Explorer",
+    "url": "https://archive.oceanexplorer.noaa.gov/explorations/04titanic/media/steering_motor_bridge.html",
+    "supports": "A photograph of the column, 2004."
+   }
+  ]
+ },
+ "honest": "Our drawing, from reports of dives between 1986 and 2021. How it looks this year isn’t known.",
+ "things": [
+  {
+   "id": "steering",
+   "title": "The steering column",
+   "body": "This bronze column held the wheel that Hichens turned. Bronze does not rust as iron does, so it has outlasted everything round it. In 2004 it was photographed standing alone, with its toothed wheel and bent pipes.",
+   "evidence": "documented",
+   "fate": "there",
+   "caveat": "We modelled its shape on that photograph. The small parts are simplified.",
+   "seen": "2004",
+   "of": [
+    "steering"
+   ],
+   "sources": [
+    {
+     "title": "Steering motor on the bridge, 2004",
+     "institution": "NOAA Ocean Explorer",
+     "url": "https://archive.oceanexplorer.noaa.gov/explorations/04titanic/media/steering_motor_bridge.html",
+     "supports": "The photograph of 2004."
+    },
+    {
+     "title": "Titanic: The First Dive of the New…, by David Concannon",
+     "institution": "The author’s own account of 2000",
+     "url": "https://davidconcannon1.substack.com/p/titanic-the-first-dive-of-the-new",
+     "supports": "The column in 2000."
+    }
+   ]
+  },
+  {
+   "id": "sill",
+   "title": "The foot of the walls",
+   "body": "A short rail of teak runs along the deck. It is the foot of the wheelhouse walls, and it is all that is left of them.",
+   "evidence": "documented",
+   "fate": "there",
+   "seen": "2004",
+   "of": [
+    "blinds"
+   ],
+   "sources": [
+    {
+     "title": "Titanic: The First Dive of the New…, by David Concannon",
+     "institution": "The author’s own account of 2000",
+     "url": "https://davidconcannon1.substack.com/p/titanic-the-first-dive-of-the-new",
+     "supports": "The rail that traces the walls."
+    },
+    {
+     "title": "Steering motor on the bridge, 2004",
+     "institution": "NOAA Ocean Explorer",
+     "url": "https://archive.oceanexplorer.noaa.gov/explorations/04titanic/media/steering_motor_bridge.html",
+     "supports": "The timber beside the column."
+    }
+   ]
+  },
+  {
+   "id": "wheel",
+   "title": "The wheel",
+   "body": "The salvage company RMS Titanic, Inc. brought up the main wheel and its stand in 2000. The column behind it was left.",
+   "evidence": "documented",
+   "fate": "raised",
+   "seen": "2000",
+   "of": [
+    "steering"
+   ],
+   "sources": [
+    {
+     "title": "Expeditions",
+     "institution": "RMS Titanic, Inc.",
+     "url": "https://rmstitanicinc.com/titanic-expeditions/",
+     "supports": "The company’s list of what it raised in 2000."
+    }
+   ],
+   "stood": [
+    [
+     66.05,
+     30.35,
+     0.0,
+     0.72
+    ]
+   ]
+  },
+  {
+   "id": "telegraphs",
+   "title": "The telegraphs",
+   "body": "One telegraph was seen here in 1986. Two were brought up in 2000.",
+   "evidence": "documented",
+   "fate": "raised",
+   "caveat": "Whether the one seen in 1986 is one of the two raised isn’t stated. We found no report of the other three.",
+   "seen": "2000",
+   "of": [
+    "telegraphs"
+   ],
+   "sources": [
+    {
+     "title": "A Titanic Tale, on the dives of 1986",
+     "institution": "Woods Hole Oceanographic Institution",
+     "url": "https://www.whoi.edu/oceanus/feature/a-titanic-tale/",
+     "supports": "The telegraph seen in 1986."
+    },
+    {
+     "title": "Expeditions",
+     "institution": "RMS Titanic, Inc.",
+     "url": "https://rmstitanicinc.com/titanic-expeditions/",
+     "supports": "The two raised in 2000."
+    }
+   ],
+   "stood": [
+    [
+     70.54,
+     30.0,
+     -3.7,
+     0.8
+    ],
+    [
+     71.07,
+     30.0,
+     -2.7,
+     0.8
+    ],
+    [
+     71.07,
+     30.0,
+     -1.65,
+     0.8
+    ],
+    [
+     71.07,
+     30.0,
+     2.6,
+     0.8
+    ],
+    [
+     70.54,
+     30.0,
+     3.7,
+     0.8
+    ]
+   ]
+  },
+  {
+   "id": "forewheel",
+   "title": "The stand of the fore wheel",
+   "body": "The stand of the wheel on the open bridge was brought up in 2000.",
+   "evidence": "documented",
+   "fate": "raised",
+   "seen": "2000",
+   "of": [
+    "forewheel"
+   ],
+   "sources": [
+    {
+     "title": "Expeditions",
+     "institution": "RMS Titanic, Inc.",
+     "url": "https://rmstitanicinc.com/titanic-expeditions/",
+     "supports": "The company’s list of what it raised in 2000."
+    }
+   ],
+   "stood": [
+    [
+     70.85,
+     30.1,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "id": "telephones",
+   "title": "A telephone, far from here",
+   "body": "In 2000 divers found a telephone lying on the sea bed, among the things strewn round the wreck.",
+   "evidence": "estimated",
+   "fate": "fallen",
+   "caveat": "That it is one of the four from this wall is likely, not proved.",
+   "seen": "2000",
+   "of": [
+    "telephones"
+   ],
+   "sources": [
+    {
+     "title": "Titanic: The First Dive of the New…, by David Concannon",
+     "institution": "The author’s own account of 2000",
+     "url": "https://davidconcannon1.substack.com/p/titanic-the-first-dive-of-the-new",
+     "supports": "The find, in his account."
+    }
+   ],
+   "stood": [
+    [
+     62.92,
+     30.62,
+     0.0,
+     0.95
+    ]
+   ]
+  },
+  {
+   "id": "doors",
+   "title": "The watertight door switch",
+   "body": "We found no report of it. The wall it stood by has gone.",
+   "evidence": "documented",
+   "fate": "unknown",
+   "of": [
+    "doors"
+   ],
+   "sources": [
+    {
+     "title": "Titanic: The First Dive of the New…, by David Concannon",
+     "institution": "The author’s own account of 2000",
+     "url": "https://davidconcannon1.substack.com/p/titanic-the-first-dive-of-the-new",
+     "supports": "The bridge without its walls."
+    }
+   ],
+   "stood": [
+    [
+     71.7,
+     30.44,
+     0.93,
+     0.62
+    ]
+   ]
+  },
+  {
+   "id": "course",
+   "title": "The compass and the small dials",
+   "body": "We found no report of the compass, the course board or the commutator. The Morse lamp and the socket for the rockets are not mentioned either.",
+   "evidence": "documented",
+   "fate": "unknown",
+   "of": [
+    "course",
+    "list",
+    "morse",
+    "rockets"
+   ],
+   "sources": [
+    {
+     "title": "Titanic: The First Dive of the New…, by David Concannon",
+     "institution": "The author’s own account of 2000",
+     "url": "https://davidconcannon1.substack.com/p/titanic-the-first-dive-of-the-new",
+     "supports": "A wheelhouse with nearly everything gone."
+    }
+   ],
+   "stood": [
+    [
+     66.95,
+     30.94,
+     0.51,
+     0.48
+    ],
+    [
+     66.95,
+     30.96,
+     -0.51,
+     0.36
+    ],
+    [
+     68.1,
+     30.95,
+     -13.6,
+     0.81
+    ],
+    [
+     66.95,
+     30.51,
+     12.67,
+     0.66
+    ]
+   ]
+  },
+  {
+   "id": "mast",
+   "title": "The foremast",
+   "body": "The mast has fallen back across the port side of the bridge. In 2000 it was seen to be bent like a Z.",
+   "evidence": "documented",
+   "fate": "fallen",
+   "caveat": "How far it reaches, and where it bends, are our guess.",
+   "seen": "2000",
+   "sources": [
+    {
+     "title": "Wreck of the Titanic",
+     "institution": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Wreck_of_the_Titanic",
+     "supports": "Where it lies."
+    },
+    {
+     "title": "Titanic: The First Dive of the New…, by David Concannon",
+     "institution": "The author’s own account of 2000",
+     "url": "https://davidconcannon1.substack.com/p/titanic-the-first-dive-of-the-new",
+     "supports": "Its shape."
+    }
+   ]
+  },
+  {
+   "id": "bath",
+   "title": "The captain’s bath",
+   "body": "The cabin wall fell away, and for years the captain’s bath stood open to view. In 2019 divers reported that it had gone, as the deckhouse on that side was falling in. In 2021 another diver said that it had not gone completely, but that wreckage hid it.",
+   "evidence": "estimated",
+   "fate": "unknown",
+   "caveat": "The reports disagree. We have drawn it nearly buried, as the last one says.",
+   "seen": "2021",
+   "sources": [
+    {
+     "title": "Titanic shipwreck is disintegrating into the sea",
+     "institution": "Live Science, 2019",
+     "url": "https://www.livescience.com/titanic-shipwreck-disintegrating-into-the-sea.html",
+     "supports": "The report of 2019."
+    },
+    {
+     "title": "Titanic dive, August 2019",
+     "institution": "Newcastle University",
+     "url": "https://www.ncl.ac.uk/press/articles/archive/2019/08/titanicdive/",
+     "supports": "The dive of 2019."
+    },
+    {
+     "title": "The disappearing bathtub, and other Titanic tales",
+     "institution": "Cosmic Log, 2021",
+     "url": "https://cosmiclog.com/2021/10/18/the-disappearing-bathtub-and-other-titanic-tales",
+     "supports": "The report of 2021."
+    },
+    {
+     "title": "Wreck of the Titanic",
+     "institution": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Wreck_of_the_Titanic",
+     "supports": "The wreckage that hides it."
+    }
+   ]
+  }
+ ],
+ "visits": [
+  {
+   "year": 1986,
+   "text": "The first people to see the bridge again find the wheelhouse gone. A telegraph and the steering gear are left.",
+   "sources": [
+    {
+     "title": "A Titanic Tale, on the dives of 1986",
+     "institution": "Woods Hole Oceanographic Institution",
+     "url": "https://www.whoi.edu/oceanus/feature/a-titanic-tale/",
+     "supports": "The dives, by one of the pilots."
+    }
+   ]
+  },
+  {
+   "year": 2000,
+   "text": "The wheel, two telegraphs and other pieces are brought up. The column, the teak rail and the fallen mast are described.",
+   "sources": [
+    {
+     "title": "Expeditions",
+     "institution": "RMS Titanic, Inc.",
+     "url": "https://rmstitanicinc.com/titanic-expeditions/",
+     "supports": "What was raised."
+    },
+    {
+     "title": "Titanic: The First Dive of the New…, by David Concannon",
+     "institution": "The author’s own account of 2000",
+     "url": "https://davidconcannon1.substack.com/p/titanic-the-first-dive-of-the-new",
+     "supports": "What one diver saw."
+    }
+   ]
+  },
+  {
+   "year": 2003,
+   "text": "The captain’s bath can be seen from outside.",
+   "sources": [
+    {
+     "title": "Wreck of the Titanic",
+     "institution": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Wreck_of_the_Titanic",
+     "supports": "The state of the cabin."
+    }
+   ]
+  },
+  {
+   "year": 2004,
+   "text": "The steering column is photographed for the American ocean agency, NOAA.",
+   "sources": [
+    {
+     "title": "Steering motor on the bridge, 2004",
+     "institution": "NOAA Ocean Explorer",
+     "url": "https://archive.oceanexplorer.noaa.gov/explorations/04titanic/media/steering_motor_bridge.html",
+     "supports": "The photograph."
+    }
+   ]
+  },
+  {
+   "year": 2019,
+   "text": "Divers report that the deckhouse is falling in on the side of the captain’s rooms, and that his bath has gone.",
+   "sources": [
+    {
+     "title": "Titanic shipwreck is disintegrating into the sea",
+     "institution": "Live Science, 2019",
+     "url": "https://www.livescience.com/titanic-shipwreck-disintegrating-into-the-sea.html",
+     "supports": "The report."
+    },
+    {
+     "title": "Titanic dive, August 2019",
+     "institution": "Newcastle University",
+     "url": "https://www.ncl.ac.uk/press/articles/archive/2019/08/titanicdive/",
+     "supports": "The dive."
+    }
+   ]
+  },
+  {
+   "year": 2021,
+   "text": "A diver reports that something of the bath is still there. We found no later report of the bridge.",
+   "sources": [
+    {
+     "title": "The disappearing bathtub, and other Titanic tales",
+     "institution": "Cosmic Log, 2021",
+     "url": "https://cosmiclog.com/2021/10/18/the-disappearing-bathtub-and-other-titanic-tales",
+     "supports": "The report."
+    }
+   ]
+  }
+ ]
+}

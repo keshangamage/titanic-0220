@@ -10,15 +10,18 @@ import { formatClock } from '../simulation/clock';
 import { DURATION } from '../simulation/constants';
 import type { FloodStage } from '../simulation/types';
 import { useClock, usePrefs, useView, type Quality, type Sheet as SheetT } from '../state/store';
+import { isRoom } from '../rooms/info';
 import type { Note } from '../rooms/loader';
+import type { RoomId } from '../rooms/types';
 import { AccountLinks, AccountList, AccountPanel } from './Accounts';
 import { SourceList, Tag } from './bits';
-import { CloseIcon, MapIcon, WalkIcon } from './icons';
+import { CloseIcon, MapIcon, WalkIcon, WreckIcon } from './icons';
 import { toggleMap } from './RescueMap';
 import { RoomPanel, ThingPanel } from './Room';
 import { ShipPanel, ShipsPanel } from './Ships';
 import { currentState, useCurrentEvent, useElapsed } from './useNow';
 import { chooseCamera } from './ViewPicker';
+import { VisitsPanel, visitWreck } from './Wreck';
 
 export const STAGE_TEXT: Record<FloodStage, string> = {
   dry: 'Dry',
@@ -41,6 +44,7 @@ const TITLES: Record<NonNullable<SheetT>['kind'], string> = {
   ships: 'Ships that night',
   accounts: 'In their own words',
   account: 'In their own words',
+  visits: 'Who has looked',
 };
 
 export function Sheet() {
@@ -86,6 +90,7 @@ export function Sheet() {
         {sheet.kind === 'rescue' && <RescuePanel />}
         {sheet.kind === 'ship' && <ShipPanel id={sheet.id} />}
         {sheet.kind === 'ships' && <ShipsPanel />}
+        {sheet.kind === 'visits' && <VisitsPanel year={sheet.year} sources={(list) => <NoteSources items={list} />} />}
         {sheet.kind === 'room' && <RoomPanel sources={(list) => <NoteSources items={list} />} />}
         {sheet.kind === 'thing' && <ThingPanel id={sheet.id} sources={(list) => <NoteSources items={list} />} />}
       </div>
@@ -213,6 +218,7 @@ function RescuePanel() {
   return (
     <article>
       {!map && <MapButton />}
+      {!map && <button className="tb tb--line across" onClick={() => visitWreck('staircase')}><WreckIcon /><span>See the wreck today</span></button>}
       {RESCUE.map((r) => (
         <section key={r.title}>
           <h3>{r.title}</h3>
@@ -259,7 +265,7 @@ function SettingsPanel() {
       </label>
       <h3>Keyboard</h3>
       <dl className="keys">
-        {[['Space', 'Play or pause'], ['← →', 'Back or forward 10 seconds'], ['1 – 8', 'Choose a view'], ['W A S D', 'Walk, in a room. Shift to hurry'], ['Q E', 'Turn, in a room'], ['X', 'Inside the hull'], ['C', 'Rescue map'], ['T', 'What people said'], ['P', 'Photo mode'], ['R', 'Reset the view'], ['L', 'Link to this moment'], ['M', 'Sound'], ['F', 'Full screen'], ['Esc', 'Close a panel']].map(([k, v]) => (
+        {[['Space', 'Play or pause'], ['← →', 'Back or forward 10 seconds'], ['1 – 8', 'Choose a view'], ['W A S D', 'Walk, in a room. Shift to hurry'], ['Q E', 'Turn, in a room'], ['N', 'The room in 1912, or in the wreck today'], ['O', '1912 outline over the wreck'], ['X', 'Inside the hull'], ['C', 'Rescue map'], ['T', 'What people said'], ['P', 'Photo mode'], ['R', 'Reset the view'], ['L', 'Link to this moment'], ['M', 'Sound'], ['F', 'Full screen'], ['Esc', 'Close a panel']].map(([k, v]) => (
           <div key={k}><dt><kbd>{k}</kbd></dt><dd>{v}</dd></div>
         ))}
       </dl>
@@ -289,6 +295,7 @@ function CameraPanel() {
                 {a.jump.label} ({formatClock(a.jump.t)})
               </button>
             )}
+            {!a.ok && isRoom(v.id) && <button className="tb tb--line" onClick={() => visitWreck(v.id as RoomId)}><WreckIcon />In the wreck today</button>}
           </li>
         );
       })}

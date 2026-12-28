@@ -34,13 +34,13 @@ export async function shareMoment(): Promise<void> {
   const { notify } = useView.getState();
   if (sharesDirectly()) {
     try {
-      await navigator.share({ title: document.title, text: `Titanic’s final hours: ${formatLate(place.t)}`, url });
+      await navigator.share({ title: document.title, text: place.today ? `Titanic today: the ${nameOf(place.view).toLowerCase()} in the wreck` : `Titanic’s final hours: ${formatLate(place.t)}`, url });
       return;
     } catch (e) {
       if (e instanceof DOMException && e.name === 'AbortError') return;
     }
   }
-  if (await copy(url)) notify(`Link copied: ${nameOf(place.view)}, ${formatLate(place.t, true)}.`);
+  if (await copy(url)) notify(`Link copied: ${nameOf(place.view)}, ${place.today ? 'in the wreck today' : formatLate(place.t, true)}.`);
   else {
     showInAddress(query);
     notify('This browser doesn’t allow copying here. The link is in the address bar.');

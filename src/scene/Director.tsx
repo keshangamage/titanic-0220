@@ -40,11 +40,13 @@ export function Director() {
     if (!prefs.reducedMotion) live.wall += dt;
 
     const c = useClock.getState();
-    if (c.playing) c.tick(dt);
+    // The night waits while one looks at the wreck.
+    const waits = useView.getState().today;
+    if (c.playing && !waits) c.tick(dt);
     const { elapsed, playing, speed } = useClock.getState();
     if (live.state.t !== elapsed) live.state = getSceneState(elapsed);
     const s = live.state;
-    live.apparentSpeed = playing ? s.speed * speed : 0;
+    live.apparentSpeed = playing && !waits ? s.speed * speed : 0;
 
     const open = useView.getState().cutaway ? 1 : 0;
     live.cut = prefs.reducedMotion ? open : clamp01(live.cut + Math.sign(open - live.cut) * (dt / 1.7));

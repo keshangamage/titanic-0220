@@ -9,6 +9,7 @@ import { showOnMap, toggleMap } from './RescueMap';
 import { shareMoment } from './share';
 import { toggleFullscreen } from './TopBar';
 import { chooseCamera, toggleCutaway } from './ViewPicker';
+import { switchEra, toggleOutline } from './Wreck';
 
 /** True where a key already means something to the focused control. */
 function ownsKey(el: Element | null, key: string): boolean {
@@ -32,12 +33,18 @@ export function useShortcuts() {
         else if (v.notice) v.clearNotice();
         else if (v.over === 'map') toggleMap();
         else if (v.cutaway) toggleCutaway();
+        else if (v.today) switchEra(false);
         return;
       }
       if (ownsKey(document.activeElement, e.key)) return;
       const prefs = usePrefs.getState();
       const run = () => {
-        switch (e.key.toLowerCase()) {
+        const key = e.key.toLowerCase();
+        // The night's clock waits while one is at the wreck.
+        if (useView.getState().today && (key === ' ' || key === 'arrowleft' || key === 'arrowright')) return true;
+        switch (key) {
+          case 'n': if (!e.repeat) switchEra(); return true;
+          case 'o': if (!e.repeat) toggleOutline(); return true;
           case ' ': togglePlay(); return true;
           case 'arrowleft': stepBy(e.shiftKey ? -1 : -10); return true;
           case 'arrowright': stepBy(e.shiftKey ? 1 : 10); return true;

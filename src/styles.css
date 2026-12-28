@@ -80,6 +80,7 @@ a:hover { text-decoration-color: currentColor; }
   transition: background 0.15s, color 0.15s;
 }
 .ib--small { min-width: 32px; height: 32px; }
+@media (pointer: coarse) { .ib--small { min-width: var(--tap); height: var(--tap); } }
 .tb { padding: 0 11px; font-size: 13px; font-weight: 500; white-space: nowrap; }
 .tb--line { border: 1px solid rgb(201 169 111 / 0.6); }
 .ib[aria-pressed='true'], .tb[aria-pressed='true'], .ib[aria-expanded='true'], .tb[aria-expanded='true'] { color: var(--brass); }
@@ -332,8 +333,9 @@ input[role='switch']:checked::after { translate: 18px; }
 .app[data-room] .top { background: linear-gradient(to bottom, rgb(7 17 28 / 0.86), rgb(7 17 28 / 0.5) 55%, transparent); padding-bottom: 26px; margin-bottom: -26px; }
 .app[data-room] .dock { background: linear-gradient(to top, rgb(7 17 28 / 0.95) 0, rgb(7 17 28 / 0.8) 58%, rgb(7 17 28 / 0.5) 82%, transparent); }
 .app[data-room] .room { background: rgb(7 17 28 / 0.8); }
+.roombar { width: min(780px, 100%); display: flex; }
 .room {
-  display: flex; align-items: center; max-width: min(720px, 100%); min-height: 40px;
+  display: flex; align-items: center; max-width: 100%; min-height: 40px;
   border-radius: 4px; background: rgb(7 17 28 / 0.66); pointer-events: auto; animation: rise 0.35s ease;
 }
 .room__list { display: inline-flex; align-items: center; gap: 8px; height: var(--tap); padding: 0 14px 0 11px; font-size: 13px; font-weight: 600; white-space: nowrap; color: var(--ivory); }
@@ -370,6 +372,52 @@ input[role='switch']:checked::after { translate: 18px; }
 }
 .sheet--thing, .sheet--account { background: rgb(9 21 33 / 0.97); }
 .steps .tb { justify-content: flex-start; white-space: normal; height: auto; min-height: var(--tap); padding: 8px 14px; line-height: 1.3; }
+
+/* ------------------------------------------------------- the wreck today */
+.era { flex: none; display: flex; margin: 4px 0 4px 4px; border-radius: 3px; box-shadow: inset 0 0 0 1px rgb(241 234 219 / 0.3); }
+.era button { height: calc(var(--tap) - 8px); min-width: 58px; padding: 0 12px; border-radius: 3px; font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--mute); transition: background 0.2s, color 0.2s; }
+.era button[aria-pressed='true'] { background: var(--ivory); color: var(--night); }
+@media (pointer: coarse), (max-width: 760px) { .era { margin: 0; } .era button { height: var(--tap); } }
+@media (hover: hover) { .era button[aria-pressed='false']:hover { color: var(--ivory); } }
+.room__how { color: var(--mute); }
+/* The same gold as the lines in the picture. */
+.stood { margin-top: 10px; display: flex; align-items: center; gap: 9px; color: #E9C98C; }
+.stood::before { content: ''; flex: none; width: 20px; border-top: 1px solid currentColor; box-shadow: 0 0 6px currentColor; }
+/* What became of a thing, as a ring: full, the lower half, the upper half, empty, or only dots. */
+.fate { flex: none; display: inline-flex; align-items: center; gap: 7px; font: 500 12.5px/1 var(--sans); color: rgb(241 234 219 / 0.86); white-space: nowrap; }
+.fate::before { content: ''; width: 10px; height: 10px; }
+.fate::before, .markr[data-fate] i::before { border-radius: 50%; border: 1.5px solid var(--ivory); background: none; }
+.fate--there::before, .markr[data-fate='there'] i::before { background: var(--ivory); }
+.fate--fallen::before, .markr[data-fate='fallen'] i::before { background: linear-gradient(0deg, var(--ivory) 50%, transparent 50%); }
+.fate--raised::before, .markr[data-fate='raised'] i::before { background: linear-gradient(180deg, var(--ivory) 50%, transparent 50%); }
+.fate--unknown::before, .markr[data-fate='unknown'] i::before { border-style: dotted; border-width: 2px; }
+.markr[data-fate] i::before { width: 13px; height: 13px; }
+.markr[data-fate][data-at] i::before { background: var(--brass); border-color: var(--brass); }
+.markr small { margin-left: 6px; font-size: 12px; font-weight: 400; color: rgb(241 234 219 / 0.72); }
+.things--fate button { justify-content: space-between; gap: 14px; }
+.across { margin-top: 16px; }
+.across svg { width: 18px; height: 18px; color: var(--brass); }
+.sheet h4 .ev { margin-left: 10px; font-weight: 500; }
+.visits section { padding-top: 2px; }
+.visits section[data-chosen] h3 { color: var(--brass); }
+
+.clock__time--word { align-items: baseline; }
+.transport--wreck { gap: 8px; margin: 0; }
+.years { height: 72px; padding-top: 6px; }
+.years__line { position: relative; height: 66px; cursor: pointer; touch-action: manipulation; }
+.years__known, .years__unknown { position: absolute; top: 26px; height: 2px; }
+.years__known { left: 0; background: rgb(241 234 219 / 0.6); }
+.years__unknown { right: 0; background: radial-gradient(circle, rgb(241 234 219 / 0.6) 1px, transparent 1.4px) 0 0 / 9px 2px repeat-x; }
+.years__at { position: absolute; top: 5px; width: 44px; height: 58px; margin-left: -22px; pointer-events: none; }
+.years__at i { position: absolute; left: 50%; top: 15px; width: 13px; height: 13px; margin-left: -6.5px; border-radius: 50%; background: var(--night); border: 2px solid var(--ivory); transition: background 0.2s, border-color 0.2s; }
+.years__at span, .years__now { position: absolute; bottom: 9px; left: 50%; translate: -50%; font-size: 12px; line-height: 1; font-variant-numeric: tabular-nums; color: rgb(241 234 219 / 0.8); }
+.years__at[data-gap='none'] span { display: none; }
+.years__at[aria-pressed='true'] i { background: var(--brass); border-color: var(--brass); }
+.years__at[aria-pressed='true'] span { color: var(--brass); }
+.years__now { left: auto; right: 0; translate: none; bottom: 12px; color: var(--ivory); }
+.years__none { position: absolute; top: 6px; height: 14px; container-type: inline-size; pointer-events: none; }
+.years__none span { display: none; text-align: center; font-size: 12px; line-height: 1; color: var(--mute); }
+@container (min-width: 130px) { .years__none span { display: block; } }
 
 /* ------------------------------------------------------------- accounts */
 /* What someone said, set as a quotation and kept apart from everything we say ourselves. */
@@ -569,6 +617,15 @@ input[role='switch']:checked::after { translate: 18px; }
   .shipname i { display: none; }
   .shipname[aria-pressed='true'] i { display: inline; }
   .app { --bar: 122px; }
+  .room { flex: 1; flex-wrap: wrap; }
+  .room p { flex: 1 0 100%; border-left: 0; border-top: 1px solid var(--faint); }
+  .views--wreck { flex-wrap: wrap; gap: 6px; }
+  .views--wreck .views__fit { flex: 1 0 100%; justify-content: space-between; }
+  .views--wreck .view { padding: 0 6px; }
+  .years__at[data-gap='small'] span { display: none; }
+  /* The title above says it already. */
+  .years[data-late] .years__now { display: none; }
+  .transport--wreck { margin: 0; gap: 4px; }
   .photo__bar { left: 8px; right: 8px; translate: 0; top: max(8px, env(safe-area-inset-top)); flex-wrap: wrap; justify-content: space-between; gap: 4px 0; padding: 4px; }
   .photo__shapes { order: 1; flex: 1 0 100%; justify-content: space-between; padding: 0; border: 0; border-top: 1px solid var(--faint); }
   .photo__shapes .view { flex: 1; justify-content: center; padding: 0 4px; }

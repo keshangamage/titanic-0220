@@ -84,7 +84,7 @@ function Finder() {
 function Caption() {
   const ref = useRef<HTMLCanvasElement>(null);
   const minute = useClock((s) => Math.floor(s.elapsed / 60));
-  const place = useView((s) => `${s.camera} ${s.cutaway}`);
+  const place = useView((s) => `${s.camera} ${s.cutaway} ${s.today}`);
   useEffect(() => {
     const c = ref.current!;
     const draw = () => {

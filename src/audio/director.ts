@@ -1,6 +1,6 @@
 import { CaptionWriter } from './captions';
 import { type CueHit, CueTracker, plausibleStep } from './cues';
-import { airCut, type Held, layerLevels, LAYERS, type Levels, partingNow, resolveView, VIEWS, type ViewId } from './mix';
+import { airCut, atWreck, type Held, layerLevels, LAYERS, type Levels, partingNow, resolveView, VIEWS, type ViewId } from './mix';
 import { COLLISION_T, DURATION } from '../simulation/constants';
 import { clamp, clamp01 } from '../simulation/keyframes';
 import type { AudioFrame, Caption } from './types';
@@ -77,6 +77,7 @@ export class Director {
     const p = this.plan;
     const s = f.state;
     const view = resolveView(f);
+    const down = atWreck(f);
 
     // A new epoch is the usual sign of a jump. Time running backwards, or
     // further than playing could carry it, is treated the same way.
@@ -104,7 +105,7 @@ export class Director {
       if (f.playing) this.ended = false;
       // Reaching the final frame stops the clock, but it is an ending, not a pause.
       else if (this.wasPlaying && s.t >= DURATION) this.ended = true;
-      if (this.ended) p.change = 'settle';
+      if (this.ended && !down && view === p.view) p.change = 'settle';
       else if (f.playing !== this.wasPlaying) p.change = f.playing ? 'arrive' : 'pause';
       else if (view !== p.view) p.change = 'arrive';
       else p.change = this.settling > 0 ? 'settle' : 'glide';
@@ -113,7 +114,7 @@ export class Director {
     const v = VIEWS[view];
     p.view = view;
     layerLevels(f, this.held, p.levels);
-    p.gate = (f.playing || this.ended) && this.dip === 0 ? 1 : 0;
+    p.gate = (f.playing || this.ended) && !down && this.dip === 0 ? 1 : 0;
     p.seaCut = v.seaCut;
     p.shipCut = airCut(v.shipCut, f.distance, v.half);
     p.steamCut = airCut(v.steamCut, f.distance, v.half);
@@ -121,8 +122,8 @@ export class Director {
     p.pan = Number.isFinite(f.pan) ? clamp(f.pan, -1, 1) * 0.7 : 0;
     p.engineRate = clamp01(Math.abs(s.engines));
     p.supply = clamp01(s.lights.main);
-    p.cues = jumped ? NO_CUES : this.cues.update(f, step, p.levels.steam);
-    p.caption = this.captions.update(f, view, p.levels, p.cues, this.ended, step);
+    p.cues = jumped || down ? NO_CUES : this.cues.update(f, step, p.levels.steam);
+    p.caption = down ? null : this.captions.update(f, view, p.levels, p.cues, this.ended, step);
 
     this.epoch = f.seekEpoch;
     this.prevT = s.t;

@@ -12,7 +12,8 @@ import { currentState, useElapsed } from './useNow';
 export function chooseCamera(id: CameraId) {
   const v = useView.getState();
   const a = availability(id, currentState());
-  if (a.ok) {
+  // The wreck of a room is there whatever the hour of that night.
+  if (a.ok || (v.today && isRoom(id))) {
     // Asking again for a room that would not load tries again.
     if (isRoom(id) && useRooms.getState().status[id] === 'failed') setRoomStatus(id, 'idle');
     v.setCamera(id);

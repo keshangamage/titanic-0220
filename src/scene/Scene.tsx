@@ -21,6 +21,7 @@ import { Ship } from './Ship';
 import { Shutter } from './Shutter';
 import { Sky } from './Sky';
 import { Sound } from './Sound';
+import { Wrecks } from './Wrecks';
 import { live } from './live';
 import { U } from './uniforms';
 
@@ -94,6 +95,7 @@ export function Scene() {
       <NightLight />
       <Outside />
       <Rooms />
+      <Wrecks />
       <Effects />
       <Shutter />
       <QualityManager />

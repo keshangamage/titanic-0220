@@ -21,6 +21,8 @@ export interface AudioFrame {
   pan: number;
   /** The visitor, on foot, put a foot down in this frame: on the deck, or in water. */
   step?: 'dry' | 'wet' | null;
+  /** How far the visitor is on the way from 1912 (0) to the wreck (1). Past the middle nothing of the night is heard. */
+  passage?: number;
 }
 
 export interface Caption {

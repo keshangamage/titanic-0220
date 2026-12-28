@@ -31,7 +31,7 @@ export const MACHINERY: readonly LayerId[] = ['engine', 'hum', 'steam'];
 /** Allowed once the ship has gone: water, and a little wind. */
 export const AFTERMATH: readonly LayerId[] = ['wash', 'lap', 'wind', 'pressure', 'churn'];
 
-export type ViewId = 'exterior' | 'bridge' | 'crowsnest' | 'lifeboat' | 'underwater' | 'cutaway' | 'wireless' | 'staircase';
+export type ViewId = 'exterior' | 'bridge' | 'crowsnest' | 'lifeboat' | 'underwater' | 'cutaway' | 'wireless' | 'staircase' | 'wreck';
 
 interface ViewMix {
   /** Multiplier for each layer. */
@@ -123,10 +123,23 @@ export const VIEWS: Record<ViewId, ViewMix> = {
     seaCut: 420, shipCut: 1200, steamCut: 480, verb: 0.42, half: Infinity,
     bell: 0, telegraph: 0, rocket: 0.3, spark: 0, groan: 1, creak: 0.8, oar: 0,
   },
+  // 3,800 metres down, more than a century later: nothing but the weight of the water. Ours, not a recording.
+  wreck: {
+    layers: {
+      wash: 0.22, lap: 0, wind: 0, pressure: 0.8, bow: 0, churn: 0, engine: 0, hum: 0,
+      steam: 0, scrape: 0, flood: 0, rumble: 0, tear: 0,
+    },
+    seaCut: 170, shipCut: 420, steamCut: 300, verb: 0, half: Infinity,
+    bell: 0, telegraph: 0, rocket: 0, spark: 0, groan: 0, creak: 0, oar: 0,
+  },
 };
+
+/** Whether the visitor is down at the wreck, where the night of 1912 can't be heard. */
+export const atWreck = (f: AudioFrame): boolean => (f.passage ?? 0) > 0.5;
 
 /** The cutaway is a drawing of the hull, so it wins over wherever its camera happens to sit. */
 export function resolveView(f: AudioFrame): ViewId {
+  if (atWreck(f)) return 'wreck';
   if (f.cutaway) return 'cutaway';
   if (f.underwater || f.camera === 'underwater') return 'underwater';
   if (f.camera === 'bridge' || f.camera === 'crowsnest' || f.camera === 'lifeboat' || f.camera === 'wireless' || f.camera === 'staircase') return f.camera;
@@ -187,6 +200,17 @@ export const FINAL_SEA = 0.7;
 
 /** Writes the level of every layer, 0–~1.6, into `out`. Allocates nothing. */
 export function layerLevels(f: AudioFrame, held: Held, out: Levels): Levels {
+  const s = clamp01(f.passage ?? 0);
+  // Down there the clock of 1912 stands still, whether or not it was running.
+  if (atWreck(f)) for (const id of LAYERS) out[id] = VIEWS.wreck.layers[id];
+  else nightLevels(f, held, out);
+  // Halfway there is silence.
+  const there = Math.abs(2 * s - 1);
+  if (there < 1) for (const id of LAYERS) out[id] *= there;
+  return out;
+}
+
+function nightLevels(f: AudioFrame, held: Held, out: Levels): Levels {
   const s = f.state;
   const v = VIEWS[resolveView(f)];
   const near = attenuation(f.distance, v.half);

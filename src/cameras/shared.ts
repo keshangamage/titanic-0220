@@ -11,6 +11,8 @@ export const cameraShared = {
   tap: null as ((x: number, y: number) => void) | null,
   /** The same while walking about a room. */
   roomTap: null as ((x: number, y: number) => void) | null,
+  /** And while drifting through the wreck of one. */
+  wreckTap: null as ((x: number, y: number) => void) | null,
   /** The markers on things in a room, moved by the scene. */
   markers: null as HTMLElement | null,
   /** The mark where a speaker stood, moved by the scene. */

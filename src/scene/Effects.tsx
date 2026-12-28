@@ -1,7 +1,7 @@
 import { EffectComposer, Bloom, ToneMapping, Vignette, SMAA } from '@react-three/postprocessing';
-import { BlendFunction, Effect, KernelSize, ToneMappingMode } from 'postprocessing';
+import { BlendFunction, Effect, type BloomEffect, KernelSize, ToneMappingMode } from 'postprocessing';
 import { useFrame } from '@react-three/fiber';
-import { useMemo } from 'react';
+import { useMemo, useRef } from 'react';
 import * as THREE from 'three';
 import { usePhoto } from '../photo/store';
 import { usePrefs, useView } from '../state/store';
@@ -43,14 +43,17 @@ export function Effects() {
   const covered = useView((s) => s.over === 'map');
   const exposure = useMemo(() => new ExposureEffect(), []);
   const grain = useMemo(() => new GrainEffect(), []);
+  const glow = useRef<BloomEffect>(null);
   useFrame(() => {
+    // The glow is made from the picture before it is dimmed, so it is dimmed as well.
+    if (glow.current) glow.current.intensity = (quality === 'low' ? 0.7 : 0.85) * U.uFade.value;
     exposure.uniforms.get('uE')!.value = U.uExposure.value * U.uFade.value * (1 + U.uAssist.value * (live.enclosed ? 0.15 : 1.1));
     grain.uniforms.get('uT')!.value = usePrefs.getState().reducedMotion ? 0 : (U.uWall.value * 24) % 97 | 0;
   });
   const bloom = (
     <Bloom
+      ref={glow}
       mipmapBlur
-      intensity={quality === 'low' ? 0.7 : 0.85}
       luminanceThreshold={0.55}
       luminanceSmoothing={0.5}
       radius={0.72}

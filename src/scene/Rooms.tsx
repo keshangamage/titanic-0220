@@ -10,9 +10,11 @@ import { loadRoom, type RoomAsset } from '../rooms/loader';
 import { createWaterMaterial, indexSolid } from '../rooms/materials';
 import { courseAt, hands, helmAt, orderAt, shipSeconds } from '../rooms/orders';
 import { setRoomStatus, useRooms } from '../rooms/store';
-import type { RoomId } from '../rooms/types';
+import type { Exit, RoomId, Thing } from '../rooms/types';
 import { walker, walkTo } from '../rooms/walker';
+import { passage, poseAt } from '../wreck/passage';
 import { live } from './live';
+import { markers } from './markers';
 import { applyPose } from './Ship';
 import { U } from './uniforms';
 
@@ -45,6 +47,8 @@ interface Live {
   /** Shows where a tap has sent the visitor. */
   ring: THREE.Mesh;
   halo: THREE.Points;
+  /** What has a marker. */
+  named: (Thing | Exit)[];
 }
 
 const DEG = Math.PI / 180;
@@ -52,7 +56,6 @@ const Z = new THREE.Vector3(0, 0, 1);
 const q = new THREE.Quaternion();
 const hue = new THREE.Color();
 const ray = new THREE.Raycaster();
-const eye = new THREE.Vector3();
 const v = new THREE.Vector3();
 const dir = new THREE.Vector3();
 
@@ -173,12 +176,12 @@ export function Rooms() {
     scale.value = (size.height * gl.getPixelRatio()) / (2 * Math.tan((cam.fov * DEG) / 2));
     U.uHideN.value = 0;
     for (const r of Object.values(rooms)) {
-      const on = r.asset.id === shown;
+      const on = r.asset.id === shown && !live.today;
       r.root.visible = on;
       r.water.visible = false;
       if (!on) continue;
       const s = live.state;
-      applyPose(r.root, s.bow);
+      applyPose(r.root, poseAt(passage.s, s.bow));
       r.root.updateMatrixWorld(true);
       const u = r.asset.uniforms;
       u.uRoomInv.value.copy(r.root.matrixWorld).invert();
@@ -206,7 +209,12 @@ export function Rooms() {
         U.uHideMin.value[i].set(Math.min(...b[0]), Math.min(...b[1]), Math.min(...b[2]));
         U.uHideMax.value[i].set(Math.max(...b[0]), Math.max(...b[1]), Math.max(...b[2]));
       });
-      markers(r.asset, r.root, cam, size.width, size.height);
+      markers(r.asset.id, r.named, r.root, cam, size.width, size.height, (from, at, near) => {
+        ray.set(from, dir.copy(at).sub(from).normalize());
+        ray.far = Math.max(0.1, from.distanceTo(at) - near - 0.12);
+        ray.firstHitOnly = true;
+        return ray.intersectObjects(r.asset.solid, false).length > 0;
+      });
     }
   }, -2);
 
@@ -260,7 +268,7 @@ function build(asset: RoomAsset, scale: { value: number }): Live {
   );
   ring.visible = false;
   root.add(ring);
-  return { ring, asset, root, parts: findParts(asset), key: asset.model.getObjectByName('key_arm') ?? null, spark: asset.model.getObjectByName('spark') ?? null, water, halo };
+  return { named: [...asset.data.things, ...(asset.data.exits ?? [])], ring, asset, root, parts: findParts(asset), key: asset.model.getObjectByName('key_arm') ?? null, spark: asset.model.getObjectByName('spark') ?? null, water, halo };
 }
 
 /** Stores the room's reflections, compiles its shaders and builds its search trees, all before it is shown. */
@@ -326,82 +334,3 @@ const middle = (asset: RoomAsset): [number, number, number] => {
   const p = asset.walk.nearest([c(b[0]), start.y, c(b[2])]) ?? [start.x, start.y, start.z];
   return [p[0], p[1] + h, p[2]];
 };
-
-let turn = 0;
-const hidden = new Map<string, boolean>();
-/** The part of the picture between the bars at top and bottom, pixels. Measured now and then: it only changes with the window. */
-const clear = { top: 0, bottom: Infinity, wait: 0 };
-function measureBars() {
-  if (clear.wait-- > 0) return;
-  clear.wait = 30;
-  clear.top = document.querySelector('.top')?.getBoundingClientRect().bottom ?? 0;
-  clear.bottom = document.querySelector('.dock__row')?.getBoundingClientRect().top ?? Infinity;
-}
-
-/** Width of each marker's name, pixels. */
-const widths = new WeakMap<Element, number>();
-interface Named {
-  el: HTMLElement;
-  x: number;
-  y: number;
-  far: number;
-}
-const named: Named[] = [];
-const taken: [x0: number, x1: number, y: number][] = [];
-
-/** Writes the names of what is near beside its ring: on the side with room, and nearest first where two would overlap. */
-function names(w: number) {
-  taken.length = 0;
-  named.sort((a, b) => a.far - b.far);
-  for (const { el, x, y } of named) {
-    let wide = widths.get(el);
-    if (!wide || clear.wait === 30) widths.set(el, (wide = (el.lastElementChild as HTMLElement).offsetWidth));
-    const fits = (left: boolean) => {
-      const x0 = left ? x - 14 - wide : x + 14;
-      const ok = x0 > 4 && x0 + wide < w - 4 && !taken.some((b) => x0 < b[1] + 4 && x0 + wide > b[0] - 4 && Math.abs(y - b[2]) < 30);
-      if (ok) taken.push([x0, x0 + wide, y]);
-      return ok;
-    };
-    const was = el.hasAttribute('data-left');
-    const side = fits(was) ? was : fits(!was) ? !was : null;
-    el.toggleAttribute('data-near', side !== null);
-    // With no room on either side the name waits for the pointer, on the side that shows more of it.
-    el.toggleAttribute('data-left', side ?? x > w / 2);
-  }
-}
-
-/** Moves the markers in the page to where their things are in the picture, and hides those behind walls. */
-function markers(asset: RoomAsset, root: THREE.Object3D, cam: THREE.PerspectiveCamera, w: number, h: number) {
-  const box = cameraShared.markers;
-  if (!box) return;
-  const list = [...box.children] as HTMLElement[];
-  measureBars();
-  named.length = 0;
-  eye.copy(cam.position);
-  turn = (turn + 1) % Math.max(1, list.length);
-  list.forEach((el, i) => {
-    const id = el.dataset.id!;
-    const thing = asset.data.things.find((x) => x.id === id) ?? asset.data.exits?.find((x) => x.id === id);
-    if (!thing) return;
-    v.set(thing.at[0], thing.at[1], thing.at[2]).applyMatrix4(root.matrixWorld);
-    const far = v.distanceTo(eye);
-    if (i === turn) {
-      dir.copy(v).sub(eye).normalize();
-      ray.set(eye, dir);
-      ray.far = Math.max(0.1, far - thing.r - 0.12);
-      ray.firstHitOnly = true;
-      hidden.set(asset.id + id, ray.intersectObjects(asset.solid, false).length > 0);
-    }
-    v.project(cam);
-    const x = ((v.x + 1) / 2) * w;
-    const y = ((1 - v.y) / 2) * h;
-    const seen = v.z < 1 && x > 4 && x < w - 4 && y > clear.top && y < clear.bottom - 8 && far < 16 && !hidden.get(asset.id + id);
-    el.style.visibility = seen ? 'visible' : 'hidden';
-    if (!seen) return;
-    // The picture may be slid aside for a panel; project() already knows.
-    el.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)`;
-    if (far < 3.4) named.push({ el, x, y, far });
-    else el.removeAttribute('data-near');
-  });
-  names(w);
-}

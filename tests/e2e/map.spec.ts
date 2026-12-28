@@ -18,8 +18,8 @@ test('the map opens at the time on the clock, and the ships move with it', async
   const from = await at(page, 'Carpathia');
   await page.evaluate(() => window.titanic.seekTo(8400));
   await expect.poll(async () => miles(page, 'Carpathia')).toBeLessThan(32);
-  const to = await at(page, 'Carpathia');
-  expect(Math.hypot(to.x - from.x, to.y - from.y)).toBeGreaterThan(30);
+  // The name moves with the next picture, a moment after its words.
+  await expect.poll(async () => { const to = await at(page, 'Carpathia'); return Math.hypot(to.x - from.x, to.y - from.y); }).toBeGreaterThan(30);
   await page.evaluate(() => window.titanic.seekTo(3900));
   await expect.poll(async () => miles(page, 'Carpathia')).toBe(47);
   // Closing it leaves the ship as she was.

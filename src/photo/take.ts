@@ -1,5 +1,6 @@
 import { viewName } from '../cameras/views';
 import { isRoom } from '../rooms/info';
+import { DEPTH } from '../wreck/words';
 import { formatClock, formatDate, shipTime } from '../simulation/clock';
 import { useBoot } from '../state/boot';
 import { useClock, usePrefs, useView, type ResolvedQuality } from '../state/store';
@@ -19,7 +20,8 @@ export function finest(w: number, h: number, screen: number, quality: ResolvedQu
 
 export function captionNow(): CaptionInfo {
   const t = useClock.getState().elapsed;
-  const { camera, cutaway } = useView.getState();
+  const { camera, cutaway, today } = useView.getState();
+  if (today) return { time: 'Today', half: '', where: `${viewName(camera)}, in the wreck · ${DEPTH.toLocaleString('en-US')} m down`, title: 'Titanic’s Final Hours', kind: 'Drawn from reports of dives' };
   const { hour12, minute, meridiem } = shipTime(t);
   const place = cutaway ? 'Inside the hull' : isRoom(camera) ? viewName(camera) : null;
   return {
@@ -65,7 +67,7 @@ function finerFrame(): Promise<HTMLCanvasElement> {
   });
 }
 
-const nameNow = () => `titanic-${formatClock(useClock.getState().elapsed, true).toLowerCase().replace(/[^0-9apm]+/g, '-')}.jpg`;
+const nameNow = () => useView.getState().today ? `titanic-wreck-${useView.getState().camera}.jpg` : `titanic-${formatClock(useClock.getState().elapsed, true).toLowerCase().replace(/[^0-9apm]+/g, '-')}.jpg`;
 
 function download(file: File) {
   const a = document.createElement('a');

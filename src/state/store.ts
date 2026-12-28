@@ -71,7 +71,11 @@ export type Sheet =
   | { kind: 'ships' }
   | { kind: 'accounts' }
   | { kind: 'account'; id: string }
+  | { kind: 'visits'; year?: number }
   | null;
+
+/** The views where one stands in a room, and that can be seen in the wreck as well. */
+const isWalk = (id: CameraId) => id === 'bridge' || id === 'wireless' || id === 'staircase';
 
 /** What lies over the ordinary view: the empty frame of photo mode, or the rescue map. */
 export type Over = 'photo' | 'map' | null;
@@ -86,12 +90,21 @@ interface ViewStore {
   /** The view to return to when the cutaway closes. */
   cameraBeforeCutaway: CameraId;
   cutaway: boolean;
+  /** The rooms as they lie in the wreck. The night's clock waits meanwhile. */
+  today: boolean;
+  /** The room of 1912 drawn in lines over the wreck. */
+  outline: boolean;
   over: Over;
   sheet: Sheet;
   notice: { id: number; text: string } | null;
   hoverCompartment: string | null;
   setCamera(id: CameraId): void;
   setCutaway(open: boolean): void;
+  /** Between 1912 and today. Only means something in a room. */
+  setToday(today: boolean): void;
+  setOutline(on: boolean): void;
+  /** To a room of the wreck from anywhere, whether or not it was still dry at that hour of 1912. */
+  visitWreck(room: CameraId): void;
   setOver(over: Over): void;
   openSheet(sheet: Sheet): void;
   notify(text: string): void;
@@ -106,19 +119,21 @@ export const useView = create<ViewStore>()(
     camera: 'orbit',
     cameraBeforeCutaway: 'orbit',
     cutaway: false,
+    today: false,
+    outline: false,
     over: null,
     sheet: null,
     notice: null,
     hoverCompartment: null,
     // Choosing a view leaves the map, but a photograph can be taken from any of them.
     setCamera: (camera) =>
-      set((s) => ({ camera, cutaway: false, hoverCompartment: null, over: s.over === 'map' ? null : s.over, sheet: ofTheMap(s.sheet) ? null : s.sheet })),
+      set((s) => ({ camera, cutaway: false, today: s.today && isWalk(camera), hoverCompartment: null, over: s.over === 'map' ? null : s.over, sheet: ofTheMap(s.sheet) ? null : s.sheet })),
     setCutaway: (open) =>
       set((s) =>
         open === s.cutaway && !(open && s.over === 'map')
           ? s
           : open
-            ? { cutaway: true, cameraBeforeCutaway: s.cutaway ? s.cameraBeforeCutaway : s.camera, over: s.over === 'map' ? null : s.over, sheet: ofTheMap(s.sheet) ? null : s.sheet }
+            ? { cutaway: true, today: false, cameraBeforeCutaway: s.cutaway ? s.cameraBeforeCutaway : s.camera, over: s.over === 'map' ? null : s.over, sheet: ofTheMap(s.sheet) ? null : s.sheet }
             : {
                 cutaway: false,
                 camera: s.cameraBeforeCutaway,
@@ -130,8 +145,11 @@ export const useView = create<ViewStore>()(
       set((s) => {
         if (over === s.over) return s;
         const sheet = over === 'photo' || ofTheMap(s.sheet) || (over === 'map' && s.sheet && !ANYWHERE.includes(s.sheet.kind)) ? null : s.sheet;
-        return { over, sheet, hoverCompartment: null, notice: over === 'photo' ? null : s.notice };
+        return { over, sheet, today: s.today && over !== 'map', hoverCompartment: null, notice: over === 'photo' ? null : s.notice };
       }),
+    setToday: (today) => set((s) => (today === s.today || (today && (s.cutaway || !isWalk(s.camera))) ? s : { today, over: s.over === 'map' ? null : s.over })),
+    setOutline: (outline) => set({ outline }),
+    visitWreck: (camera) => set((s) => (isWalk(camera) ? { camera, cutaway: false, today: true, over: null, sheet: null, hoverCompartment: null, notice: null } : s)),
     // Nothing opens over a picture that is being framed.
     openSheet: (sheet) => set((s) => (s.over === 'photo' && sheet ? s : { sheet })),
     notify: (text) => set({ notice: { id: ++noticeId, text } }),
@@ -139,6 +157,9 @@ export const useView = create<ViewStore>()(
     setHoverCompartment: (hoverCompartment) => set({ hoverCompartment }),
   })),
 );
+
+// Moving the clock is about that night, so it leads back to it.
+useClock.subscribe((s) => s.seekEpoch, () => useView.getState().setToday(false));
 
 /* ------------------------------------------------------------------ */
 /* Preferences, remembered on this device where storage is available.  */

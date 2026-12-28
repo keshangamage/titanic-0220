@@ -7,6 +7,7 @@
 #   tools/build-assets.sh interior   interior only
 #   tools/build-assets.sh room       the walkable rooms: model, light bake, compression
 #   tools/build-assets.sh room ID    one of them: bridge, wireless or staircase
+#   tools/build-assets.sh wreck [ID] the same rooms as they lie in the wreck (needs the room itself built first)
 set -euo pipefail
 cd "$(dirname "$0")/.."
 BLENDER="${BLENDER:-/Applications/Blender.app/Contents/MacOS/Blender}"
@@ -50,5 +51,13 @@ if [[ "$WHAT" == all || "$WHAT" == room ]]; then
     run "tools/blender/rooms/$id.py" | grep -E '^\[room\]|Error|error'
   done
   npx --no-install vitest run tests/unit/rooms.test.ts
+fi
+
+# The rooms in the wreck. Their outline is drawn after the rooms of 1912, so those come first.
+if [[ "$WHAT" == all || "$WHAT" == wreck ]]; then
+  for id in ${2:-bridge wireless staircase}; do
+    run tools/blender/rooms/wreck.py -- "$id" | grep -E '^\[wreck\]|Error|error'
+  done
+  npx --no-install vitest run tests/unit/wreck.test.ts
 fi
 ls -l public/assets public/assets/rooms

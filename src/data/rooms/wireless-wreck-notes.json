@@ -1,0 +1,344 @@
+{
+ "room": {
+  "id": "room",
+  "title": "The set, out in the open",
+  "body": "The operators’ room and their bedroom have gone. The machine that sent the distress calls has not. It still stands where it stood, against one length of wall, up to two feet deep in silt. The padded room round it held while she sank, and was eaten away later.",
+  "evidence": "illustrative",
+  "fate": "there",
+  "caveat": "The outline of each hole, the rust, the silt and the place of each fallen piece are our own drawing. So are the lamps, and the sound.",
+  "sources": [
+   {
+    "title": "Letters of Parks Stephenson on the wireless set, 2020",
+    "institution": "telegraphy.eu",
+    "url": "https://telegraphy.eu/pagina/artikels/UPDATE%20TITANIC%20Addendum%20WEB.pdf",
+    "supports": "What happened to the rooms, and the silt."
+   },
+   {
+    "title": "Quicklook analysis of the Silent Room, by Parks Stephenson",
+    "institution": "marconigraph.com, 2001",
+    "url": "http://marconigraph.com/titanic/cameron/ps01.html",
+    "supports": "The machine and its wall, 2001."
+   }
+  ]
+ },
+ "honest": "Our drawing, from reports of dives between 2001 and 2019. How it looks this year isn’t known.",
+ "things": [
+  {
+   "id": "walls",
+   "title": "The last wall",
+   "body": "A rare length of wall still holds the machines. The other walls of these three rooms have gone.",
+   "evidence": "documented",
+   "fate": "there",
+   "seen": "2001",
+   "sources": [
+    {
+     "title": "Quicklook analysis of the Silent Room, by Parks Stephenson",
+     "institution": "marconigraph.com, 2001",
+     "url": "http://marconigraph.com/titanic/cameron/ps01.html",
+     "supports": "The wall that survives."
+    },
+    {
+     "title": "Explore Titanic’s wireless rooms",
+     "institution": "The Boston Globe, 2020",
+     "url": "https://www.bostonglobe.com/2020/02/28/metro/photo-gallery-explore-titanics-wireless-rooms-where-desperate-messages-were-sent-ships-final-moments/",
+     "supports": "The walls that have gone."
+    },
+    {
+     "title": "Letters of Parks Stephenson on the wireless set, 2020",
+     "institution": "telegraphy.eu",
+     "url": "https://telegraphy.eu/pagina/artikels/UPDATE%20TITANIC%20Addendum%20WEB.pdf",
+     "supports": "Why the padded room lasted longer."
+    }
+   ]
+  },
+  {
+   "id": "switchboard",
+   "title": "The switchboard",
+   "body": "It still hangs on the wall, with its handles as they were last set. On three of its four meters the glass is said to be unbroken.",
+   "evidence": "documented",
+   "fate": "there",
+   "caveat": "The glass is reported at second hand. We can’t show the true settings, so the handles here are those of our 1912 room.",
+   "seen": "2001",
+   "of": [
+    "switchboard"
+   ],
+   "sources": [
+    {
+     "title": "Quicklook analysis of the Silent Room, by Parks Stephenson",
+     "institution": "marconigraph.com, 2001",
+     "url": "http://marconigraph.com/titanic/cameron/ps01.html",
+     "supports": "The board and its handles."
+    },
+    {
+     "title": "Letters of Parks Stephenson on the wireless set, 2020",
+     "institution": "telegraphy.eu",
+     "url": "https://telegraphy.eu/pagina/artikels/UPDATE%20TITANIC%20Addendum%20WEB.pdf",
+     "supports": "The settings."
+    },
+    {
+     "title": "Wavescan N546, August 2019",
+     "institution": "Radio Heritage Foundation",
+     "url": "https://www.radioheritage.com/otsw/Wavescan/wavescan190811.html",
+     "supports": "The glass of the meters."
+    }
+   ]
+  },
+  {
+   "id": "transmitter",
+   "title": "The motor and the spark",
+   "body": "The motor, the alternator and the disc that made the spark are in place, in a row at the foot of the wall.",
+   "evidence": "documented",
+   "fate": "there",
+   "seen": "2001",
+   "of": [
+    "transmitter"
+   ],
+   "sources": [
+    {
+     "title": "Quicklook analysis of the Silent Room, by Parks Stephenson",
+     "institution": "marconigraph.com, 2001",
+     "url": "http://marconigraph.com/titanic/cameron/ps01.html",
+     "supports": "The machines in place."
+    }
+   ]
+  },
+  {
+   "id": "condensers",
+   "title": "The condensers and the coil",
+   "body": "The condensers are still there, though their wooden boxes have rotted. A large copper coil has fallen from the wall and lies on top of the commutator beneath it.",
+   "evidence": "documented",
+   "fate": "fallen",
+   "seen": "2001",
+   "of": [
+    "condensers"
+   ],
+   "sources": [
+    {
+     "title": "Quicklook analysis of the Silent Room, by Parks Stephenson",
+     "institution": "marconigraph.com, 2001",
+     "url": "http://marconigraph.com/titanic/cameron/ps01.html",
+     "supports": "The coil on the commutator."
+    },
+    {
+     "title": "Letters of Parks Stephenson on the wireless set, 2020",
+     "institution": "telegraphy.eu",
+     "url": "https://telegraphy.eu/pagina/artikels/UPDATE%20TITANIC%20Addendum%20WEB.pdf",
+     "supports": "The decayed boxes."
+    }
+   ],
+   "stood": [
+    [
+     41.45,
+     29.6,
+     -2.75,
+     0.95
+    ]
+   ]
+  },
+  {
+   "id": "tuner",
+   "title": "Hanging by their wires",
+   "body": "The tuning lamp and the earth arrester hang in open water. The wall they were fixed to has gone, and only their wires hold them.",
+   "evidence": "documented",
+   "fate": "there",
+   "seen": "2001",
+   "sources": [
+    {
+     "title": "Quicklook analysis of the Silent Room, by Parks Stephenson",
+     "institution": "marconigraph.com, 2001",
+     "url": "http://marconigraph.com/titanic/cameron/ps01.html",
+     "supports": "The two instruments, and their wires."
+    }
+   ]
+  },
+  {
+   "id": "skylight",
+   "title": "The skylight and the roof",
+   "body": "The skylight over the operators is open, and wide enough for a robot. The roof has been falling in since 2005, and by 2019 large parts of the deckhouse had gone.",
+   "evidence": "documented",
+   "fate": "gone",
+   "seen": "2019",
+   "sources": [
+    {
+     "title": "Explore Titanic’s wireless rooms",
+     "institution": "The Boston Globe, 2020",
+     "url": "https://www.bostonglobe.com/2020/02/28/metro/photo-gallery-explore-titanics-wireless-rooms-where-desperate-messages-were-sent-ships-final-moments/",
+     "supports": "The skylight as a way in."
+    },
+    {
+     "title": "Letters of Parks Stephenson on the wireless set, 2020",
+     "institution": "telegraphy.eu",
+     "url": "https://telegraphy.eu/pagina/artikels/UPDATE%20TITANIC%20Addendum%20WEB.pdf",
+     "supports": "The skylight, and the state of the deckhouse."
+    },
+    {
+     "title": "Judge needs more time on Titanic’s radio",
+     "institution": "CNN, 2020",
+     "url": "https://www.cnn.com/2020/02/19/us/salvage-company-titanic-radio/index.html",
+     "supports": "The collapse of the roof."
+    }
+   ],
+   "stood": [
+    [
+     42.47,
+     31.5,
+     0.05,
+     1.5
+    ]
+   ]
+  },
+  {
+   "id": "board",
+   "title": "The operating room",
+   "body": "This is where Phillips and Bride sat. Water rushing through the deckhouse destroyed the room as she sank. Wires hang from what was the ceiling, and a switchboard lies face down on the silt.",
+   "evidence": "documented",
+   "fate": "gone",
+   "caveat": "The wires and the board are reported at second hand. We found nothing about the clocks, the detector or the message tubes.",
+   "of": [
+    "coil",
+    "detector",
+    "clocks",
+    "tubes",
+    "forms"
+   ],
+   "sources": [
+    {
+     "title": "Letters of Parks Stephenson on the wireless set, 2020",
+     "institution": "telegraphy.eu",
+     "url": "https://telegraphy.eu/pagina/artikels/UPDATE%20TITANIC%20Addendum%20WEB.pdf",
+     "supports": "How the room was destroyed."
+    },
+    {
+     "title": "Wavescan N546, August 2019",
+     "institution": "Radio Heritage Foundation",
+     "url": "https://www.radioheritage.com/otsw/Wavescan/wavescan190811.html",
+     "supports": "The wires and the board."
+    }
+   ]
+  },
+  {
+   "id": "raise",
+   "title": "The plan to bring it up",
+   "body": "In May 2020 an American judge allowed a salvage company to cut into the roof and raise the set. The dive was put off, and the plan was dropped. In January 2024 the government withdrew its case against it. The set is still down there.",
+   "evidence": "documented",
+   "fate": "there",
+   "seen": "2024",
+   "sources": [
+    {
+     "title": "Judge approves recovery of Titanic’s telegraph",
+     "institution": "CBS News, 2020",
+     "url": "https://www.cbsnews.com/news/titanic-telegraph-distress-calls-salvage-judge-ruling/",
+     "supports": "The ruling of 2020."
+    },
+    {
+     "title": "The US government ends its fight over the salvage",
+     "institution": "Popular Science, 2024",
+     "url": "https://www.popsci.com/science/titanic-wreckage-salvage/",
+     "supports": "The end of the case, 2024."
+    }
+   ]
+  },
+  {
+   "id": "key",
+   "title": "The key",
+   "body": "Nobody knows whether the Morse key is still here. If it is, it lies under the silt. Parks Stephenson, who has studied the pictures, says that they alone can’t settle it.",
+   "evidence": "documented",
+   "fate": "unknown",
+   "of": [
+    "key"
+   ],
+   "sources": [
+    {
+     "title": "Letters of Parks Stephenson on the wireless set, 2020",
+     "institution": "telegraphy.eu",
+     "url": "https://telegraphy.eu/pagina/artikels/UPDATE%20TITANIC%20Addendum%20WEB.pdf",
+     "supports": "His answer about the key."
+    }
+   ],
+   "stood": [
+    [
+     41.62,
+     29.36,
+     -0.1,
+     0.47
+    ]
+   ]
+  },
+  {
+   "id": "berths",
+   "title": "The operators’ berths",
+   "body": "We found no report of the berths. The bedroom was destroyed together with the operating room.",
+   "evidence": "documented",
+   "fate": "unknown",
+   "of": [
+    "berths"
+   ],
+   "sources": [
+    {
+     "title": "Letters of Parks Stephenson on the wireless set, 2020",
+     "institution": "telegraphy.eu",
+     "url": "https://telegraphy.eu/pagina/artikels/UPDATE%20TITANIC%20Addendum%20WEB.pdf",
+     "supports": "The rooms that were destroyed."
+    }
+   ],
+   "stood": [
+    [
+     42.0,
+     29.31,
+     2.7,
+     1.21
+    ]
+   ]
+  }
+ ],
+ "visits": [
+  {
+   "year": 2001,
+   "text": "James Cameron’s small robots go in and find the transmitter still in place. Parks Stephenson describes it piece by piece.",
+   "sources": [
+    {
+     "title": "Quicklook analysis of the Silent Room, by Parks Stephenson",
+     "institution": "marconigraph.com, 2001",
+     "url": "http://marconigraph.com/titanic/cameron/ps01.html",
+     "supports": "The first report."
+    }
+   ]
+  },
+  {
+   "year": 2005,
+   "text": "The robots return. The roof has begun to fall in.",
+   "sources": [
+    {
+     "title": "Judge needs more time on Titanic’s radio",
+     "institution": "CNN, 2020",
+     "url": "https://www.cnn.com/2020/02/19/us/salvage-company-titanic-radio/index.html",
+     "supports": "The state of the roof."
+    },
+    {
+     "title": "Letters of Parks Stephenson on the wireless set, 2020",
+     "institution": "telegraphy.eu",
+     "url": "https://telegraphy.eu/pagina/artikels/UPDATE%20TITANIC%20Addendum%20WEB.pdf",
+     "supports": "What was seen."
+    }
+   ]
+  },
+  {
+   "year": 2019,
+   "text": "Divers find that large parts of the deckhouse have gone. We found no later report from inside these rooms.",
+   "sources": [
+    {
+     "title": "Letters of Parks Stephenson on the wireless set, 2020",
+     "institution": "telegraphy.eu",
+     "url": "https://telegraphy.eu/pagina/artikels/UPDATE%20TITANIC%20Addendum%20WEB.pdf",
+     "supports": "The state of the deckhouse."
+    },
+    {
+     "title": "Judge needs more time on Titanic’s radio",
+     "institution": "CNN, 2020",
+     "url": "https://www.cnn.com/2020/02/19/us/salvage-company-titanic-radio/index.html",
+     "supports": "The state of the roof."
+    }
+   ]
+  }
+ ]
+}

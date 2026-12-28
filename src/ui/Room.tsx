@@ -13,11 +13,21 @@ import { usePrefs, useView } from '../state/store';
 import { DoorIcon, ListIcon } from './icons';
 import { currentState, useElapsed } from './useNow';
 import { chooseCamera } from './ViewPicker';
+import { glideTo } from '../wreck/diver';
+import { FATE_LABEL, useWreckNotes } from '../wreck/words';
+import { EraSwitch, useToday, WhatBecame, WreckLine, WreckRoom, WreckThing } from './Wreck';
 
 export const noteOf = (room: RoomId, id: string): Note | undefined => roomAsset(room)?.notes.find((n) => n.id === id);
 
 /** Walks up to a thing and opens what there is to read about it. */
 export function goToThing(id: string) {
+  if (walker.wreck) {
+    const x = walker.wreck.data.things.find((t) => t.id === id);
+    if (!x || !glideTo([x.stand.x, x.stand.y, x.stand.z], x.stand, usePrefs.getState().reducedMotion)) return;
+    useRooms.setState({ thing: id });
+    useView.getState().openSheet({ kind: 'thing', id });
+    return;
+  }
   const asset = walker.asset;
   const thing = asset?.data.things.find((x) => x.id === id);
   if (!asset || !thing) return;
@@ -44,24 +54,29 @@ export function RoomLabel() {
   const camera = useView((s) => s.camera);
   const cutaway = useView((s) => s.cutaway);
   const sheet = useView((s) => s.sheet);
+  const today = useView((s) => s.today);
   const { status, shown, walked } = useRooms();
   const t = useElapsed(5);
   const want = roomOf(camera, cutaway);
   if (!want) return null;
   if (shown !== want)
-    return status[want] === 'failed' ? null : <p className="tagline" role="status">Opening the {viewName(want).toLowerCase()}…</p>;
+    return status[want] === 'failed' ? null : <p className="tagline" role="status">{today ? 'Going down to' : 'Opening'} the {viewName(want).toLowerCase()}…</p>;
   const now = momentAt(want, t);
   return (
-    <div className="room">
+    // The bar keeps its width whatever is said in it, so the switch never moves from under a pointer.
+    <div className="roombar"><div className="room">
+      <EraSwitch room={shown} />
       <button className="room__list" aria-pressed={sheet?.kind === 'room'} onClick={() => useView.getState().openSheet(sheet?.kind === 'room' ? null : { kind: 'room' })}>
         <ListIcon /><span>What’s here</span>
       </button>
-      {!walked ? (
+      {today ? (
+        <WreckLine room={shown} walked={walked} touch={pointer() === 'touch'} />
+      ) : !walked ? (
         <p>{pointer() === 'touch' ? 'Drag to look around. Tap the floor to walk there.' : 'Drag to look around. Click the floor or use W A S D to walk.'}</p>
       ) : (
         now && <p key={now.t}>{now.text} <span className={`ev ev--${now.evidence}`} title={EVIDENCE_LABEL[now.evidence]}><span className="vh">{EVIDENCE_LABEL[now.evidence]}</span></span></p>
       )}
-    </div>
+    </div></div>
   );
 }
 
@@ -69,6 +84,8 @@ export function RoomLabel() {
 export function RoomMarkers() {
   const shown = useRooms((s) => s.shown);
   const at = useRooms((s) => s.thing);
+  const today = useRooms((s) => s.today);
+  const notes = useWreckNotes(today ? shown : null);
   const ref = useRef<HTMLDivElement>(null);
   const asset = shown ? roomAsset(shown) : undefined;
   useEffect(() => {
@@ -76,8 +93,18 @@ export function RoomMarkers() {
     return () => {
       cameraShared.markers = null;
     };
-  }, [asset]);
+  }, [asset, today]);
   if (!asset) return null;
+  if (today)
+    return (
+      <div className="marks marks--wreck" data-through ref={ref} role="group" aria-label="Things to look at in the wreck">
+        {notes?.things.map((x) => (
+          <button key={x.id} className="markr" data-id={x.id} data-fate={x.fate} data-at={at === x.id || undefined} style={{ visibility: 'hidden' }} onClick={() => goToThing(x.id)}>
+            <i /><span>{x.title} <small>{FATE_LABEL[x.fate]}</small></span>
+          </button>
+        ))}
+      </div>
+    );
   return (
     <div className="marks" data-through ref={ref} role="group" aria-label="Things to look at">
       {asset.data.things.map((x) => (
@@ -139,7 +166,9 @@ export function useWalkingKeys() {
 export function RoomPanel({ sources }: { sources(list: Note['sources']): React.ReactNode }) {
   const shown = useRooms((s) => s.shown);
   useElapsed(5);
+  const today = useToday();
   const asset = shown ? roomAsset(shown) : undefined;
+  if (today) return <WreckRoom room={today} sources={sources} />;
   if (!asset || !shown) return <p>Choose a place to walk about first.</p>;
   const room = noteOf(shown, 'room');
   const s = currentState();
@@ -176,6 +205,7 @@ export function ThingPanel({ id, sources }: { id: string; sources(list: Note['so
   const shown = useRooms((s) => s.shown);
   const asset = shown ? roomAsset(shown) : undefined;
   const note = shown ? noteOf(shown, id) : undefined;
+  if (useToday()) return <WreckThing id={id} sources={sources} />;
   if (!asset || !note) return <p>This belongs to a room you have left.</p>;
   const list = asset.data.things;
   const i = list.findIndex((x) => x.id === id);
@@ -187,6 +217,7 @@ export function ThingPanel({ id, sources }: { id: string; sources(list: Note['so
       <h3>{note.title}</h3>
       <p>{note.body}</p>
       {note.caveat && <p className="caveat">{note.caveat}</p>}
+      <WhatBecame room={asset.id} id={id} />
       <nav className="steps" aria-label="Other things here">
         <button className="tb tb--line" onClick={() => goToThing(back.id)}>Back</button>
         <button className="tb tb--line" onClick={() => goToThing(next.id)}>Next: {noteOf(asset.id, next.id)?.title}</button>
@@ -202,9 +233,12 @@ export function useRoomPanels() {
   useEffect(
     () =>
       useView.subscribe(
-        (s) => s.camera + s.cutaway,
-        () => {
-          const { sheet, camera, cutaway, openSheet } = useView.getState();
+        (s) => `${s.camera} ${s.cutaway} ${s.today}`,
+        (_, was) => {
+          const { sheet, camera, cutaway, today, openSheet } = useView.getState();
+          // The two times have different things in them, but both have a list.
+          const other = was.endsWith('true') !== today;
+          if ((sheet?.kind === 'thing' && other) || (sheet?.kind === 'visits' && !today)) return openSheet(null);
           if ((sheet?.kind === 'room' || sheet?.kind === 'thing') && (cutaway || camera !== useRooms.getState().shown || !isRoom(camera))) openSheet(null);
         },
       ),

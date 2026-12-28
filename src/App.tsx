@@ -20,6 +20,7 @@ import { TopBar } from './ui/TopBar';
 import { Transport } from './ui/Transport';
 import { useShortcuts } from './ui/useShortcuts';
 import { ViewPicker } from './ui/ViewPicker';
+import { useToday, WreckDock } from './ui/Wreck';
 
 export function App() {
   const [assets, setAssets] = useState<Assets | null>(null);
@@ -45,8 +46,9 @@ export function App() {
   const room = useRooms((s) => s.shown);
   const over = useView((s) => s.over);
   const shape = usePhoto((s) => s.shape);
+  const today = useToday();
   return (
-    <div className={`app${reduced ? ' reduce-motion' : ''}`} data-room={room ?? undefined}
+    <div className={`app${reduced ? ' reduce-motion' : ''}`} data-room={room ?? undefined} data-today={today ?? undefined}
       data-over={over ?? undefined} data-shape={over === 'photo' ? shape : undefined}>
       {assets && !failure && (
         <SceneBoundary>
@@ -62,7 +64,7 @@ export function App() {
       {failure && <Fallback reason={failure} />}
       <CutLabels />
       <RoomMarkers />
-      <AccountPin />
+      {!today && <AccountPin />}
       <RescueMap />
       <div className="ui">
         <TopBar />
@@ -74,20 +76,26 @@ export function App() {
             <Notice />
           </div>
           <div className="foot">
-            <Captions />
-            <AccountCard />
+            {!today && <Captions />}
+            {!today && <AccountCard />}
             <Opening />
           </div>
           <Ending />
         </div>
         <Sheet />
         <footer className="dock">
-          <div className="dock__row">
-            <ClockPanel />
-            <ViewPicker />
-          </div>
-          <Timeline zoomed={zoomed} />
-          <Transport zoomed={zoomed} onZoom={() => setZoomed(!zoomed)} />
+          {today ? (
+            <WreckDock room={today} />
+          ) : (
+            <>
+              <div className="dock__row">
+                <ClockPanel />
+                <ViewPicker />
+              </div>
+              <Timeline zoomed={zoomed} />
+              <Transport zoomed={zoomed} onZoom={() => setZoomed(!zoomed)} />
+            </>
+          )}
         </footer>
       </div>
       <PhotoMode />

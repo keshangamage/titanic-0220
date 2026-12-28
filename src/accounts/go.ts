@@ -88,6 +88,7 @@ export function goToAccount(a: Account): void {
   } else {
     show();
     seekTo(a.t);
+    v.setToday(false);
   }
   if (!look) return;
   if (already) cameraShared.turnTo(look);

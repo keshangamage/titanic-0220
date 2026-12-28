@@ -7,6 +7,7 @@ import { cameraShared } from '../cameras/shared';
 import { useBoot } from '../state/boot';
 import { useClock, usePrefs, useView } from '../state/store';
 import { walker } from '../rooms/walker';
+import { passage } from '../wreck/passage';
 import { live } from './live';
 import { U } from './uniforms';
 
@@ -50,9 +51,10 @@ export function Sound() {
     frame.seekEpoch = c.seekEpoch;
     frame.distance = cameraShared.distance;
     frame.pan = cameraShared.pan;
+    frame.passage = passage.s;
     // One foot, then the other, about every three quarters of a metre.
     const foot = Math.floor(walker.stride / 0.74);
-    frame.step = walker.asset && foot !== lastFoot ? (walker.wading ? 'wet' : 'dry') : null;
+    frame.step = walker.asset && !live.today && foot !== lastFoot ? (walker.wading ? 'wet' : 'dry') : null;
     lastFoot = foot;
     engine.update(frame, live.dt);
     stepCall(live.dt, c.playing);

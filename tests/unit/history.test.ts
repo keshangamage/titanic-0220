@@ -24,7 +24,7 @@ describe('history', () => {
     const used = [...events, ...COMPARTMENTS, ...RESCUE].flatMap((x) => x.sources);
     for (const u of used) expect(sourceById(u.id).title.length).toBeGreaterThan(3);
     // One archive serves this paper over plain http only.
-    for (const s of sources) expect(s.url).toMatch(/^(https:\/\/|http:\/\/www\.titanicology\.com\/)/);
+    for (const s of sources) expect(s.url).toMatch(/^(https:\/\/|http:\/\/(www\.titanicology|marconigraph)\.com\/)/);
     expect(new Set(sources.map((s) => s.id)).size).toBe(sources.length);
   });
   it('covers every checkpoint', () => {
