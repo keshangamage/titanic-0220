@@ -63,7 +63,7 @@ test('a paused moment holds still through every view and the open hull', async (
   await expect(page.locator('.cutlabel', { hasText: 'Hold 2' })).toContainText('Mostly flooded');
   await expect(page.locator('.cutlabel', { hasText: 'Boiler room 1' })).toContainText('Dry');
   await page.getByRole('button', { name: 'Close the hull' }).click();
-  expect(await view(page)).toEqual({ camera: 'underwater', cutaway: false, sheet: null });
+  expect(await view(page)).toMatchObject({ camera: 'underwater', cutaway: false, sheet: null });
   expect(await clock(page)).toEqual({ elapsed: 4200, playing: false, speed: 10 });
 });
 

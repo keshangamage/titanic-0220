@@ -252,6 +252,7 @@ const FRAG = /* glsl */ `
 
 export function Ocean() {
   const { gl, size, scene } = useThree();
+  const dpr = useThree((s) => s.viewport.dpr);
   const quality = usePrefs((s) => s.resolvedQuality);
   const mesh = useRef<THREE.Mesh>(null);
 
@@ -312,7 +313,7 @@ export function Ocean() {
       Math.max(16, Math.round(size.height * pr * scale)),
     );
     mat.uniforms.uTaps.value = { low: 6, medium: 9, high: 14 }[quality];
-  }, [quality, size, gl, target, mat]);
+  }, [quality, size, dpr, gl, target, mat]);
 
   useEffect(
     () => () => {
@@ -326,7 +327,7 @@ export function Ocean() {
     const cam = camera as THREE.PerspectiveCamera;
     const u = mat.uniforms;
     const s = live.state;
-    if (!s) return;
+    if (!s || live.covered) return;
     u.uAppSpeed.value = live.apparentSpeed;
     u.uBroken.value = s.broken ? 1 : 0;
     s.churn.forEach((c, i) => (u.uChurn.value as THREE.Vector4[])[i].set(c.x, c.z, c.radius, c.amount));

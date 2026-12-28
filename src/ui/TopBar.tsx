@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { usePrefs, useView } from '../state/store';
-import { BookIcon, EyeIcon, FullscreenIcon, LinkIcon, SettingsIcon, SoundOffIcon, SoundOnIcon } from './icons';
+import { BookIcon, EyeIcon, FullscreenIcon, LinkIcon, PhotoIcon, SettingsIcon, SoundOffIcon, SoundOnIcon } from './icons';
+import { togglePhoto } from './Photo';
 import { shareMoment, sharesDirectly } from './share';
 
 export const canFullscreen = () => typeof document !== 'undefined' && document.fullscreenEnabled === true;
@@ -38,9 +39,13 @@ export function TopBar() {
           aria-label={soundOn ? 'Mute sound' : 'Turn sound on'} title={`${soundOn ? 'Mute sound' : 'Turn sound on'} (M)`}>
           {soundOn ? <SoundOnIcon /> : <SoundOffIcon />}
         </button>
-        <button className="ib" aria-pressed={visibilityAssist} onClick={() => set({ visibilityAssist: !visibilityAssist })}
+        {/* On a phone this one is in Settings only. */}
+        <button className="ib only-wide top__eye" aria-pressed={visibilityAssist} onClick={() => set({ visibilityAssist: !visibilityAssist })}
           aria-label="Visibility assist" title="Visibility assist: brightens the night for dim screens">
           <EyeIcon />
+        </button>
+        <button className="ib top__photo" onClick={togglePhoto} aria-label="Photo mode" title="Photo mode: hide the controls and save a picture (P)">
+          <PhotoIcon />
         </button>
         <button className="ib" onClick={() => void shareMoment()} aria-label={share} title={`${share} (L)`}>
           <LinkIcon />

@@ -1,4 +1,4 @@
-import { formatClock } from '../simulation/clock';
+import { formatLate } from '../simulation/clock';
 import { here, nameOf, showInAddress, writeLink } from '../state/link';
 import { useView } from '../state/store';
 
@@ -34,13 +34,13 @@ export async function shareMoment(): Promise<void> {
   const { notify } = useView.getState();
   if (sharesDirectly()) {
     try {
-      await navigator.share({ title: document.title, text: `Titanic’s final hours: ${formatClock(place.t)}`, url });
+      await navigator.share({ title: document.title, text: `Titanic’s final hours: ${formatLate(place.t)}`, url });
       return;
     } catch (e) {
       if (e instanceof DOMException && e.name === 'AbortError') return;
     }
   }
-  if (await copy(url)) notify(`Link copied: ${nameOf(place.view)}, ${formatClock(place.t, true)}.`);
+  if (await copy(url)) notify(`Link copied: ${nameOf(place.view)}, ${formatLate(place.t, true)}.`);
   else {
     showInAddress(query);
     notify('This browser doesn’t allow copying here. The link is in the address bar.');

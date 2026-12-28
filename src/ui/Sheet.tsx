@@ -3,14 +3,18 @@ import { availability, cutawayAvailability, VIEWS, WALKS } from '../cameras/view
 import { COMPARTMENTS } from '../data/compartments';
 import { events } from '../data/events';
 import { RECONSTRUCTION_NOTES, RESCUE } from '../data/panels';
-import { sources, sourceById } from '../data/sources';
-import { EVIDENCE_LABEL, EVIDENCE_MEANING, type Evidence, type EventRecord } from '../data/types';
+import { sources } from '../data/sources';
+import { EVIDENCE_MEANING, type Evidence } from '../data/types';
+import { seekTo } from '../map/time';
 import { formatClock } from '../simulation/clock';
 import type { FloodStage } from '../simulation/types';
 import { useClock, usePrefs, useView, type Quality, type Sheet as SheetT } from '../state/store';
 import type { Note } from '../rooms/loader';
-import { CloseIcon, WalkIcon } from './icons';
+import { SourceList, Tag } from './bits';
+import { CloseIcon, MapIcon, WalkIcon } from './icons';
+import { toggleMap } from './RescueMap';
 import { RoomPanel, ThingPanel } from './Room';
+import { ShipPanel, ShipsPanel } from './Ships';
 import { currentState, useCurrentEvent, useElapsed } from './useNow';
 import { chooseCamera } from './ViewPicker';
 
@@ -31,6 +35,8 @@ const TITLES: Record<NonNullable<SheetT>['kind'], string> = {
   rescue: 'The rescue',
   room: 'What’s here',
   thing: 'What’s here',
+  ship: 'Ships that night',
+  ships: 'Ships that night',
 };
 
 export function Sheet() {
@@ -68,32 +74,12 @@ export function Sheet() {
         {sheet.kind === 'settings' && <SettingsPanel />}
         {sheet.kind === 'cameras' && <CameraPanel />}
         {sheet.kind === 'rescue' && <RescuePanel />}
+        {sheet.kind === 'ship' && <ShipPanel id={sheet.id} />}
+        {sheet.kind === 'ships' && <ShipsPanel />}
         {sheet.kind === 'room' && <RoomPanel sources={(list) => <NoteSources items={list} />} />}
         {sheet.kind === 'thing' && <ThingPanel id={sheet.id} sources={(list) => <NoteSources items={list} />} />}
       </div>
     </aside>
-  );
-}
-
-const Tag = ({ e }: { e: Evidence }) => (
-  <span className={`ev ev--${e}`} title={EVIDENCE_MEANING[e]}>{EVIDENCE_LABEL[e]}</span>
-);
-
-function SourceList({ items }: { items: EventRecord['sources'] }) {
-  if (!items.length) return null;
-  return (
-    <ul className="srcs">
-      {items.map(({ id, supports }) => {
-        const s = sourceById(id);
-        return (
-          <li key={id + supports}>
-            <a href={s.url} target="_blank" rel="noreferrer">{s.title}</a>
-            <span>{s.institution}</span>
-            <p>{supports}</p>
-          </li>
-        );
-      })}
-    </ul>
   );
 }
 
@@ -111,6 +97,12 @@ function NoteSources({ items }: { items: Note['sources'] }) {
   );
 }
 
+/** Moments that other ships had a part in. */
+const WITH_SHIPS = ['cqd', 'carpathia', 'rocket-first', 'sos', 'wireless-end', 'gone'];
+const MapButton = () => (
+  <button className="tb tb--line mapbtn" onClick={toggleMap}><MapIcon />See the ships on the map</button>
+);
+
 /** Follows the clock, so the panel stays true while time moves behind it. */
 function EventPanel() {
   const e = useCurrentEvent();
@@ -120,6 +112,7 @@ function EventPanel() {
       <h3>{e.title}</h3>
       <p>{e.body}</p>
       {e.caveat && <p className="caveat">{e.caveat}</p>}
+      {WITH_SHIPS.includes(e.id) && <MapButton />}
       {e.sources.length > 0 && <h4>Sources</h4>}
       <SourceList items={e.sources} />
     </article>
@@ -152,7 +145,7 @@ export function EventList() {
     <ol className="events">
       {events.map((e) => (
         <li key={e.id} aria-current={e.id === now.id ? 'true' : undefined}>
-          <button onClick={() => useClock.getState().seek(e.t)}>
+          <button onClick={() => seekTo(e.t)}>
             <span className="events__t">{formatClock(e.t)}</span>
             <span className="events__b"><strong>{e.title}</strong><span>{e.body}</span></span>
           </button>
@@ -192,8 +185,10 @@ function SourcesPanel() {
 }
 
 function RescuePanel() {
+  const map = useView((s) => s.over === 'map');
   return (
     <article>
+      {!map && <MapButton />}
       {RESCUE.map((r) => (
         <section key={r.title}>
           <h3>{r.title}</h3>
@@ -238,7 +233,7 @@ function SettingsPanel() {
       </label>
       <h3>Keyboard</h3>
       <dl className="keys">
-        {[['Space', 'Play or pause'], ['← →', 'Back or forward 10 seconds'], ['1 – 8', 'Choose a view'], ['W A S D', 'Walk, in a room. Shift to hurry'], ['Q E', 'Turn, in a room'], ['X', 'Inside the hull'], ['R', 'Reset the view'], ['L', 'Link to this moment'], ['M', 'Sound'], ['F', 'Full screen'], ['Esc', 'Close a panel']].map(([k, v]) => (
+        {[['Space', 'Play or pause'], ['← →', 'Back or forward 10 seconds'], ['1 – 8', 'Choose a view'], ['W A S D', 'Walk, in a room. Shift to hurry'], ['Q E', 'Turn, in a room'], ['X', 'Inside the hull'], ['C', 'Rescue map'], ['P', 'Photo mode'], ['R', 'Reset the view'], ['L', 'Link to this moment'], ['M', 'Sound'], ['F', 'Full screen'], ['Esc', 'Close a panel']].map(([k, v]) => (
           <div key={k}><dt><kbd>{k}</kbd></dt><dd>{v}</dd></div>
         ))}
       </dl>
@@ -278,6 +273,9 @@ function CameraPanel() {
           </button>
         </li>
       )}
+      <li>
+        <button onClick={toggleMap}><strong>Rescue map<MapIcon /></strong><span>Carpathia’s race, and the ships that heard the calls</span></button>
+      </li>
     </ul>
   );
 }

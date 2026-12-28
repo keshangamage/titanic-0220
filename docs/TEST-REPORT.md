@@ -1,6 +1,6 @@
 # Test report
 
-Third release, with links to a moment and a preview picture, 28 December 2026. Speed was last measured on 27 December; nothing drawn has changed since.
+Fourth release, with photo mode and the rescue map, 28 December 2026. The frame times of the 3D views are from 27 December; what they draw has not changed since.
 
 Tested on one computer: a Mac with an Apple M4 Pro and 24 GB of memory, macOS 27.2.1, Node 20.19.4. The browser was Chrome for Testing 161, run by Playwright 1.66.1 against the production build. Phone results come from Chromium imitating a phone's screen and touch, not from a real phone.
 
@@ -9,8 +9,8 @@ Tested on one computer: a Mac with an Apple M4 Pro and 24 GB of memory, macOS 27
 | Check | Result |
 | --- | --- |
 | Type check and production build | Pass. The build warns that one script is over 900 kB (345 kB compressed); that is the 3D engine |
-| Unit tests (`npm test`) | 155 of 155 pass |
-| Browser tests (`npm run test:e2e`) | 43 of 43 pass |
+| Unit tests (`npm test`) | 171 of 171 pass |
+| Browser tests (`npm run test:e2e`) | 57 of 57 pass |
 | Fresh copy, following the README | Installs, builds and passes the unit tests |
 
 ## Acceptance scenarios
@@ -58,6 +58,33 @@ The bridge, the Marconi rooms and the forward grand staircase, at eye level and 
 | Nothing runs together at 320×640 | Browser test, and by eye |
 
 Not checked: how the picture looks on any real message or social site. That needs the site to be online.
+
+## Photo mode
+
+| What was checked | How |
+| --- | --- |
+| Everything but the scene and the photo controls disappears; the clock, view and playing are as they were afterwards | Browser tests |
+| The saved file is a JPEG of the size the message says: 3840×2160 at High from a 1280×720 window, about 5 megapixels at most on a phone | Unit test, browser tests, and by eye |
+| The picture and its caption match what was framed, in all four shapes | By eye, for the ship, the hull, the staircase and the bridge |
+| The caption can be left out | Browser test on the saved picture |
+| A phone gets the picture through its share sheet | Browser test with a stand-in for the sheet |
+| Five pictures in a row, then playing on | 60 frames a second before and after, on this computer |
+
+A picture takes about half a second here. A weak graphics card may need longer; after 15 seconds the page gives up and says so.
+
+## The rescue map
+
+| What was checked | How |
+| --- | --- |
+| Reckoned distances agree with the ones the ships reported, within 12 miles for the far ships and 2 for the near ones | Unit test |
+| No ship goes faster than she could, crosses land, or turns before she has heard | Unit test |
+| Every quotation is in the saved inquiry records, word for word | Script over the downloaded pages |
+| Time runs past 2:20 to 4:15 only while the map is open, and back again; dragging, stepping and jumping too | Unit and browser tests |
+| Names never cover one another, the panel or the clock | Browser test at one moment, and by eye at a dozen |
+| A link such as `?at=3:30&view=map` opens it | Unit and browser tests |
+| It works without 3D graphics | Browser test |
+| It fits 390 and 320 pixels, and a phone on its side | Browser test, and by eye |
+| 60 frames a second while playing, with sound on | Measured |
 
 ## Speed
 

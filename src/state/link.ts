@@ -1,7 +1,9 @@
 import { create } from 'zustand';
 import { availability, cutawayAvailability, VIEWS } from '../cameras/views';
 import { cameraShared } from '../cameras/shared';
-import { at, formatClock } from '../simulation/clock';
+import { nowOnScreen, seekTo, watchTime } from '../map/time';
+import { RESCUE_END } from '../map/ships';
+import { at, formatLate } from '../simulation/clock';
 import { DURATION } from '../simulation/constants';
 import { getSceneState } from '../simulation/sceneState';
 import { useClock, useView, type CameraId } from './store';
@@ -12,7 +14,7 @@ import { useClock, useView, type CameraId } from './store';
  * faced, and is left out where that is simply how the view opens.
  */
 
-export type LinkView = CameraId | 'hull';
+export type LinkView = CameraId | 'hull' | 'map';
 export interface Place {
   t: number;
   view: LinkView;
@@ -21,53 +23,53 @@ export interface Place {
 
 const NAMES = ['at', 'view', 'look'];
 
-/** Ship time as in 2:16, 2:16:20, 23:50 or 11:50pm. Null outside 11:35 PM to 2:20 AM. */
-export function readTime(text: string): number | null {
+/** Ship time as in 2:16, 2:16:20, 23:50 or 11:50pm. Null outside 11:35 PM to 2:20 AM, or 4:15 AM on the map. */
+export function readTime(text: string, last: number = DURATION): number | null {
   const m = /^\s*(\d{1,2})[:.](\d{2})(?:[:.](\d{2}))?\s*(am|pm)?\s*$/i.exec(text);
   if (!m) return null;
   const [hour, minute, second] = [Number(m[1]), Number(m[2]), Number(m[3] ?? 0)];
   const half = m[4]?.toLowerCase();
   if (hour > 23 || minute > 59 || second > 59 || (hour === 11 && half === 'am') || (hour < 11 && half === 'pm') || (hour === 12 && half === 'pm')) return null;
   const t = at(hour === 11 ? 23 : hour === 12 ? 0 : hour, minute, second);
-  return t <= DURATION ? t : null;
+  return t <= last ? t : null;
 }
 
 export function writeLink({ t, view, look }: Place): string {
-  const time = formatClock(t, true).replace(/(:00)? [AP]M$/, '');
+  const time = formatLate(t, true).replace(/(:00)? [AP]M$/, '');
   return `?at=${time}&view=${view}${look ? `&look=${look.map((n) => Number(n.toFixed(2))).join(',')}` : ''}`;
 }
 
 /** What a link asks for, or null where it asks for nothing that can be understood. */
 export function readLink(search: string): Place | null {
   const q = new URLSearchParams(search);
-  const t = readTime(q.get('at') ?? '');
   const name = q.get('view')?.trim().toLowerCase();
-  const view: LinkView | undefined = name === 'hull' ? 'hull' : VIEWS.find((v) => v.id === name)?.id;
+  const t = readTime(q.get('at') ?? '', name === 'map' ? RESCUE_END : DURATION);
+  const view: LinkView | undefined = name === 'hull' || name === 'map' ? name : VIEWS.find((v) => v.id === name)?.id;
   if (t === null && !view) return null;
   const look = (q.get('look') ?? '').split(',').map((n) => (n.trim() ? Number(n) : NaN));
-  return { t: t ?? 0, view: view ?? 'cinematic', look: view && look.every(Number.isFinite) ? look : null };
+  return { t: t ?? 0, view: view ?? 'cinematic', look: view && view !== 'map' && look.every(Number.isFinite) ? look : null };
 }
 
 /** Set while the visitor is still at the moment a link brought them to. */
 export const useArrival = create<{ t: number | null }>()(() => ({ t: null }));
 
-const viewNow = () => `${useView.getState().camera} ${useView.getState().cutaway}`;
+const viewNow = () => `${useView.getState().camera} ${useView.getState().cutaway} ${useView.getState().over === 'map'}`;
 
 let forget = () => {};
 /** Takes the moment out of the address once time or the view has moved on, so that an old one is not passed on by mistake. */
 function forgetLater() {
   forget();
-  const { elapsed } = useClock.getState();
+  const then = nowOnScreen();
   const view = viewNow();
   const check = () => {
-    if (useClock.getState().elapsed === elapsed && viewNow() === view) return;
+    if (nowOnScreen() === then && viewNow() === view) return;
     forget();
     useArrival.setState({ t: null });
     const url = new URL(location.href);
     for (const n of NAMES) url.searchParams.delete(n);
     history.replaceState(history.state, '', url);
   };
-  const stop = [useClock.subscribe(check), useView.subscribe(check)];
+  const stop = [watchTime(check), useView.subscribe(check)];
   forget = () => stop.forEach((f) => f());
 }
 
@@ -83,6 +85,11 @@ export function arrive(): void {
   if (!place) return;
   const { t, view, look } = place;
   const v = useView.getState();
+  if (view === 'map') {
+    v.setOver('map');
+    seekTo(t);
+    return forgetLater();
+  }
   useClock.getState().seek(t);
   const s = getSceneState(t);
   const a = view === 'hull' ? cutawayAvailability(s) : availability(view, s);
@@ -100,8 +107,9 @@ export function arrive(): void {
 
 /** The moment and the view on screen now. */
 export function here(): Place {
-  const { camera, cutaway } = useView.getState();
+  const { camera, cutaway, over } = useView.getState();
+  if (over === 'map') return { t: Math.floor(nowOnScreen()), view: 'map', look: null };
   return { t: Math.floor(useClock.getState().elapsed), view: cutaway ? 'hull' : camera, look: cameraShared.look() };
 }
 
-export const nameOf = (view: LinkView): string => (view === 'hull' ? 'Inside the hull' : VIEWS.find((v) => v.id === view)!.name);
+export const nameOf = (view: LinkView): string => (view === 'map' ? 'Rescue map' : view === 'hull' ? 'Inside the hull' : VIEWS.find((v) => v.id === view)!.name);

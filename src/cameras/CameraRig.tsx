@@ -73,6 +73,8 @@ export function CameraRig() {
     lookGoal: { yaw: 0, pitch: 0, zoom: 1 },
     cut: { cx: 8, cy: 14, zoom: 1 },
     cutGoal: { cx: 8, cy: 14, zoom: 1 },
+    /** The aspect the goal above was set for. */
+    shape: NaN,
     sub: { az: 0, dist: 1, el: 0 },
     aside: { x: 0, y: 0 },
     /** How dark the picture is, 0–1, while it changes to or from a room. */
@@ -120,42 +122,47 @@ export function CameraRig() {
       Object.assign(st.current.orbitGoal, orbitHome(aspect));
       if (st.current.mode === null) Object.assign(st.current.orbit, orbitHome(aspect));
     }
-    st.current.cutGoal = cutHome(aspect);
+    // A new shape of window, or of photograph, keeps the part of the hull in view that was chosen.
+    const s = st.current;
+    const [was, now] = [cutHome(s.shape), cutHome(aspect)];
+    const g = s.cutGoal;
+    s.cutGoal = Number.isNaN(s.shape) || (g.cx === was.cx && g.cy === was.cy && g.zoom === was.zoom) ? now : { cx: g.cx, cy: g.cy, zoom: g.zoom };
+    s.shape = aspect;
   }, [aspect]);
 
   // If a mount is lost to the sea, explain and move somewhere that still exists.
-  useEffect(
-    () =>
-      useClock.subscribe(
-        (c) => c.elapsed,
-        (t) => {
-          // This runs before the next frame, so the drawn state may still be the old one.
-          const s = live.state?.t === t ? live.state : getSceneState(t);
-          const v = useView.getState();
-          if (v.cutaway) {
-            const a = cutawayAvailability(s);
-            if (!a.ok) {
-              v.setCutaway(false);
-              const back = useView.getState().camera;
-              if (!availability(back, s).ok) v.setCamera('orbit');
-              v.notify(a.reason);
-            }
-            return;
-          }
-          const a = availability(v.camera, s);
-          if (!a.ok) {
-            const from = viewName(v.camera);
-            v.setCamera('cinematic');
-            v.notify(`${a.reason} Moved from ${from} to Cinematic.`);
-          }
-        },
-      ),
-    [],
-  );
+  // Behind the map nobody is looking, so that waits until the map closes.
+  useEffect(() => {
+    const check = () => {
+      const t = useClock.getState().elapsed;
+      if (useView.getState().over === 'map') return;
+      // This runs before the next frame, so the drawn state may still be the old one.
+      const s = live.state?.t === t ? live.state : getSceneState(t);
+      const v = useView.getState();
+      if (v.cutaway) {
+        const a = cutawayAvailability(s);
+        if (!a.ok) {
+          v.setCutaway(false);
+          const back = useView.getState().camera;
+          if (!availability(back, s).ok) v.setCamera('orbit');
+          v.notify(a.reason);
+        }
+        return;
+      }
+      const a = availability(v.camera, s);
+      if (!a.ok) {
+        const from = viewName(v.camera);
+        v.setCamera('cinematic');
+        v.notify(`${a.reason} Moved from ${from} to Cinematic.`);
+      }
+    };
+    const off = [useClock.subscribe((c) => c.elapsed, check), useView.subscribe((v) => v.over, check)];
+    return () => off.forEach((f) => f());
+  }, []);
 
   useFrame(() => {
     const s = live.state;
-    if (!s) return;
+    if (!s || live.covered) return;
     const r = st.current;
     const view = useView.getState();
     const { reducedMotion } = usePrefs.getState();
@@ -322,10 +329,10 @@ export function CameraRig() {
   /** Slides the picture out from behind an open panel. */
   function aside(cam: THREE.PerspectiveCamera, mode: Mode, dt: number, still: boolean) {
     const r = st.current;
-    const { sheet } = useView.getState();
+    const { sheet, over } = useView.getState();
     let x = 0;
     // On foot, eye level belongs in the open part of the picture, above the bar at the bottom.
-    let y = isRoom(mode) ? size.height * 0.1 : 0;
+    let y = isRoom(mode) && over !== 'photo' ? size.height * 0.1 : 0;
     if (sheet && size.width <= 760) y = size.height * (mode === 'cutaway' ? 0.27 : 0.2);
     else if (sheet) {
       const covered = Math.min(430, size.width * 0.4);

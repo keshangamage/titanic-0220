@@ -3,7 +3,8 @@ import { BlendFunction, Effect, KernelSize, ToneMappingMode } from 'postprocessi
 import { useFrame } from '@react-three/fiber';
 import { useMemo } from 'react';
 import * as THREE from 'three';
-import { usePrefs } from '../state/store';
+import { usePhoto } from '../photo/store';
+import { usePrefs, useView } from '../state/store';
 import { live } from './live';
 import { U } from './uniforms';
 
@@ -37,6 +38,9 @@ class GrainEffect extends Effect {
 
 export function Effects() {
   const quality = usePrefs((s) => s.resolvedQuality);
+  // The glow is built from halvings of the picture. One more keeps it as wide in a picture drawn twice as fine.
+  const halvings = usePhoto((s) => (s.job ? Math.round(Math.log2(s.job.finer)) : 0));
+  const covered = useView((s) => s.over === 'map');
   const exposure = useMemo(() => new ExposureEffect(), []);
   const grain = useMemo(() => new GrainEffect(), []);
   useFrame(() => {
@@ -50,12 +54,12 @@ export function Effects() {
       luminanceThreshold={0.55}
       luminanceSmoothing={0.5}
       radius={0.72}
-      levels={quality === 'low' ? 5 : 7}
+      levels={(quality === 'low' ? 5 : 7) + halvings}
       kernelSize={KernelSize.MEDIUM}
     />
   );
   return (
-    <EffectComposer multisampling={quality === 'high' ? 4 : quality === 'medium' ? 2 : 0} stencilBuffer={false}>
+    <EffectComposer enabled={!covered} multisampling={quality === 'high' ? 4 : quality === 'medium' ? 2 : 0} stencilBuffer={false}>
       <primitive object={exposure} />
       {bloom}
       <ToneMapping mode={ToneMappingMode.ACES_FILMIC} />

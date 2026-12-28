@@ -1,7 +1,9 @@
 import { useFrame, useThree } from '@react-three/fiber';
 import { useEffect, useRef, useState } from 'react';
+import { usePhoto } from '../photo/store';
 import { useBoot } from '../state/boot';
 import { usePrefs, type ResolvedQuality } from '../state/store';
+import { live } from './live';
 
 const MAX_DPR: Record<ResolvedQuality, number> = { high: 2, medium: 1.5, low: 1 };
 /** A ceiling on drawn pixels, so a large sharp display costs no more than a laptop. */
@@ -21,6 +23,7 @@ export function QualityManager() {
   const pref = usePrefs((s) => s.quality);
   const quality = usePrefs((s) => s.resolvedQuality);
   const [scale, setScale] = useState(1);
+  const finer = usePhoto((s) => s.job?.dpr);
   const m = useRef({ sum: 0, n: 0, skip: 90 });
 
   useEffect(() => {
@@ -30,12 +33,12 @@ export function QualityManager() {
 
   useEffect(() => {
     const fit = Math.sqrt(MAX_PIXELS[quality] / Math.max(1, size.width * size.height));
-    useBoot.setState({ dpr: Math.max(0.6, Math.min(window.devicePixelRatio || 1, MAX_DPR[quality], fit) * scale) });
+    useBoot.setState({ dpr: finer ?? Math.max(0.6, Math.min(window.devicePixelRatio || 1, MAX_DPR[quality], fit) * scale) });
     m.current = { sum: 0, n: 0, skip: 45 };
-  }, [quality, size, scale]);
+  }, [quality, size, scale, finer]);
 
   useFrame((_, delta) => {
-    if (pref !== 'auto') return;
+    if (pref !== 'auto' || finer || live.covered) return;
     const r = m.current;
     // Ignore shader compilation, tab switches and other one-off stalls.
     if (r.skip > 0 || delta > 0.4) {

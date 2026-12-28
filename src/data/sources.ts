@@ -75,6 +75,11 @@ export const sources: Source[] = [
   { id: "bi-hendrickson", title: "Testimony of Charles Hendrickson, leading fireman", institution: "British Wreck Commissioner’s Inquiry, 1912", url: "https://www.titanicinquiry.org/BOTInq/BOTInq05Hendrickson01.php", supports: "Water at the foot of the firemen’s stair." },
   { id: "halpern-br4", title: "Flooding in Boiler Room 4", institution: "Samuel Halpern", url: "http://www.titanicology.com/Titanica/FloodingBR4.pdf", supports: "A later explanation of the slow flooding there." },
   { id: "nist", title: "NIST reveals how tiny rivets doomed a titanic vessel", institution: "National Institute of Standards and Technology", url: "https://www.nist.gov/pao/nist-reveals-how-tiny-rivets-doomed-titanic-vessel", supports: "Six thin openings, about twelve square feet in all." },
+  { id: "br-wireless", title: "Report: Wireless Messages sent and received", institution: "British Wreck Commissioner’s Inquiry, 1912", url: "https://www.titanicinquiry.org/BOTInq/BOTReport/botRepWireless.php", supports: "The messages of the night, as each ship logged them." },
+  { id: "ur-knapp", title: "Memorandum on Ships’ Positions as Shown on Chart, by Capt. J. J. Knapp, US Navy Hydrographer", institution: "United States Senate Inquiry, 1912", url: "https://www.titanicinquiry.org/USInq/AmInq17KnappMemo03.php", supports: "Positions, courses and speeds of the ships near Titanic." },
+  { id: "ai-rostron", title: "Testimony of Arthur Rostron, master of Carpathia", institution: "United States Senate Inquiry, 1912", url: "https://www.titanicinquiry.org/USInq/AmInq01Rostron01.php", supports: "Carpathia’s run to the lifeboats." },
+  { id: "ai-moore", title: "Testimony of James Moore, master of Mount Temple", institution: "United States Senate Inquiry, 1912", url: "https://www.titanicinquiry.org/USInq/AmInq09Moore02.php", supports: "Mount Temple’s track, and the ice that stopped her." },
+  { id: "halpern-carpathia", title: "12:35 A.M. Apparent Time Carpathia", institution: "Samuel Halpern, Great Lakes Titanic Society, 2010", url: "https://www.glts.org/articles/halpern/1235_ats_carpathia.html", supports: "Where Carpathia turned, and how her clock compared with Titanic’s." },
 ];
 
 const byId = new Map(sources.map((s) => [s.id, s]));

@@ -1,16 +1,26 @@
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent, type PointerEvent } from 'react';
 import { events } from '../data/events';
+import { momentAt, MOMENTS } from '../map/moments';
+import { RESCUE_END } from '../map/ships';
+import { beginScrub, endScrub, nowOnScreen, scrubTo, seekTo, stepBy, useNowOnScreen, watchTime } from '../map/time';
 import { DURATION } from '../simulation/constants';
-import { formatClock, formatDate } from '../simulation/clock';
+import { clockAt, formatLate } from '../simulation/clock';
 import { clamp } from '../simulation/keyframes';
 import { getSceneState } from '../simulation/sceneState';
 import { toWorld } from '../simulation/attitude';
-import { useClock } from '../state/store';
-import { currentState, useCurrentEvent, useElapsed, useTimeEffect } from './useNow';
+import { useView } from '../state/store';
+import { currentState, useCurrentEvent } from './useNow';
 
 /** The final twenty minutes, for finer control. */
 export const FINAL_RANGE: [number, number] = [8700, DURATION];
 const FULL_RANGE: [number, number] = [0, DURATION];
+/** Over the map, on to the first boat at Carpathia’s side. */
+const MAP_RANGE: [number, number] = [0, RESCUE_END];
+
+/** What stands on the line: the events of the night, or what happened among the ships. */
+interface Mark { id: string; t: number; title: string; major: boolean }
+const EVENT_MARKS: Mark[] = events.map((e) => ({ id: e.id, t: e.t, title: e.title, major: Boolean(e.major) }));
+const MAP_MARKS: Mark[] = MOMENTS.map((m) => ({ id: m.title, t: m.t, title: m.title, major: Boolean(m.major) }));
 
 /** Side profile of the ship, in metres: bow to the right, y up from the keel. */
 const HULL_PATH =
@@ -23,7 +33,10 @@ const FUNNELS = [[44, 41], [18, 15], [-10, -13], [-37, -40]] as const;
  * trimmed as she lies.
  */
 export function Timeline({ zoomed }: { zoomed: boolean }) {
-  const range = zoomed ? FINAL_RANGE : FULL_RANGE;
+  const map = useView((s) => s.over === 'map');
+  const range = map ? MAP_RANGE : zoomed ? FINAL_RANGE : FULL_RANGE;
+  const marks = map ? MAP_MARKS : EVENT_MARKS;
+  const last = map ? RESCUE_END : DURATION;
   const track = useRef<HTMLDivElement>(null);
   const head = useRef<HTMLDivElement>(null);
   const ship = useRef<SVGGElement>(null);
@@ -35,14 +48,14 @@ export function Timeline({ zoomed }: { zoomed: boolean }) {
   const frac = (t: number) => (t - range[0]) / (range[1] - range[0]);
   const timeAt = (clientX: number) => {
     const r = track.current!.getBoundingClientRect();
-    return clamp(range[0] + ((clientX - r.left) / r.width) * (range[1] - range[0]), 0, DURATION);
+    return clamp(range[0] + ((clientX - r.left) / r.width) * (range[1] - range[0]), 0, last);
   };
   /** Within a few pixels of an event, the pointer settles on it. */
   const snap = (t: number) => {
     const w = track.current!.getBoundingClientRect().width;
     const tol = ((range[1] - range[0]) / w) * 5;
-    let best: (typeof events)[number] | null = null;
-    for (const e of events)
+    let best: Mark | null = null;
+    for (const e of marks)
       if (Math.abs(e.t - t) < tol && (!best || Math.abs(e.t - t) < Math.abs(best.t - t))) best = e;
     return best;
   };
@@ -54,6 +67,7 @@ export function Timeline({ zoomed }: { zoomed: boolean }) {
       head.current.style.opacity = t < range[0] - 1 ? '0.35' : '1';
     }
     if (done.current) done.current.style.transform = `scaleX(${u})`;
+    head.current?.toggleAttribute('data-gone', t > DURATION);
     const s = currentState();
     // After the breakup the marker follows the part still afloat.
     const p = s.broken ? s.stern : s.bow;
@@ -63,14 +77,17 @@ export function Timeline({ zoomed }: { zoomed: boolean }) {
     drowned.current?.setAttribute('transform', tr);
     for (const g of [ship.current, drowned.current]) g?.classList.toggle('is-parted', s.broken);
   };
-  useTimeEffect(paint);
-  useEffect(() => paint(useClock.getState().elapsed));
+  const painter = useRef(paint);
+  painter.current = paint;
+  useEffect(() => watchTime(() => painter.current(nowOnScreen())), []);
+  useEffect(() => paint(nowOnScreen()));
 
   const depth = useMemo(() => {
     const n = 160;
     let d = 'M0 0';
     for (let i = 0; i <= n; i++) {
       const t = range[0] + (i / n) * (range[1] - range[0]);
+      if (t > DURATION) return `${d} L${((i / n) * 1000).toFixed(1)} 0 Z`;
       d += ` L${((i / n) * 1000).toFixed(1)} ${bowDepth(t).toFixed(2)}`;
     }
     return `${d} L1000 0 Z`;
@@ -80,9 +97,9 @@ export function Timeline({ zoomed }: { zoomed: boolean }) {
     if (e.button !== 0) return;
     e.currentTarget.setPointerCapture(e.pointerId);
     dragging.current = true;
-    useClock.getState().beginScrub();
+    beginScrub();
     const raw = timeAt(e.clientX);
-    useClock.getState().scrubTo(snap(raw)?.t ?? raw);
+    scrubTo(snap(raw)?.t ?? raw);
   };
   const onMove = (e: PointerEvent<HTMLDivElement>) => {
     const raw = timeAt(e.clientX);
@@ -90,27 +107,26 @@ export function Timeline({ zoomed }: { zoomed: boolean }) {
     const t = near && !dragging.current ? near.t : raw;
     const r = track.current!.getBoundingClientRect();
     setHover({ x: clamp(e.clientX - r.left, 0, r.width), t, label: near?.title ?? null });
-    if (dragging.current) useClock.getState().scrubTo(raw);
+    if (dragging.current) scrubTo(raw);
   };
   const onUp = () => {
     if (!dragging.current) return;
     dragging.current = false;
-    useClock.getState().endScrub();
+    endScrub();
     setHover(null);
   };
 
   const onKey = (e: KeyboardEvent) => {
-    const { step, seek } = useClock.getState();
     const fine = e.shiftKey ? 1 : 10;
     const moves: Record<string, () => void> = {
-      ArrowRight: () => step(fine),
-      ArrowUp: () => step(fine),
-      ArrowLeft: () => step(-fine),
-      ArrowDown: () => step(-fine),
-      PageUp: () => step(300),
-      PageDown: () => step(-300),
-      Home: () => seek(0),
-      End: () => seek(DURATION),
+      ArrowRight: () => stepBy(fine),
+      ArrowUp: () => stepBy(fine),
+      ArrowLeft: () => stepBy(-fine),
+      ArrowDown: () => stepBy(-fine),
+      PageUp: () => stepBy(300),
+      PageDown: () => stepBy(-300),
+      Home: () => seekTo(0),
+      End: () => seekTo(last),
     };
     if (moves[e.key]) {
       e.preventDefault();
@@ -128,7 +144,7 @@ export function Timeline({ zoomed }: { zoomed: boolean }) {
         tabIndex={0}
         aria-label="Ship time"
         aria-valuemin={0}
-        aria-valuemax={DURATION}
+        aria-valuemax={last}
         aria-orientation="horizontal"
         onKeyDown={onKey}
         onPointerDown={onDown}
@@ -143,7 +159,7 @@ export function Timeline({ zoomed }: { zoomed: boolean }) {
         </svg>
         <div className="timeline__sea" />
         <div className="timeline__done" ref={done} />
-        {events.map((e) => {
+        {marks.map((e) => {
           const u = frac(e.t);
           if (u < -0.001 || u > 1.001) return null;
           return (
@@ -154,7 +170,7 @@ export function Timeline({ zoomed }: { zoomed: boolean }) {
             />
           );
         })}
-        {namesFor(range)
+        {namesFor(marks, range)
           .map((e) => {
             const u = frac(e.t);
             if (u < -0.001 || u > 1.001) return null;
@@ -173,12 +189,13 @@ export function Timeline({ zoomed }: { zoomed: boolean }) {
               <path id="tl-hull" d={HULL_PATH} />
             </defs>
             <g clipPath="url(#tl-air)" className="air"><g ref={ship}><ShipMark /></g></g>
+            <circle className="timeline__dot" r="17" />
             <g clipPath="url(#tl-sea)" className="sea"><g ref={drowned}><ShipMark /></g></g>
           </svg>
         </div>
         {hover && (
           <div className="timeline__hover" style={{ left: hover.x }} data-edge={hover.x < 90 ? 'start' : hover.x > (track.current?.clientWidth ?? 0) - 130 ? 'end' : undefined}>
-            <strong>{formatClock(hover.t, zoomed)}</strong>
+            <strong>{formatLate(hover.t, zoomed && !map)}</strong>
             {hover.label && <span>{hover.label}</span>}
           </div>
         )}
@@ -188,10 +205,10 @@ export function Timeline({ zoomed }: { zoomed: boolean }) {
 }
 
 /** Major events with room for their names. The end of the night always has one. */
-function namesFor([a, b]: [number, number]) {
-  const inside = events.filter((e) => e.major && e.t >= a && e.t <= b).reverse();
+function namesFor(marks: Mark[], [a, b]: [number, number], room = marks === MAP_MARKS ? 0.085 : 0.105) {
+  const inside = marks.filter((e) => e.major && e.t >= a && e.t <= b).reverse();
   const kept: typeof inside = [];
-  for (const e of inside) if (kept.every((k) => Math.abs(k.t - e.t) / (b - a) > 0.105)) kept.push(e);
+  for (const e of inside) if (kept.every((k) => Math.abs(k.t - e.t) / (b - a) > room)) kept.push(e);
   return kept;
 }
 
@@ -208,18 +225,21 @@ function ShipMark() {
 
 /** Keeps the slider's spoken value current without rerendering the track. */
 function SliderValue({ target }: { target: React.RefObject<HTMLDivElement | null> }) {
-  const t = useElapsed(10);
+  const t = useNowOnScreen(10);
+  const map = useView((s) => s.over === 'map');
   const e = useCurrentEvent();
+  const { title } = map ? momentAt(t) : e;
   useEffect(() => {
     target.current?.setAttribute('aria-valuenow', String(Math.round(t)));
-    target.current?.setAttribute('aria-valuetext', `${formatClock(t)}, ${formatDate(t)}. ${e.title}`);
-  }, [t, e, target]);
+    target.current?.setAttribute('aria-valuetext', `${formatLate(t)}, ${clockAt(t).day} April 1912. ${title}`);
+  }, [t, title, target]);
   return null;
 }
 
 const depthCache = new Map<number, number>();
 /** Metres the stem has gone down since 11:35 PM, capped for drawing. */
 function bowDepth(t: number): number {
+  if (t > DURATION) return 0;
   const k = Math.round(t);
   let d = depthCache.get(k);
   if (d === undefined) {

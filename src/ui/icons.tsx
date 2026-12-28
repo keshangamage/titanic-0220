@@ -26,6 +26,8 @@ export const ListIcon = () => <I><path d="M9 6.5h11M9 12h11M9 17.5h11" /><path d
 export const DoorIcon = () => <I><path d="M7 20.5V4h10v16.5M4.5 20.5h15" /><path d="M13.8 12.3h.01" strokeWidth="2.4" /></I>;
 export const WalkIcon = () => <I><circle cx="12.6" cy="4.6" r="1.6" /><path d="M12.4 8.6 10.6 14l3 2.4.8 4.6M10.6 14l-1.4 3.2L6.6 21M12.4 8.6 9 10.4l-1 3M12.4 8.6l2.4 3 3 1" /></I>;
 export const CameraIcon = () => <I><path d="M4 8.5h3.5L9 6h6l1.5 2.5H20v10H4z" /><circle cx="12" cy="13" r="3.2" /></I>;
+export const PhotoIcon = () => <I><path d="M4 8.5V5h3.5M16.5 5H20v3.5M20 15.5V19h-3.5M7.5 19H4v-3.5" /><circle cx="12" cy="12" r="3.4" /></I>;
+export const MapIcon = () => <I><path d="M4 6.5l5-2 6 2 5-2v13l-5 2-6-2-5 2z" /><path d="M9 4.5v13M15 6.5v13" /></I>;
 export const SectionIcon = () => <I><path d="M3 9.5h18l-2 7.5H5.5z" /><path d="M8 9.5V17M12 9.5V17M16 9.5V17" /><path d="M7 9.5V6.5h9v3" /></I>;
 export const ResetIcon = () => <I><circle cx="12" cy="12" r="7" /><path d="M12 2.5V7M12 17v4.5M2.5 12H7M17 12h4.5" /></I>;
 export const ZoomTimeIcon = () => <I><path d="M4 12h16M7 8l-3 4 3 4M17 8l3 4-3 4" /></I>;

@@ -4,11 +4,14 @@ import { AssetContext, loadAssets, type Assets } from './scene/assets';
 import { Scene } from './scene/Scene';
 import { useBoot } from './state/boot';
 import { useRooms } from './rooms/store';
-import { usePrefs } from './state/store';
+import { usePhoto } from './photo/store';
+import { usePrefs, useView } from './state/store';
 import { ClockPanel } from './ui/ClockPanel';
 import { Fallback, hasWebGL2, SceneBoundary } from './ui/Fallback';
 import { Ending, Notice, Opening } from './ui/Messages';
 import { Captions, CutLabels, Loading, ViewLabel } from './ui/Overlays';
+import { PhotoMode } from './ui/Photo';
+import { MapLine, RescueMap } from './ui/RescueMap';
 import { RoomLabel, RoomMarkers, useRoomPanels, useWalkingKeys } from './ui/Room';
 import { Sheet } from './ui/Sheet';
 import { Timeline } from './ui/Timeline';
@@ -39,8 +42,11 @@ export function App() {
   }, [webgl]);
 
   const room = useRooms((s) => s.shown);
+  const over = useView((s) => s.over);
+  const shape = usePhoto((s) => s.shape);
   return (
-    <div className={`app${reduced ? ' reduce-motion' : ''}`} data-room={room ?? undefined}>
+    <div className={`app${reduced ? ' reduce-motion' : ''}`} data-room={room ?? undefined}
+      data-over={over ?? undefined} data-shape={over === 'photo' ? shape : undefined}>
       {assets && !failure && (
         <SceneBoundary>
           <AssetContext.Provider value={assets}>
@@ -55,10 +61,12 @@ export function App() {
       {failure && <Fallback reason={failure} />}
       <CutLabels />
       <RoomMarkers />
+      <RescueMap />
       <div className="ui">
         <TopBar />
         <div className="mid">
           <div className="head">
+            <MapLine />
             <ViewLabel />
             <RoomLabel />
             <Notice />
@@ -79,6 +87,7 @@ export function App() {
           <Transport zoomed={zoomed} onZoom={() => setZoomed(!zoomed)} />
         </footer>
       </div>
+      <PhotoMode />
       <Loading />
     </div>
   );

@@ -1,4 +1,4 @@
-import { expect, test, clock, open, seek, view } from './helpers';
+import { expect, expectClock, test, clock, open, seek, view } from './helpers';
 
 test('fits a phone, with targets big enough to touch', async ({ page }) => {
   await open(page);
@@ -119,4 +119,61 @@ test('a room is walked with a finger: drag to look, tap the floor or a marker to
       .map((e) => e.getBoundingClientRect()).filter((r) => r.height < 40 || r.width < 40).length);
   expect(small).toBe(0);
   expect(await clock(page)).toMatchObject({ elapsed: 4200, playing: false });
+});
+
+test('photo mode fits a phone, and hands the picture to its share sheet', async ({ page }) => {
+  await page.addInitScript(() => {
+    const w = window as unknown as { shared: { type: string; size: number; name: string } };
+    Object.defineProperty(navigator, 'canShare', { value: () => true });
+    Object.defineProperty(navigator, 'share', { value: (d: ShareData) => { const [f] = d.files!; w.shared = { type: f.type, size: f.size, name: f.name }; return Promise.resolve(); } });
+  });
+  for (const width of [390, 320]) {
+    await page.setViewportSize({ width, height: 700 });
+    if (width === 390) await open(page, { quality: 'low' }, '/?at=1:50&view=orbit');
+    if (width === 390) await page.getByRole('button', { name: 'Photo mode' }).tap();
+    for (const shape of ['Full view', 'Wide', 'Square', 'Tall']) {
+      await page.getByRole('button', { name: shape, exact: true }).tap();
+      const wrong = await page.evaluate(() => {
+        const bar = document.querySelector('.photo__bar')!.getBoundingClientRect();
+        const pic = document.querySelector('.canvas')!.getBoundingClientRect();
+        const full = document.querySelector<HTMLElement>('.app')!.dataset.shape === 'full';
+        const out = [...document.querySelectorAll<HTMLElement>('.photo__bar button')].filter((b) => { const r = b.getBoundingClientRect(); return r.height < 40 || r.width < 40 || r.left < 0 || r.right > innerWidth || b.scrollWidth > b.clientWidth + 1; }).map((b) => `${b.textContent} does not fit`);
+        if (!full && pic.top < bar.bottom) out.push('the picture is under the controls');
+        if (pic.left < 0 || pic.right > innerWidth + 0.5 || pic.bottom > innerHeight + 0.5) out.push('the picture runs off the screen');
+        return out;
+      });
+      expect(wrong, `${shape} at ${width}`).toEqual([]);
+    }
+  }
+  await page.getByRole('button', { name: 'Save picture' }).tap();
+  await expect.poll(() => page.evaluate(() => (window as unknown as { shared?: object }).shared), { timeout: 15_000 }).toMatchObject({ type: 'image/jpeg', name: 'titanic-1-50-00-am.jpg' });
+  await page.getByRole('button', { name: 'Leave photo mode' }).tap();
+  await expect(page.locator('.dock')).toBeVisible();
+});
+
+test('the rescue map fits a phone, and a ship is chosen with a finger', async ({ page }) => {
+  await open(page, { quality: 'low' });
+  await page.getByRole('button', { name: 'Rescue map' }).tap();
+  await page.evaluate(() => window.titanic.seekTo(12000));
+  for (const width of [390, 320]) {
+    await page.setViewportSize({ width, height: width === 390 ? 844 : 640 });
+    await page.waitForTimeout(700);
+    const wrong = await page.evaluate(() =>
+      [...document.querySelectorAll<HTMLElement>('.top button, .dock button, .dock select')].filter((e) => e.getClientRects().length)
+        .filter((e) => { const r = e.getBoundingClientRect(); return r.height < 34 || r.width < 34 || r.left < -1 || r.right > innerWidth + 1 || (e.tagName === 'BUTTON' && !e.matches('.clock__event') && e.scrollWidth > e.clientWidth + 1); })
+        .map((e) => e.getAttribute('aria-label') ?? e.textContent));
+    expect(wrong, `at ${width}`).toEqual([]);
+    const names = await page.locator('.shipname').evaluateAll((all) => all.filter((e) => (e as HTMLElement).style.visibility === 'visible').map((e) => { const r = e.getBoundingClientRect(); return { n: e.textContent, x0: r.left, x1: r.right }; }));
+    expect(names.length).toBeGreaterThan(2);
+    for (const { n, x0, x1 } of names) expect(x0 >= 0 && x1 <= width, `${n} at ${width}`).toBe(true);
+  }
+  await page.locator('.shipname', { hasText: 'Carpathia' }).tap();
+  await expect(page.locator('.sheet')).toContainText('Cunard Line');
+  await page.getByRole('button', { name: 'Close panel' }).tap();
+  await page.getByRole('button', { name: 'List' }).tap();
+  await expect(page.locator('.ships li')).toHaveCount(11);
+  await page.getByRole('button', { name: 'Close panel' }).tap();
+  await page.getByRole('button', { name: 'Close the map' }).tap();
+  await expect(page.locator('.map')).toHaveCount(0);
+  await expectClock(page, '2:20 AM');
 });

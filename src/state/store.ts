@@ -67,18 +67,28 @@ export type Sheet =
   | { kind: 'rescue' }
   | { kind: 'room' }
   | { kind: 'thing'; id: string }
+  | { kind: 'ship'; id: string }
+  | { kind: 'ships' }
   | null;
+
+/** What lies over the ordinary view: the empty frame of photo mode, or the rescue map. */
+export type Over = 'photo' | 'map' | null;
+
+/** Panels that only mean something while the map is open. */
+const ofTheMap = (sheet: Sheet) => sheet?.kind === 'ship' || sheet?.kind === 'ships';
 
 interface ViewStore {
   camera: CameraId;
   /** The view to return to when the cutaway closes. */
   cameraBeforeCutaway: CameraId;
   cutaway: boolean;
+  over: Over;
   sheet: Sheet;
   notice: { id: number; text: string } | null;
   hoverCompartment: string | null;
   setCamera(id: CameraId): void;
   setCutaway(open: boolean): void;
+  setOver(over: Over): void;
   openSheet(sheet: Sheet): void;
   notify(text: string): void;
   clearNotice(): void;
@@ -92,16 +102,19 @@ export const useView = create<ViewStore>()(
     camera: 'orbit',
     cameraBeforeCutaway: 'orbit',
     cutaway: false,
+    over: null,
     sheet: null,
     notice: null,
     hoverCompartment: null,
-    setCamera: (camera) => set({ camera, cutaway: false, hoverCompartment: null }),
+    // Choosing a view leaves the map, but a photograph can be taken from any of them.
+    setCamera: (camera) =>
+      set((s) => ({ camera, cutaway: false, hoverCompartment: null, over: s.over === 'map' ? null : s.over, sheet: ofTheMap(s.sheet) ? null : s.sheet })),
     setCutaway: (open) =>
       set((s) =>
-        open === s.cutaway
+        open === s.cutaway && !(open && s.over === 'map')
           ? s
           : open
-            ? { cutaway: true, cameraBeforeCutaway: s.camera }
+            ? { cutaway: true, cameraBeforeCutaway: s.cutaway ? s.cameraBeforeCutaway : s.camera, over: s.over === 'map' ? null : s.over, sheet: ofTheMap(s.sheet) ? null : s.sheet }
             : {
                 cutaway: false,
                 camera: s.cameraBeforeCutaway,
@@ -109,7 +122,14 @@ export const useView = create<ViewStore>()(
                 sheet: s.sheet?.kind === 'compartment' ? null : s.sheet,
               },
       ),
-    openSheet: (sheet) => set({ sheet }),
+    setOver: (over) =>
+      set((s) => {
+        if (over === s.over) return s;
+        const sheet = over === 'photo' || ofTheMap(s.sheet) || (over === 'map' && s.sheet?.kind !== 'settings' && s.sheet?.kind !== 'sources') ? null : s.sheet;
+        return { over, sheet, hoverCompartment: null, notice: over === 'photo' ? null : s.notice };
+      }),
+    // Nothing opens over a picture that is being framed.
+    openSheet: (sheet) => set((s) => (s.over === 'photo' && sheet ? s : { sheet })),
     notify: (text) => set({ notice: { id: ++noticeId, text } }),
     clearNotice: () => set({ notice: null }),
     setHoverCompartment: (hoverCompartment) => set({ hoverCompartment }),

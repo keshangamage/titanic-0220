@@ -1,7 +1,10 @@
 import { useEffect } from 'react';
 import { cameraShared } from '../cameras/shared';
 import { VIEWS } from '../cameras/views';
-import { useClock, usePrefs, useView } from '../state/store';
+import { stepBy, togglePlay } from '../map/time';
+import { usePrefs, useView } from '../state/store';
+import { togglePhoto } from './Photo';
+import { showOnMap, toggleMap } from './RescueMap';
 import { shareMoment } from './share';
 import { toggleFullscreen } from './TopBar';
 import { chooseCamera, toggleCutaway } from './ViewPicker';
@@ -24,23 +27,26 @@ export function useShortcuts() {
       if (e.key === 'Escape') {
         const v = useView.getState();
         if (v.sheet) v.openSheet(null);
+        else if (v.over === 'photo') togglePhoto();
         else if (v.notice) v.clearNotice();
+        else if (v.over === 'map') toggleMap();
         else if (v.cutaway) toggleCutaway();
         return;
       }
       if (ownsKey(document.activeElement, e.key)) return;
-      const clock = useClock.getState();
       const prefs = usePrefs.getState();
       const run = () => {
         switch (e.key.toLowerCase()) {
-          case ' ': clock.toggle(); return true;
-          case 'arrowleft': clock.step(e.shiftKey ? -1 : -10); return true;
-          case 'arrowright': clock.step(e.shiftKey ? 1 : 10); return true;
+          case ' ': togglePlay(); return true;
+          case 'arrowleft': stepBy(e.shiftKey ? -1 : -10); return true;
+          case 'arrowright': stepBy(e.shiftKey ? 1 : 10); return true;
           case 'x': if (!e.repeat) toggleCutaway(); return true;
           case 'm': if (!e.repeat) prefs.set({ soundOn: !prefs.soundOn }); return true;
           case 'f': if (!e.repeat) toggleFullscreen(); return true;
           case 'l': if (!e.repeat) void shareMoment(); return true;
-          case 'r': cameraShared.reset(); return true;
+          case 'p': if (!e.repeat && useView.getState().over !== 'map') togglePhoto(); return true;
+          case 'c': if (!e.repeat) toggleMap(); return true;
+          case 'r': if (useView.getState().over === 'map') showOnMap('near'); else cameraShared.reset(); return true;
           case 'w': case 'a': case 's': case 'd': case 'q': case 'e': return false;
           default: {
             const v = VIEWS.find((x) => x.key === e.key);

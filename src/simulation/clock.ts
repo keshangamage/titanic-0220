@@ -88,8 +88,11 @@ export interface ShipTime {
   meridiem: 'AM' | 'PM';
 }
 
-export function shipTime(elapsed: number): ShipTime {
-  const total = START_SECONDS_OF_DAY + Math.floor(clampElapsed(elapsed) + 1e-6);
+export const shipTime = (elapsed: number): ShipTime => clockAt(clampElapsed(elapsed));
+
+/** The same for any moment, also after 2:20 AM, where the rescue map goes on. */
+export function clockAt(seconds: number): ShipTime {
+  const total = START_SECONDS_OF_DAY + Math.floor(seconds + 1e-6);
   const day = total >= 86400 ? 15 : 14;
   const s = total % 86400;
   const hour24 = Math.floor(s / 3600);
@@ -105,8 +108,11 @@ export function shipTime(elapsed: number): ShipTime {
 
 const pad = (n: number) => String(n).padStart(2, '0');
 
-export function formatClock(elapsed: number, withSeconds = false): string {
-  const t = shipTime(elapsed);
+export const formatClock = (elapsed: number, withSeconds = false): string => formatLate(clampElapsed(elapsed), withSeconds);
+
+/** Not held to the last frame of the main clock. */
+export function formatLate(seconds: number, withSeconds = false): string {
+  const t = clockAt(seconds);
   return `${t.hour12}:${pad(t.minute)}${withSeconds ? `:${pad(t.second)}` : ''} ${t.meridiem}`;
 }
 

@@ -12,6 +12,7 @@ Research sources for historical claims are listed in the app under **Sources** a
 | `public/assets/hull.bin` | Made for this project | Original | `tools/blender/hull_lines.py`, from measurements of a published 1911 body plan. The drawing is not included. | Measured, faired and resampled |
 | `public/assets/stars.bin` | D. Hoffleit and W. H. Warren Jr., *The Bright Star Catalogue*, 5th revised edition | No explicit licence found on the distributed copy; factual data, credited here | <http://tdc-www.harvard.edu/catalogs/bsc5.html> | Positions turned to April 1912; reduced to direction, brightness and colour |
 | `src/data/sky.json` | Computed for this project | Original | NASA/JPL ephemeris DE421, read with Skyfield (MIT) | Planet positions for the night |
+| `src/map/coast.json` | [Natural Earth](https://www.naturalearthdata.com/downloads/50m-physical-vectors/50m-land/) | Public domain | 1:50m land | Cut to the North Atlantic and simplified by `tools/coast.mjs` |
 | Iceberg, sea, smoke, rockets, sky | Made for this project | Original | Generated in the browser by `src/scene/` | None |
 | All sound | Made for this project | Original | Synthesised in the browser by `src/audio/` | None |
 | Icons and favicon | Made for this project | Original | `src/ui/icons.tsx`, `public/favicon.svg` | None |

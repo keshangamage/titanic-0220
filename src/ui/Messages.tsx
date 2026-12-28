@@ -2,7 +2,8 @@ import { useEffect, useState } from 'react';
 import { COLLISION_T, DURATION } from '../simulation/constants';
 import { useArrival } from '../state/link';
 import { useClock, useView } from '../state/store';
-import { CloseIcon, PlayIcon } from './icons';
+import { CloseIcon, MapIcon, PlayIcon } from './icons';
+import { followRescue } from './RescueMap';
 
 /** Short explanations, such as why a view was left. */
 export function Notice() {
@@ -27,10 +28,10 @@ export function Notice() {
 /** The first two choices, also for a visitor who came by a link to a later moment. They leave once time has moved. */
 export function Opening() {
   const waiting = useClock((s) => s.elapsed === 0 && !s.playing && !s.scrub);
-  const cutaway = useView((s) => s.cutaway);
+  const busy = useView((s) => s.cutaway || s.over !== null);
   const linked = useArrival((s) => s.t);
   const arrived = useClock((s) => linked !== null && s.elapsed === linked && linked < DURATION && !s.playing && !s.scrub);
-  if (!(waiting || arrived) || cutaway) return null;
+  if (!(waiting || arrived) || busy) return null;
   const { play, seek, restart } = useClock.getState();
   if (!waiting)
     return (
@@ -59,7 +60,8 @@ export function Ending() {
     const id = setTimeout(() => setShow(true), 1600);
     return () => clearTimeout(id);
   }, [ended]);
-  if (!show) return null;
+  const over = useView((s) => s.over);
+  if (!show || over) return null;
   const { restart } = useClock.getState();
   const { openSheet, setCamera } = useView.getState();
   return (
@@ -67,7 +69,8 @@ export function Ending() {
       <h2>2:20 AM. The ship is gone.</h2>
       <p>About 1,500 people died. Just over 700 survived, in boats spread across the dark. The first ship to reach them, RMS Carpathia, was still more than an hour and a half away.</p>
       <div>
-        <button className="cta" onClick={() => openSheet({ kind: 'rescue' })}>Read about the rescue</button>
+        <button className="cta" onClick={followRescue}><MapIcon />Follow the rescue</button>
+        <button className="cta cta--quiet" onClick={() => openSheet({ kind: 'rescue' })}>Read about the rescue</button>
         <button className="cta cta--quiet" onClick={() => { restart(); setCamera('orbit'); }}>Return to 11:35 PM</button>
         <button className="cta cta--quiet" onClick={() => openSheet({ kind: 'sources' })}>Sources</button>
       </div>

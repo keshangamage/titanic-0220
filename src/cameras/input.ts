@@ -11,6 +11,8 @@ export interface CameraInput {
   panY: number;
   /** Multiplicative zoom since the last frame. 1 is no change. */
   zoom: number;
+  /** Where on the picture that zoom was asked for: under the wheel, or between two fingers. */
+  zoomAt: { x: number; y: number } | null;
   active: boolean;
   /** Set on pointer-up when the pointer barely moved. Canvas pixels. */
   tap: { x: number; y: number } | null;
@@ -18,10 +20,11 @@ export interface CameraInput {
 }
 
 export function createInput(): CameraInput {
-  return { dx: 0, dy: 0, panX: 0, panY: 0, zoom: 1, active: false, tap: null, lastActive: -1e9 };
+  return { dx: 0, dy: 0, panX: 0, panY: 0, zoom: 1, zoomAt: null, active: false, tap: null, lastActive: -1e9 };
 }
 
-export function attachInput(el: HTMLElement, input: CameraInput): () => void {
+/** `labels` marks the names that float over this picture. */
+export function attachInput(el: HTMLElement, input: CameraInput, labels = '[data-through]'): () => void {
   const pointers = new Map<number, { x: number; y: number }>();
   let travelled = 0;
   let downAt = 0;
@@ -34,6 +37,10 @@ export function attachInput(el: HTMLElement, input: CameraInput): () => void {
     return { d: Math.hypot(a.x - b.x, a.y - b.y), x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 };
   };
 
+  const within = (x: number, y: number) => {
+    const r = el.getBoundingClientRect();
+    return { x: x - r.left, y: y - r.top };
+  };
   const down = (e: PointerEvent, from = { x: e.clientX, y: e.clientY }) => {
     if (e.pointerType === 'mouse' && e.button === 1) return;
     el.setPointerCapture(e.pointerId);
@@ -71,6 +78,7 @@ export function attachInput(el: HTMLElement, input: CameraInput): () => void {
     } else if (pointers.size === 2) {
       const q = measure();
       if (pinch > 0 && q.d > 0) input.zoom *= clamp(pinch / q.d, 0.5, 2);
+      input.zoomAt = within(q.x, q.y);
       input.panX += q.x - mid.x;
       input.panY += q.y - mid.y;
       pinch = q.d;
@@ -82,8 +90,7 @@ export function attachInput(el: HTMLElement, input: CameraInput): () => void {
     if (pointers.size === 0) {
       input.active = false;
       if (e.type === 'pointerup' && !multi && travelled < 8 && performance.now() - downAt < 500) {
-        const r = el.getBoundingClientRect();
-        input.tap = { x: e.clientX - r.left, y: e.clientY - r.top };
+        input.tap = within(e.clientX, e.clientY);
       }
     } else if (pointers.size === 1) pinch = 0;
   };
@@ -91,6 +98,7 @@ export function attachInput(el: HTMLElement, input: CameraInput): () => void {
     e.preventDefault();
     const unit = e.deltaMode === 1 ? 16 : 1;
     input.zoom *= Math.exp(clamp(e.deltaY * unit, -120, 120) * 0.0014);
+    input.zoomAt = within(e.clientX, e.clientY);
     input.lastActive = performance.now();
   };
   const menu = (e: Event) => e.preventDefault();
@@ -98,7 +106,7 @@ export function attachInput(el: HTMLElement, input: CameraInput): () => void {
   // Labels float over the picture. A press on one is a click, but a drag or a
   // turn of the wheel that begins on one is meant for what lies behind it.
   let held: { id: number; x: number; y: number } | null = null;
-  const through = (e: Event) => e.target instanceof Element && e.target.closest('[data-through]') !== null;
+  const through = (e: Event) => e.target instanceof Element && e.target.closest(labels) !== null;
   const heldDown = (e: PointerEvent) => {
     if (!through(e)) return;
     if (pointers.size) down(e);

@@ -3,6 +3,7 @@ import { useEffect } from 'react';
 import * as THREE from 'three';
 import { getSceneState } from '../simulation/sceneState';
 import { clamp01, lerp } from '../simulation/keyframes';
+import { usePhoto } from '../photo/store';
 import { useBoot } from '../state/boot';
 import { useClock, usePrefs, useView } from '../state/store';
 import { debugApi } from '../debug';
@@ -30,9 +31,11 @@ export function Director() {
 
   useFrame((_, delta) => {
     // The first frame after a hidden tab counts for nothing: history waits.
-    const dt = hidden ? 0 : Math.min(delta, 0.25);
+    // Nor do the frames in which a picture is taken.
+    const dt = hidden || usePhoto.getState().job ? 0 : Math.min(delta, 0.25);
     hidden = false;
     live.dt = dt;
+    live.covered = useView.getState().over === 'map';
     const prefs = usePrefs.getState();
     if (!prefs.reducedMotion) live.wall += dt;
 

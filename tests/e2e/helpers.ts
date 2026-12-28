@@ -4,7 +4,9 @@ import type { RoomData } from '../../src/rooms/types';
 interface Handle {
   ready: boolean;
   clock: { getState(): { elapsed: number; playing: boolean; speed: number; seek(t: number): void; play(): void; pause(): void; setSpeed(s: number): void } };
-  view: { getState(): { camera: string; cutaway: boolean; sheet: { kind: string } | null } };
+  view: { getState(): { camera: string; cutaway: boolean; over: string | null; sheet: { kind: string; id?: string } | null; setOver(o: 'map' | 'photo' | null): void } };
+  nowOnScreen(): number;
+  seekTo(t: number): void;
   prefs: { getState(): Record<string, unknown> & { set(p: Record<string, unknown>): void } };
   live: { state: Record<string, unknown>; cut: number };
   getSceneState(t: number): unknown;
@@ -55,8 +57,8 @@ export const clock = (page: Page) =>
   });
 export const view = (page: Page) =>
   page.evaluate(() => {
-    const { camera, cutaway, sheet } = window.titanic.view.getState();
-    return { camera, cutaway, sheet: sheet?.kind ?? null };
+    const { camera, cutaway, over, sheet } = window.titanic.view.getState();
+    return { camera, cutaway, over, sheet: sheet?.kind ?? null };
   });
 export const seek = (page: Page, t: number) => page.evaluate((x) => window.titanic.clock.getState().seek(x), t);
 export const time = (page: Page) => page.locator('.clock__time');
@@ -64,3 +66,5 @@ export const time = (page: Page) => page.locator('.clock__time');
 export async function expectClock(page: Page, label: string) {
   await expect(time(page)).toHaveAttribute('aria-label', `Ship time ${label}`);
 }
+/** The time on screen, which over the rescue map goes on after 2:20 AM. */
+export const now = (page: Page) => page.evaluate(() => window.titanic.nowOnScreen());

@@ -4,7 +4,8 @@ import { hintRoom } from '../rooms/loader';
 import { setRoomStatus, useRooms } from '../rooms/store';
 import { cameraShared } from '../cameras/shared';
 import { useView, type CameraId } from '../state/store';
-import { CameraIcon, ResetIcon, SectionIcon, WalkIcon } from './icons';
+import { CameraIcon, CloseIcon, ListIcon, MapIcon, ResetIcon, SectionIcon, WalkIcon } from './icons';
+import { showOnMap, toggleMap, useFit } from './RescueMap';
 import { currentState, useElapsed } from './useNow';
 
 /** Switches view, or explains why it isn't there and offers the way to it. */
@@ -21,6 +22,7 @@ export function chooseCamera(id: CameraId) {
 
 export function toggleCutaway() {
   const v = useView.getState();
+  if (v.over === 'map' && v.cutaway) return v.setOver(null);
   if (v.cutaway) {
     v.setCutaway(false);
     // The camera it came from may have gone under while the hull was open.
@@ -38,6 +40,25 @@ export function toggleCutaway() {
 }
 
 export function ViewPicker() {
+  return useView((s) => s.over === 'map') ? <MapPicker /> : <Views />;
+}
+
+function MapPicker() {
+  const fit = useFit((s) => s.fit);
+  const listed = useView((s) => s.sheet?.kind === 'ships');
+  return (
+    <div className="views views--map">
+      <div className="views__fit" role="group" aria-label="How much of the map">
+        <button className="view" aria-pressed={fit === 'near'} onClick={() => showOnMap('near')} title="The sea around Titanic (R)">Nearby</button>
+        <button className="view" aria-pressed={fit === 'all'} onClick={() => showOnMap('all')} title="Every ship that heard">All ships</button>
+      </div>
+      <button className="tb" aria-pressed={listed} onClick={() => useView.getState().openSheet(listed ? null : { kind: 'ships' })} title="Every ship, as text"><ListIcon /><span>List</span></button>
+      <button className="tb tb--line" onClick={toggleMap} title="Back to the ship (C)"><CloseIcon /><span>Close the map</span></button>
+    </div>
+  );
+}
+
+function Views() {
   const camera = useView((s) => s.camera);
   const cutaway = useView((s) => s.cutaway);
   const openSheet = useView((s) => s.openSheet);
@@ -76,6 +97,7 @@ export function ViewPicker() {
         <SectionIcon />
         <span>{cutaway ? 'Close the hull' : 'Inside the hull'}</span>
       </button>
+      <button className="tb views__map" onClick={toggleMap} aria-label="Rescue map" title="Rescue map"><MapIcon /></button>
     </div>
   );
 }

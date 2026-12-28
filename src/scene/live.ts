@@ -15,4 +15,6 @@ export const live = {
   apparentSpeed: 0,
   /** In a room with no view out, so nothing outside is drawn. */
   enclosed: false,
+  /** Behind the rescue map, so nothing at all is drawn. Time and sound go on. */
+  covered: false,
 };

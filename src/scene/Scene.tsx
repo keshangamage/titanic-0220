@@ -17,6 +17,7 @@ import { QualityManager } from './QualityManager';
 import { Rockets } from './Rockets';
 import { Rooms } from './Rooms';
 import { Ship } from './Ship';
+import { Shutter } from './Shutter';
 import { Sky } from './Sky';
 import { Sound } from './Sound';
 import { live } from './live';
@@ -92,6 +93,7 @@ export function Scene() {
       <Outside />
       <Rooms />
       <Effects />
+      <Shutter />
       <QualityManager />
       <Sound />
       {/* Compile everything behind the loading screen, so nothing stutters on first use. */}

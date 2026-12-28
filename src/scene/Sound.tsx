@@ -41,9 +41,10 @@ export function Sound() {
     const c = useClock.getState();
     const v = useView.getState();
     frame.state = live.state;
-    frame.camera = v.camera;
-    frame.cutaway = v.cutaway;
-    frame.underwater = U.uUnder.value > 0.5;
+    // Over the map one listens in the wireless room: the spark, the sea far off.
+    frame.camera = live.covered ? 'wireless' : v.camera;
+    frame.cutaway = v.cutaway && !live.covered;
+    frame.underwater = U.uUnder.value > 0.5 && !live.covered;
     frame.playing = c.playing;
     frame.speed = c.speed;
     frame.seekEpoch = c.seekEpoch;
