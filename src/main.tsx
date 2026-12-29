@@ -6,7 +6,9 @@ import { createRoot } from 'react-dom/client';
 import { App } from './App';
 import { exposeDebug } from './debug';
 import { arrive } from './state/link';
+import { countVisit } from './visits';
 
 exposeDebug();
 arrive();
 createRoot(document.getElementById('root')!).render(<App />);
+countVisit();

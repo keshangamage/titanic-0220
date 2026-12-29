@@ -9,7 +9,7 @@ Tested on one computer: a Mac with an Apple M4 Pro and 24 GB of memory, macOS 27
 | Check | Result |
 | --- | --- |
 | Type check and production build | Pass. The build warns that one script is over 900 kB (345 kB compressed); that is the 3D engine |
-| Unit tests (`npm test`) | 234 of 234 pass |
+| Unit tests (`npm test`) | 235 of 235 pass |
 | Browser tests (`npm run test:e2e`) | 80 of 80 pass |
 | Fresh copy, following the README | Installs, builds and passes the unit tests |
 
@@ -127,6 +127,19 @@ The three rooms again, as they lie on the sea bed.
 | Only deep water is heard there, and nothing of the night | Unit test of the mix; nobody has listened |
 
 Not checked: the drawing against the wreck itself. It follows written reports and one photograph, and no diver has seen it.
+
+## The public site
+
+Checked on 29 December 2026 at <https://titanic-0220.vercel.app>, before the visit counter was added, and on a local copy of the public build with Vercel’s own script.
+
+| Check | Result |
+| --- | --- |
+| Every file on the site, compared with a build from a fresh copy | All 59 the same |
+| The opening, a link to a moment, the staircase, the wreck and the map, at 1280×720 and 390×844 | All open, with no errors and nothing fetched from another host |
+| Opening the site by a link | One page view is sent. The moment is left out of the address; anything else in it stays |
+| Moving through time, playing, opening the map | No more page views are sent |
+| Cookies and stored data from the counter | None |
+| A build made anywhere but on Vercel | Holds no counter |
 
 ## Speed
 

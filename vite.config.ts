@@ -7,6 +7,8 @@ export default defineConfig({
   // Relative base so the static build runs from any folder or sub-path.
   base: './',
   plugins: [react(), previewTags()],
+  // Visits are counted on the public site only, never on this computer or another host.
+  define: { __COUNT_VISITS__: JSON.stringify(process.env.VERCEL_ENV === 'production') },
   server: { port: 5220, strictPort: false },
   preview: { port: 4220, strictPort: false },
   build: {

@@ -2,7 +2,9 @@
 
 An interactive 3D reconstruction of RMS Titanic’s last hours, from 11:35 PM on 14 April 1912 to 2:20 AM on 15 April. Watch from outside, walk about the bridge, the wireless rooms and the grand staircase, move freely through time in both directions, and open the hull to follow the water. In each room you can switch between 1912 and the wreck as divers have reported it. A map shows the ships that heard her calls, and Carpathia’s race to reach her. As the night goes on, survivors say what they saw, in the words they gave to the inquiries of 1912.
 
-It runs entirely in the browser. There is no server, account, tracking or outside request: every model, font and sound is local or generated on the spot.
+It runs entirely in the browser. There is no server of its own, no account and no outside request: every model, font and sound is local or generated on the spot.
+
+The public site, <https://titanic-0220.vercel.app>, counts visits with [Vercel Web Analytics](https://vercel.com/docs/analytics/privacy-policy). It records the page, the site a visitor came from, their rough location, and their device and browser, with no third-party cookies. The moment held in a link is left out. A build made anywhere but on Vercel counts nothing.
 
 ## Run it
 
@@ -83,7 +85,7 @@ Copy `dist` to any static host. The picture shown where a link is posted (`publi
 SITE_URL=https://your.address npm run build
 ```
 
-Vercel, Netlify and Cloudflare Pages give the address themselves. To take the picture again, start the app and run `node tools/share-image.mjs`. Every link shows the same picture, whichever moment it holds.
+Vercel, Netlify and Cloudflare Pages give the address themselves. The public site is built by Vercel from the `main` branch on GitHub, so every push to `main` updates it. To take the picture again, start the app and run `node tools/share-image.mjs`. Every link shows the same picture, whichever moment it holds.
 
 ## How it works
 

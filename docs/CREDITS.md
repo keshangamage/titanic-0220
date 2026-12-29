@@ -80,5 +80,6 @@ Unmodified, delivered by Fontsource. The licence texts are in `public/licenses/`
 | @react-three/postprocessing 3.2.2 | MIT |
 | postprocessing 6.39.6 | Zlib |
 | zustand 5.1.1 | MIT |
+| @vercel/analytics 2.0.1, in the public site only | MIT |
 
 Built with Vite, TypeScript, Vitest, Playwright, glTF Transform and Blender.

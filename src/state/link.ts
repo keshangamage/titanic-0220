@@ -32,6 +32,13 @@ export interface Place {
 
 const NAMES = ['at', 'view', 'look', 'read'];
 
+/** The same address without the moment it holds. */
+export function withoutMoment(address: string): string {
+  const url = new URL(address);
+  for (const n of NAMES) url.searchParams.delete(n);
+  return url.href;
+}
+
 /** Ship time as in 2:16, 2:16:20, 23:50 or 11:50pm. Null outside 11:35 PM to 2:20 AM, or 4:15 AM on the map. */
 export function readTime(text: string, last: number = DURATION): number | null {
   const m = /^\s*(\d{1,2})[:.](\d{2})(?:[:.](\d{2}))?\s*(am|pm)?\s*$/i.exec(text);
@@ -76,9 +83,7 @@ function forgetLater() {
     if (nowOnScreen() === then && viewNow() === view) return;
     forget();
     useArrival.setState({ t: null });
-    const url = new URL(location.href);
-    for (const n of NAMES) url.searchParams.delete(n);
-    history.replaceState(history.state, '', url);
+    history.replaceState(history.state, '', withoutMoment(location.href));
   };
   const stop = [watchTime(check), useView.subscribe(check)];
   forget = () => stop.forEach((f) => f());

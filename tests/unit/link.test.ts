@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { at, formatClock } from '../../src/simulation/clock';
 import { DURATION } from '../../src/simulation/constants';
-import { readLink, readTime, writeLink, type LinkView } from '../../src/state/link';
+import { readLink, readTime, withoutMoment, writeLink, type LinkView } from '../../src/state/link';
 
 describe('times in a link', () => {
   it.each([
@@ -48,5 +48,11 @@ describe('links', () => {
     expect(readLink('?at=2:16&view=galley&look=1,2,3')).toEqual({ t: at(2, 16), view: 'cinematic', look: null });
     for (const bad of ['1,,3', '1,x', 'NaN', 'Infinity', '1;2'])
       expect(readLink(`?at=2:16&view=orbit&look=${bad}`)!.look, bad).toBeNull();
+  });
+
+  it('takes the moment out of an address and leaves the rest', () => {
+    expect(withoutMoment('https://a.example/x/?at=2:16&view=staircase&look=1,2&read=boxhall-berg&ref=friend')).toBe('https://a.example/x/?ref=friend');
+    expect(withoutMoment('https://a.example/?at=today&view=bridge')).toBe('https://a.example/');
+    expect(withoutMoment('https://a.example/')).toBe('https://a.example/');
   });
 });
